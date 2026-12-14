@@ -13,7 +13,8 @@ import { getLocalizedBrandName } from "@/lib/brand";
 const NAV = [
   { href: "/", key: "navVideos", match: (path: string) => path === "/" },
   { href: "/chart", key: "navChart", match: (path: string) => path.startsWith("/chart") },
-  { href: "/community", key: "navCommunity", match: (path: string) => path.startsWith("/community") },
+  // 커뮤니티 숨김 (다시 열 때 주석 해제)
+  // { href: "/community", key: "navCommunity", match: (path: string) => path.startsWith("/community") },
   { href: "/faq", key: "navFaq", match: (path: string) => path.startsWith("/faq") },
 ] as const;
 

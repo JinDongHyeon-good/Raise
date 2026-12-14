@@ -86,6 +86,7 @@ export function buildRootMetadata(locale: AppLocale = defaultLocale): Metadata {
     alternates: {
       canonical: localizedSeoPath("/", locale),
       languages: buildLanguageAlternates("/"),
+      types: { "application/rss+xml": [{ url: "/rss.xml", title: `${copy.siteName} RSS` }] },
     },
     robots: {
       index: true,
@@ -133,6 +134,7 @@ export function buildHomePageMetadata(locale: AppLocale = defaultLocale): Metada
     alternates: {
       canonical: localizedSeoPath("/", locale),
       languages: buildLanguageAlternates("/"),
+      types: { "application/rss+xml": [{ url: "/rss.xml", title: `${copy.siteName} RSS` }] },
     },
     openGraph: buildOpenGraph(copy.homeTitle, copy.homeDescription, "/", locale),
     twitter: {

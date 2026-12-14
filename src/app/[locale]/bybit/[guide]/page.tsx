@@ -11,8 +11,8 @@ import { getLocalizedBrandName, getSiteUrl } from "@/lib/brand";
 import { BYBIT_REFERRAL } from "@/lib/bybit-referral";
 import {
   BYBIT_GUIDE_SLUGS,
-  BYBIT_GUIDES_CHECKED,
   type BybitGuide,
+  bybitGuideUpdated,
   type GuideSection,
   getBybitGuide,
   isBybitGuideSlug,
@@ -21,6 +21,18 @@ import { buildPageMetadata } from "@/lib/seo";
 import { toRoutedLocale } from "@/lib/seo-i18n";
 
 type Params = Promise<{ locale: string; guide: string }>;
+
+/** 처음 공개한 날짜 (Article.datePublished) — 없으면 확인 날짜 */
+const BYBIT_GUIDES_PUBLISHED: Partial<Record<string, string>> = {
+  deposit: "2026-11-13",
+  withdraw: "2026-11-13",
+  kyc: "2026-11-13",
+  fees: "2026-11-13",
+  futures: "2026-11-13",
+  app: "2026-11-13",
+  "vs-upbit": "2026-11-13",
+  bonus: "2026-11-13",
+};
 
 export const dynamicParams = false;
 
@@ -62,7 +74,8 @@ function guideJsonLd(guide: BybitGuide, locale: "ko" | "en", labels: { home: str
       headline: guide.h1,
       description: guide.description,
       inLanguage: locale,
-      dateModified: BYBIT_GUIDES_CHECKED,
+      datePublished: BYBIT_GUIDES_PUBLISHED[guide.slug] ?? bybitGuideUpdated(guide),
+      dateModified: bybitGuideUpdated(guide),
       author: org,
       publisher: org,
       image: `${site}${locale === "en" ? "/og-bybit-en.png" : "/og-bybit.png"}`,
@@ -205,7 +218,7 @@ export default async function BybitGuidePage({ params }: { params: Params }) {
             </h1>
             <p className="text-sm leading-relaxed text-[var(--rz-muted)]">{guide.lead}</p>
             <p className="text-[11px] text-[var(--rz-muted)]">
-              <time dateTime={BYBIT_GUIDES_CHECKED}>{t("guideChecked", { date: BYBIT_GUIDES_CHECKED })}</time>
+              <time dateTime={bybitGuideUpdated(guide)}>{t("guideChecked", { date: bybitGuideUpdated(guide) })}</time>
             </p>
           </header>
 

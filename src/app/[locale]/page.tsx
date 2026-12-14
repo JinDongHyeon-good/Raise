@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 import RaiseHome from "@/components/raise/raise-home";
-import { HomeCommunityPreview } from "@/components/community/home-community-preview";
+// 커뮤니티 숨김 (다시 열 때 주석 해제)
+// import { HomeCommunityPreview } from "@/components/community/home-community-preview";
 import { JsonLd } from "@/components/seo/json-ld";
 import { routing } from "@/i18n/routing";
 import { buildHomePageMetadata, getHomeJsonLd } from "@/lib/seo";
@@ -31,7 +32,10 @@ export default async function HomePage({ params }: PageProps) {
     <>
       <JsonLd data={getHomeJsonLd(toRoutedLocale(locale))} />
       <RaiseHome>
+        {/* 커뮤니티 숨김 (다시 열 때 주석 해제)
         <HomeCommunityPreview locale={toRoutedLocale(locale) === "en" ? "en" : "ko"} />
+        */}
+        {null}
       </RaiseHome>
     </>
   );

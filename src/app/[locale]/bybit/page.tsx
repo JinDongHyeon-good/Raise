@@ -14,19 +14,25 @@ import { BYBIT_GUIDE_UPDATED, getBybitSignupManual } from "@/lib/bybit-signup-ma
 import { buildPageMetadata } from "@/lib/seo";
 import { toRoutedLocale } from "@/lib/seo-i18n";
 
+/** 제목의 연도 — "2026 최신" 같은 연도 표기는 검색 결과 클릭률을 올린다. 배포(빌드) 시점 연도를 쓴다 */
+function referralYear() {
+  return String(new Date().getFullYear()); // 숫자로 넘기면 ICU 가 "2,026" 처럼 쉼표를 넣는다
+}
+
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const locale = toRoutedLocale((await params).locale);
   const t = await getTranslations({ locale, namespace: "seo.pages.bybit" });
   const brand = getLocalizedBrandName(locale);
+  const year = referralYear();
   return buildPageMetadata({
     locale,
-    title: t("title"),
-    description: t("description"),
+    title: t("title", { year }),
+    description: t("description", { year }),
     keywords: locale === "en" ? BYBIT_REFERRAL_KEYWORDS_EN : BYBIT_REFERRAL_KEYWORDS_KO,
     path: "/bybit",
     image: "/og-bybit.png",
     imageAlt: locale === "en" ? "Bybit referral code XQZZ6O sign-up guide" : "바이비트 추천인 코드 XQZZ6O 가입 가이드",
-    socialTitle: t("socialTitle", { brand }),
+    socialTitle: t("socialTitle", { brand, year }),
     socialDescription: t("socialDescription"),
   });
 }
@@ -96,7 +102,7 @@ export default async function BybitReferralPage({ params }: { params: Promise<{ 
 
   return (
     <RaisePageShell plain>
-      <JsonLd data={bybitJsonLd(locale, t("pageTitle"), seo("description"), t("breadcrumbHome"))} />
+      <JsonLd data={bybitJsonLd(locale, t("pageTitle"), seo("description", { year: referralYear() }), t("breadcrumbHome"))} />
       <main className="rz-container pb-28 pt-7 sm:py-12">
         <div className={`mx-auto flex w-full flex-col gap-8 sm:gap-10 ${isEn ? "max-w-2xl" : "max-w-xl"}`}>
           <header className="space-y-3 text-center">

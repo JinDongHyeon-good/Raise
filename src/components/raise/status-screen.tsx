@@ -46,12 +46,14 @@ export function StatusScreen({ code, title, body, onRetry }: StatusScreenProps) 
           >
             {t("navChart")}
           </Link>
+          {/* 커뮤니티 숨김 (다시 열 때 주석 해제)
           <Link
             href="/community"
             className="rounded-xl border border-[var(--rz-line-strong)] px-5 py-2.5 text-sm font-medium text-[var(--rz-text)] transition hover:bg-[var(--rz-panel)]"
           >
             {t("goCommunity")}
           </Link>
+          */}
         </div>
       </main>
     </RaisePageShell>

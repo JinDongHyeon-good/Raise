@@ -362,5 +362,10 @@ const ITEMS_EN: FaqItem[] = [
 
 export function getFaq(locale: AppLocale | string) {
   const en = locale === "en";
-  return { categories: CATEGORIES[en ? "en" : "ko"], items: en ? ITEMS_EN : ITEMS_KO };
+  // 커뮤니티 숨김 — 커뮤니티 분류·질문을 빼고 보여 준다 (다시 열 때 필터 제거)
+  const hidden = (c: { id?: string; category?: string }) => c.id === "community" || c.category === "community";
+  return {
+    categories: CATEGORIES[en ? "en" : "ko"].filter((c) => !hidden(c)),
+    items: (en ? ITEMS_EN : ITEMS_KO).filter((i) => i.category !== "community"),
+  };
 }

@@ -6,7 +6,20 @@ import { BYBIT_REFERRAL } from "@/lib/bybit-referral";
  * 사실관계는 Bybit 공식 도움말·업비트 고객센터 기준으로 확인한 날짜를 BYBIT_GUIDES_CHECKED 에 남긴다.
  */
 
-export const BYBIT_GUIDE_SLUGS = ["deposit", "withdraw", "kyc", "fees", "futures", "app", "vs-upbit", "bonus"] as const;
+export const BYBIT_GUIDE_SLUGS = [
+  "deposit",
+  "withdraw",
+  "kyc",
+  "spot",
+  "fees",
+  "futures",
+  "copy-trading",
+  "app",
+  "safety",
+  "vs-binance",
+  "vs-upbit",
+  "bonus",
+] as const;
 export type BybitGuideSlug = (typeof BYBIT_GUIDE_SLUGS)[number];
 
 export function isBybitGuideSlug(value: string): value is BybitGuideSlug {
@@ -15,6 +28,9 @@ export function isBybitGuideSlug(value: string): value is BybitGuideSlug {
 
 /** 가이드 내용을 공식 안내와 마지막으로 대조한 날짜 */
 export const BYBIT_GUIDES_CHECKED = "2026-11-13";
+
+/** 현물·카피트레이딩·안전성·바이낸스 비교 가이드를 쓴 날짜 */
+const NEW_GUIDES_CHECKED = "2026-12-14";
 
 export type GuideSection = {
   id: string;
@@ -33,6 +49,8 @@ export type GuideSection = {
 
 export type BybitGuide = {
   slug: BybitGuideSlug;
+  /** 이 가이드를 마지막으로 확인한 날짜 (없으면 BYBIT_GUIDES_CHECKED) */
+  updated?: string;
   /** <title> — 레이아웃이 "| 찐투"를 붙인다 */
   metaTitle: string;
   description: string;
@@ -55,6 +73,7 @@ const BYBIT_FEE_URL = "https://www.bybit.com/en/help-center/article/Trading-Fee-
 const BYBIT_KYC_FAIL_URL =
   "https://www.bybit.com/en/help-center/article/Common-Reasons-and-Solutions-for-KYC-Verification-Failures";
 const BYBIT_DOWNLOAD_URL = "https://www.bybit.com/en/download/";
+const BYBIT_POR_URL = "https://www.bybit.com/en/proof-of-reserve/";
 const BYBIT_RESTRICTED_URL = "https://www.bybit.com/en/help-center/article/Service-Restricted-Countries";
 
 // ── 한국어 ──────────────────────────────────────────────
@@ -800,6 +819,371 @@ const KO: Record<BybitGuideSlug, BybitGuide> = {
       },
     ],
   },
+  spot: {
+    slug: "spot",
+    updated: NEW_GUIDES_CHECKED,
+    metaTitle: "바이비트 현물 거래 방법 (코인 사는 법·지정가·시장가·익절 손절)",
+    description:
+      "바이비트(Bybit)에서 코인 사는 방법을 처음부터 정리했어요. USDT 준비, 현물 거래 화면 보는 법, 지정가·시장가·조건부 주문 차이, 익절·손절(TP/SL) 설정, 매도 후 업비트로 옮기는 흐름까지.",
+    socialDescription: "바이비트 현물 거래 5단계 — 코인 사는 법부터 지정가·시장가·익절 손절까지.",
+    keywords: [
+      "바이비트 현물 거래",
+      "바이비트 현물 거래 방법",
+      "바이비트 코인 사는 법",
+      "바이비트 코인 구매",
+      "바이비트 USDT 구매",
+      "바이비트 지정가",
+      "바이비트 시장가",
+      "바이비트 매수 방법",
+      "바이비트 사용법",
+      "Bybit 현물",
+    ],
+    navTitle: "바이비트 현물 거래 방법",
+    navBlurb: "코인 사는 법·주문 종류·익절 손절",
+    eyebrow: "Bybit 바이비트 현물 가이드",
+    h1: "바이비트 현물 거래 방법 — 코인 사고파는 법",
+    lead:
+      "현물 거래는 레버리지 없이 코인을 실제로 사고파는 가장 기본적인 거래예요. 바이비트는 원화를 받지 않아서, 보통 USDT를 준비한 뒤 BTC/USDT 같은 USDT 마켓에서 코인을 삽니다.",
+    sections: [
+      {
+        id: "prepare",
+        heading: "1. 거래할 USDT 준비하기",
+        bullets: [
+          "가장 흔한 방법: 업비트·빗썸에서 코인(XRP·USDT 등)을 사서 바이비트 입금 주소로 보냅니다. 자세한 순서는 '업비트 → 바이비트 송금' 가이드를 참고하세요.",
+          "XRP·TRX처럼 다른 코인을 보냈다면 바이비트 현물에서 USDT로 바꾼 뒤 원하는 코인을 사면 됩니다.",
+          "카드 구매·P2P 같은 메뉴도 있지만 지원 통화와 수수료가 지역마다 달라요. 화면에 표시되는 환율·수수료를 꼭 확인하세요.",
+        ],
+        tip: "전송 수수료가 싼 XRP·TRX(트론 네트워크 USDT)로 보내는 사람이 많아요. 단, 데스티네이션 태그(메모)가 필요한 코인은 꼭 함께 입력하세요.",
+      },
+      {
+        id: "order",
+        heading: "2. 현물 주문 넣기",
+        steps: [
+          "앱 하단 '거래(Trade)' → 상단 '현물(Spot)'을 누릅니다. 웹은 상단 메뉴 '거래 → 현물'입니다.",
+          "좌측 상단 거래쌍(예: BTC/USDT)을 눌러 사고 싶은 코인을 검색합니다.",
+          "'매수(Buy)' 탭을 고르고 주문 종류(지정가·시장가·조건부)를 선택합니다.",
+          "지정가면 가격을 입력하고, 수량이나 금액(USDT)을 입력합니다. 25%·50%·100% 버튼으로 잔고 비율만큼 넣을 수도 있어요.",
+          "'BTC 매수'를 누르면 끝입니다. 체결 여부는 아래 '주문' 탭과 '자산'에서 확인하세요.",
+        ],
+      },
+      {
+        id: "order-types",
+        heading: "지정가 · 시장가 · 조건부 주문 차이",
+        table: [
+          ["주문", "언제 쓰나", "특징"],
+          ["지정가 (Limit)", "원하는 가격에 사고 싶을 때", "그 가격에 도달해야 체결. 호가창에 걸리면 메이커 수수료"],
+          ["시장가 (Market)", "지금 바로 사고 싶을 때", "즉시 체결. 급변 시 예상보다 비싸게 체결될 수 있음"],
+          ["조건부 (Conditional)", "특정 가격을 넘으면 주문하고 싶을 때", "트리거 가격 도달 시 지정가·시장가 주문이 들어감"],
+        ],
+        paragraphs: ["일반(VIP 0) 등급 현물 수수료는 메이커·테이커 모두 0.1%예요. 수수료 구조는 '바이비트 수수료' 가이드에 정리해 두었습니다."],
+      },
+      {
+        id: "tpsl",
+        heading: "3. 익절 · 손절(TP/SL) 걸어 두기",
+        bullets: [
+          "매수 주문 화면의 'TP/SL'을 켜면 체결과 동시에 익절가·손절가 주문이 함께 걸립니다.",
+          "이미 산 코인은 매도 탭에서 조건부 주문이나 TP/SL 주문으로 따로 걸 수 있어요.",
+          "손절가를 너무 가깝게 두면 짧은 흔들림에 바로 팔릴 수 있으니, 최근 변동폭을 보고 정하세요.",
+        ],
+      },
+      {
+        id: "sell",
+        heading: "4. 팔고 원화로 바꾸기",
+        steps: [
+          "현물 화면에서 '매도(Sell)' 탭을 고르고 수량을 넣어 팝니다. 받은 USDT는 자산에 쌓입니다.",
+          "원화로 바꾸려면 업비트에서 받을 수 있는 코인(예: XRP)을 USDT로 산 뒤 업비트 입금 주소로 출금합니다.",
+          "업비트에서 원화로 팔고 은행 계좌로 출금합니다. 자세한 순서는 '바이비트 → 업비트 출금' 가이드에 있어요.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "바이비트에서 원화로 코인을 살 수 있나요?",
+        a: "바이비트는 원화 입출금을 지원하지 않아요. 국내 사용자는 보통 업비트·빗썸에서 코인을 사서 바이비트로 보낸 뒤 USDT 마켓에서 거래합니다.",
+      },
+      {
+        q: "바이비트 현물 수수료는 얼마인가요?",
+        a: "일반(VIP 0) 등급 기준 메이커·테이커 모두 0.1%입니다. 등급이 오르면 낮아지고, 수수료율은 바이비트 정책에 따라 바뀔 수 있어요.",
+      },
+      {
+        q: "현물 거래도 청산될 수 있나요?",
+        a: "레버리지를 쓰지 않는 일반 현물 거래는 청산되지 않아요. 가격이 떨어지면 평가 손실만 생깁니다. 청산은 선물이나 마진 거래에서 생깁니다.",
+      },
+      {
+        q: "지정가로 넣었는데 체결이 안 돼요.",
+        a: "지정가 주문은 시장 가격이 그 가격에 닿아야 체결돼요. 바로 사려면 시장가를 쓰거나, 현재가에 가깝게 지정가를 고치세요.",
+      },
+    ],
+  },
+
+  "copy-trading": {
+    slug: "copy-trading",
+    updated: NEW_GUIDES_CHECKED,
+    metaTitle: "바이비트 카피트레이딩 방법 (마스터 고르는 법·수익 분배·주의점)",
+    description:
+      "바이비트(Bybit) 카피트레이딩 시작하는 방법. 마스터 트레이더 고르는 기준(수익률·최대 낙폭·운용 기간), 투자금·손절 설정, 수익 분배 구조, 카피 중지와 자금 회수, 실제로 손실이 나는 이유까지 정리했어요.",
+    socialDescription: "바이비트 카피트레이딩 — 마스터 고르는 기준과 손실 피하는 설정.",
+    keywords: [
+      "바이비트 카피트레이딩",
+      "바이비트 카피 트레이딩",
+      "바이비트 카피트레이딩 방법",
+      "바이비트 카피트레이딩 후기",
+      "바이비트 마스터 트레이더",
+      "바이비트 자동매매",
+      "Bybit 카피트레이딩",
+      "코인 카피트레이딩",
+    ],
+    navTitle: "바이비트 카피트레이딩",
+    navBlurb: "마스터 고르는 법·수익 분배·주의점",
+    eyebrow: "Bybit 바이비트 카피트레이딩 가이드",
+    h1: "바이비트 카피트레이딩 방법과 마스터 고르는 기준",
+    lead:
+      "카피트레이딩은 내가 고른 트레이더(마스터)가 포지션을 열고 닫을 때 내 계정에서도 정해 둔 비율로 똑같이 주문이 들어가는 기능이에요. 편하지만 마스터의 손실도 그대로 따라오니, 고르는 기준과 손절 설정이 핵심입니다.",
+    sections: [
+      {
+        id: "start",
+        heading: "카피트레이딩 시작하는 순서",
+        steps: [
+          "KYC(본인인증)를 마치고 USDT를 준비합니다.",
+          "앱 홈 또는 '거래' 메뉴에서 '카피트레이딩(Copy Trading)'을 엽니다.",
+          "마스터 목록에서 정렬·필터(수익률, 운용 기간, 팔로워 수 등)로 후보를 고릅니다.",
+          "마스터 상세 화면에서 과거 거래 기록·최대 낙폭(MDD)·거래 코인을 확인합니다.",
+          "'카피(Copy)'를 누르고 투자 금액, 1회 주문 방식(고정 금액·비율), 손절(Stop Loss) 비율을 설정합니다.",
+          "확인을 누르면 이후 마스터의 새 주문부터 내 계정에 따라 들어갑니다.",
+        ],
+        tip: "카피 화면의 투자금 손절 설정을 꼭 켜 두세요. 마스터가 크게 잃어도 내가 정한 손실에서 멈춥니다.",
+      },
+      {
+        id: "choose",
+        heading: "마스터 고르는 기준",
+        table: [
+          ["지표", "보는 법"],
+          ["운용 기간", "최소 몇 달 이상 기록이 있는지. 짧은 기간의 고수익은 운일 수 있어요"],
+          ["최대 낙폭 (MDD)", "고점 대비 가장 크게 잃었던 비율. 낮을수록 안정적"],
+          ["수익률 (ROI)", "높을수록 좋지만 MDD와 함께 봐야 해요. 고수익·고낙폭은 고위험"],
+          ["레버리지·코인", "높은 레버리지, 변동성 큰 알트코인 위주면 청산 위험이 큼"],
+          ["팔로워 수익", "팔로워들이 실제로 번 돈. 마스터 수익률과 차이가 크면 주의"],
+        ],
+      },
+      {
+        id: "profit-share",
+        heading: "수익 분배와 비용",
+        bullets: [
+          "카피로 수익이 나면 그 수익의 일부를 마스터에게 수익 분배(Profit Share)로 냅니다. 비율은 마스터마다 다르고 상세 화면에 표시돼요.",
+          "손실이 난 거래에는 수익 분배가 없습니다.",
+          "카피로 들어간 주문에도 일반 거래 수수료(선물 테이커·메이커)가 똑같이 붙어요.",
+          "무기한 선물 포지션이면 펀딩비도 주고받습니다.",
+        ],
+      },
+      {
+        id: "stop",
+        heading: "카피 중지 · 자금 회수",
+        paragraphs: [
+          "카피트레이딩 화면의 '내 카피'에서 마스터별로 카피를 중지할 수 있어요. 중지할 때 열려 있는 포지션을 바로 정리할지, 그대로 둘지 고를 수 있으니 화면 안내를 확인하세요. 정리된 자금은 다시 일반 자산으로 옮겨 출금할 수 있습니다.",
+        ],
+      },
+      {
+        id: "risk",
+        heading: "손실이 나는 흔한 이유",
+        bullets: [
+          "마스터보다 늦게, 다른 가격에 체결돼 같은 거래라도 결과가 달라질 수 있어요.",
+          "투자금이 적으면 최소 주문 단위 때문에 일부 주문이 따라가지 못합니다.",
+          "최근 수익률만 보고 고르면 고위험 전략을 고점에 따라 들어가기 쉽습니다.",
+          "카피트레이딩도 선물 거래라 원금 전액 손실(청산)이 날 수 있어요. 잃어도 되는 금액만 넣으세요.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "바이비트 카피트레이딩 최소 금액은 얼마인가요?",
+        a: "최소 투자 금액은 마스터와 상품에 따라 다르고 카피 설정 화면에 표시돼요. 너무 적은 금액은 일부 주문이 따라가지 못할 수 있습니다.",
+      },
+      {
+        q: "카피트레이딩은 무조건 수익이 나나요?",
+        a: "아니요. 마스터의 손실도 그대로 따라오고, 체결 가격 차이로 마스터보다 결과가 나쁠 수도 있어요. 손절 설정을 켜고 잃어도 되는 금액만 넣으세요.",
+      },
+      {
+        q: "마스터에게 내는 수수료가 있나요?",
+        a: "수익이 난 경우에만 마스터가 정한 비율만큼 수익 분배가 빠져요. 별도로 일반 거래 수수료와 펀딩비가 붙습니다.",
+      },
+    ],
+  },
+
+  safety: {
+    slug: "safety",
+    updated: NEW_GUIDES_CHECKED,
+    metaTitle: "바이비트 안전한가요? 해킹 대응·준비금 증명·국내 이용 주의점",
+    description:
+      "바이비트(Bybit)는 안전할까? 2025년 해킹 사고와 대응, 준비금 증명(Proof of Reserves), 국내 FIU 미신고에 따른 주의점, 내 계정을 지키는 보안 설정(2단계 인증·출금 화이트리스트·피싱 방지 코드)까지 정리했어요.",
+    socialDescription: "바이비트 안전성 정리 — 해킹 대응, 준비금 증명, 내 계정 보안 설정.",
+    keywords: [
+      "바이비트 안전",
+      "바이비트 안전한가",
+      "바이비트 먹튀",
+      "바이비트 해킹",
+      "바이비트 믿을만한가",
+      "바이비트 불법",
+      "바이비트 준비금 증명",
+      "바이비트 보안 설정",
+      "바이비트 OTP",
+      "Bybit 안전",
+    ],
+    navTitle: "바이비트 안전성·보안",
+    navBlurb: "해킹 대응·준비금 증명·보안 설정",
+    eyebrow: "Bybit 바이비트 안전 가이드",
+    h1: "바이비트 안전한가요? 알아 둘 점과 보안 설정",
+    lead:
+      "바이비트는 이용자 수가 많은 대형 글로벌 거래소이지만, 한국 금융정보분석원(FIU)에 신고한 사업자는 아니에요. 거래소 자체의 신뢰도와, 내가 직접 할 수 있는 계정 보안을 나눠서 보는 게 좋습니다.",
+    sections: [
+      {
+        id: "hack",
+        heading: "2025년 해킹 사고와 대응",
+        paragraphs: [
+          "2025년 2월 바이비트의 이더리움 콜드월렛에서 약 15억 달러 규모의 자산이 탈취되는 사고가 있었고, 미국 FBI는 북한 연계 해킹 조직의 소행으로 발표했어요.",
+          "바이비트는 이용자 자산을 1:1로 지급하겠다고 밝히고 출금을 멈추지 않았으며, 며칠 안에 부족분을 메웠다고 공지했습니다. 대형 거래소도 해킹될 수 있다는 점과, 사고 후 대응이 어땠는지를 함께 보는 게 좋아요.",
+        ],
+      },
+      {
+        id: "por",
+        heading: "준비금 증명 (Proof of Reserves)",
+        bullets: [
+          "바이비트는 이용자가 맡긴 코인만큼 실제 자산을 보유하고 있는지 보여 주는 준비금 증명을 공개합니다.",
+          "머클 트리 방식이라 로그인 후 내 잔고가 증명 데이터에 포함됐는지 직접 확인할 수 있어요.",
+          "준비금 증명은 특정 시점의 스냅샷이라, 부채 전체나 운영 위험까지 보장하지는 않습니다.",
+        ],
+        link: { label: "Bybit 준비금 증명 페이지 →", href: BYBIT_POR_URL },
+      },
+      {
+        id: "korea",
+        heading: "국내에서 쓸 때 주의점",
+        bullets: [
+          "바이비트는 한국 FIU 신고 사업자가 아니어서 국내 가상자산이용자보호법의 보호 대상이 아니에요.",
+          "국내 정책에 따라 국내 거래소와의 입출금, 앱 마켓 설치가 제한될 수 있습니다.",
+          "해외 거래소 이용과 관련한 세금·신고 의무는 본인에게 있어요. 필요하면 세무 전문가와 상의하세요.",
+          "그래서 필요한 금액만 옮겨 쓰고, 장기 보관 자산은 국내 거래소나 개인 지갑에 두는 사람이 많습니다.",
+        ],
+        link: { label: "Bybit 서비스 제한 국가 안내 →", href: BYBIT_RESTRICTED_URL },
+      },
+      {
+        id: "account",
+        heading: "내 계정 지키는 보안 설정",
+        steps: [
+          "2단계 인증(구글 OTP 등 인증 앱)을 켭니다. 문자 인증보다 인증 앱이 안전해요.",
+          "출금 주소 화이트리스트를 켜서 등록한 주소로만 출금되게 합니다.",
+          "피싱 방지 코드(Anti-Phishing Code)를 설정하면 바이비트가 보내는 진짜 메일에 그 코드가 찍힙니다.",
+          "패스키나 강한 비밀번호를 쓰고, 다른 사이트와 같은 비밀번호를 쓰지 마세요.",
+          "로그인 기기 관리에서 모르는 기기가 있으면 바로 로그아웃시키세요.",
+        ],
+        tip: "'바이비트 고객센터'라며 텔레그램·카카오톡으로 먼저 연락해 오는 경우는 대부분 사기예요. 바이비트는 비밀번호·OTP 코드를 묻지 않습니다.",
+      },
+    ],
+    faq: [
+      {
+        q: "바이비트 먹튀 위험은 없나요?",
+        a: "바이비트는 대형 글로벌 거래소이고 준비금 증명을 공개하지만, 어떤 거래소도 위험이 0은 아니에요. 한국 FIU 미신고 사업자라 국내법 보호도 받지 못하니, 필요한 금액만 두는 걸 권합니다.",
+      },
+      {
+        q: "바이비트는 한국에서 불법인가요?",
+        a: "바이비트는 한국 FIU에 신고하지 않은 해외 사업자예요. 개인 이용자에 대한 제재 여부와는 별개로, 국내 정책에 따라 입출금·앱 설치가 제한될 수 있고 국내 이용자 보호를 받지 못합니다. 최신 금융당국 안내를 확인하세요.",
+      },
+      {
+        q: "바이비트가 해킹됐을 때 고객 자산은 어떻게 됐나요?",
+        a: "2025년 2월 사고 때 바이비트는 이용자 자산을 1:1로 보장한다고 밝히고 출금을 계속 처리했다고 공지했어요.",
+      },
+      {
+        q: "가장 먼저 해야 할 보안 설정은?",
+        a: "인증 앱 2단계 인증, 출금 주소 화이트리스트, 피싱 방지 코드 세 가지를 먼저 켜세요.",
+      },
+    ],
+  },
+
+  "vs-binance": {
+    slug: "vs-binance",
+    updated: NEW_GUIDES_CHECKED,
+    metaTitle: "바이비트 vs 바이낸스 비교 (수수료·선물·앱·한국 이용자 기준)",
+    description:
+      "바이비트(Bybit)와 바이낸스(Binance) 차이를 표로 비교했어요. 현물·선물 수수료, 할인 방법, 코인 종류, 선물·카피트레이딩, 한국어 지원, 국내 이용 시 주의점까지 — 어떤 사람에게 어느 거래소가 맞는지 정리.",
+    socialDescription: "바이비트 vs 바이낸스 — 수수료·선물·앱·국내 이용 기준 비교.",
+    keywords: [
+      "바이비트 바이낸스 비교",
+      "바이비트 vs 바이낸스",
+      "바이낸스 바이비트 차이",
+      "해외 거래소 추천",
+      "해외 코인 거래소 비교",
+      "선물 거래소 추천",
+      "바이낸스 수수료",
+      "바이비트 수수료",
+    ],
+    navTitle: "바이비트 vs 바이낸스 비교",
+    navBlurb: "수수료·선물·앱·국내 이용 비교",
+    eyebrow: "바이비트 · 바이낸스 비교",
+    h1: "바이비트 vs 바이낸스, 어디가 나을까",
+    lead:
+      "둘 다 세계 최대 규모의 해외 거래소라 기본 기능은 비슷해요. 차이는 수수료 할인 방식, 상품 구성, 앱 사용감에서 납니다. 선물 위주라면 바이비트, 현물 코인 종류와 생태계를 중시하면 바이낸스를 고르는 사람이 많아요.",
+    sections: [
+      {
+        id: "table",
+        heading: "한눈에 비교 (일반 등급 기준)",
+        table: [
+          ["항목", "바이비트", "바이낸스"],
+          ["현물 수수료", "0.1% / 0.1%", "0.1% / 0.1% (BNB로 내면 할인)"],
+          ["USDT 무기한 선물", "메이커 0.02% · 테이커 0.055%", "메이커 0.02% · 테이커 0.05%"],
+          ["수수료 할인", "VIP 등급", "VIP 등급 + BNB 할인"],
+          ["원화(KRW) 입출금", "불가", "불가 (binance.com 기준)"],
+          ["한국어 앱·웹", "지원", "지원"],
+          ["카피트레이딩", "지원", "지원"],
+          ["국내 FIU 신고", "미신고", "binance.com은 미신고"],
+        ],
+        paragraphs: ["수수료는 각 거래소 공식 안내의 일반 등급 기준이며 자주 바뀌어요. 거래 전에 공식 수수료 페이지를 확인하세요."],
+      },
+      {
+        id: "bybit-good",
+        heading: "바이비트가 맞는 사람",
+        bullets: [
+          "선물 거래가 주목적이고, 단순한 화면에서 빠르게 주문하고 싶은 사람",
+          "통합 거래 계정(UTA)으로 현물·선물 자산을 한 곳에서 증거금으로 쓰고 싶은 사람",
+          "신규 가입 미션·이벤트 혜택을 챙기고 싶은 사람",
+        ],
+      },
+      {
+        id: "binance-good",
+        heading: "바이낸스가 맞는 사람",
+        bullets: [
+          "현물 코인 종류와 거래량(유동성)이 가장 중요한 사람",
+          "BNB를 들고 있어 수수료 할인을 받을 수 있는 사람",
+          "런치풀·심플 언(Simple Earn) 같은 바이낸스 생태계 상품을 쓰고 싶은 사람",
+        ],
+      },
+      {
+        id: "both",
+        heading: "둘 다 쓰는 것도 방법",
+        paragraphs: [
+          "가입은 무료라 두 곳 모두 계정을 만들어 두고, 상장 코인·이벤트·수수료에 따라 골라 쓰는 사람도 많아요. 바이비트는 가입 화면에서 추천인 코드를 넣어야 신규 혜택 대상이 되니, 가입 전에 코드 칸을 확인하세요.",
+        ],
+      },
+      {
+        id: "notice",
+        heading: "국내 이용자가 알아 둘 점",
+        paragraphs: [
+          "바이비트와 binance.com은 모두 한국 FIU 신고 사업자가 아니어서 국내 이용자 보호 대상이 아니고, 국내 정책에 따라 국내 거래소와의 입출금이 제한될 수 있어요. 필요한 금액만 옮겨 쓰고 2단계 인증·출금 화이트리스트를 켜 두세요.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "바이비트와 바이낸스 중 수수료가 싼 곳은?",
+        a: "일반 등급 현물은 둘 다 0.1%이고, 바이낸스는 BNB로 수수료를 내면 할인돼요. USDT 무기한 선물은 메이커 0.02%로 같고 테이커는 바이비트 0.055%, 바이낸스 0.05%입니다. 수수료율은 바뀔 수 있어요.",
+      },
+      {
+        q: "초보자에게는 어디가 쉬운가요?",
+        a: "둘 다 한국어를 지원해요. 메뉴가 단순한 쪽을 선호하면 바이비트, 기능이 많은 쪽을 선호하면 바이낸스를 고르는 경우가 많습니다. 처음에는 소액으로 두 곳을 써 보고 맞는 쪽을 고르세요.",
+      },
+      {
+        q: "바이비트와 바이낸스 둘 다 가입해도 되나요?",
+        a: "네. 각각 따로 가입하고 KYC를 하면 됩니다. 바이비트 추천인 코드는 가입 시에만 넣을 수 있어요.",
+      },
+    ],
+  },
 };
 
 // ── English ──────────────────────────────────────────────
@@ -1307,10 +1691,357 @@ const EN: Record<BybitGuideSlug, BybitGuide> = {
       },
     ],
   },
+  spot: {
+    slug: "spot",
+    updated: NEW_GUIDES_CHECKED,
+    metaTitle: "How to Buy Crypto on Bybit: Spot Trading for Beginners",
+    description:
+      "How to buy crypto on Bybit step by step: funding your account with USDT, placing spot orders, limit vs market vs conditional orders, setting take-profit and stop-loss, and selling back to fiat.",
+    socialDescription: "Bybit spot trading in 5 steps — funding, order types, TP/SL and selling.",
+    keywords: [
+      "how to buy crypto on Bybit",
+      "Bybit spot trading",
+      "how to trade on Bybit",
+      "Bybit limit order",
+      "Bybit market order",
+      "how to buy Bitcoin on Bybit",
+      "Bybit tutorial for beginners",
+      "how to use Bybit",
+    ],
+    navTitle: "Bybit spot trading",
+    navBlurb: "Buying crypto, order types, TP/SL",
+    eyebrow: "Bybit spot guide",
+    h1: "How to buy crypto on Bybit (spot trading)",
+    lead:
+      "Spot trading means buying and selling the actual coins with no leverage — the safest place to start on Bybit. Most pairs are quoted in USDT, so you usually fund your account with USDT first and then buy, for example, BTC/USDT.",
+    sections: [
+      {
+        id: "prepare",
+        heading: "1. Fund your account",
+        bullets: [
+          "Deposit crypto from another exchange or wallet to your Bybit deposit address — see the deposit guide for networks and the Travel Rule.",
+          "Or use Buy Crypto: card purchases, P2P and fiat deposits are available in many regions. Supported currencies and fees vary, so check the quote before you confirm.",
+          "If you deposited a coin other than USDT, convert it to USDT on the spot market first.",
+        ],
+        tip: "Some coins (XRP, XLM, etc.) need a tag or memo on deposit. Missing it is the most common reason a deposit doesn't show up.",
+      },
+      {
+        id: "order",
+        heading: "2. Place a spot order",
+        steps: [
+          "In the app tap Trade → Spot (on the web: Trade → Spot).",
+          "Tap the pair in the top-left (e.g. BTC/USDT) and search for the coin you want.",
+          "Choose Buy and pick an order type: Limit, Market or Conditional.",
+          "For a limit order enter the price, then the quantity or the USDT amount. The 25/50/75/100% slider uses part of your balance.",
+          "Tap Buy BTC. Check fills under Orders and your balance under Assets.",
+        ],
+      },
+      {
+        id: "order-types",
+        heading: "Limit vs market vs conditional",
+        table: [
+          ["Order", "Use it when", "Notes"],
+          ["Limit", "You want a specific price", "Fills only at your price or better; resting orders pay the maker fee"],
+          ["Market", "You want to buy right now", "Fills instantly; may slip in fast markets"],
+          ["Conditional", "You want to buy once price crosses a level", "A limit or market order is sent when the trigger price is hit"],
+        ],
+        paragraphs: ["Spot fees for regular (VIP 0) users are 0.1% maker and taker. See the fees guide for the full breakdown."],
+      },
+      {
+        id: "tpsl",
+        heading: "3. Set take-profit and stop-loss",
+        bullets: [
+          "Turn on TP/SL in the buy panel to attach take-profit and stop-loss orders as soon as your buy fills.",
+          "For coins you already hold, place TP/SL or conditional sell orders from the Sell tab.",
+          "A stop placed too tight gets hit by normal volatility — base it on recent price swings.",
+        ],
+      },
+      {
+        id: "sell",
+        heading: "4. Sell and cash out",
+        steps: [
+          "Choose Sell on the spot screen and enter the amount. Proceeds land in your balance as USDT.",
+          "To cash out, sell via P2P or fiat withdrawal where available, or withdraw crypto to an exchange that supports your local currency.",
+          "Always check the network and address on the withdrawal screen — see the withdrawal guide.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Can I buy crypto on Bybit with a card?",
+        a: "In many regions, yes — via Buy Crypto with a card, P2P or a fiat deposit. Availability and fees depend on your country and currency.",
+      },
+      {
+        q: "What are Bybit spot trading fees?",
+        a: "Regular (VIP 0) users pay 0.1% maker and 0.1% taker on spot. Higher VIP tiers pay less, and rates can change.",
+      },
+      {
+        q: "Can I get liquidated on spot?",
+        a: "No. Plain spot trading without leverage can't be liquidated — a price drop is only an unrealised loss. Liquidation applies to futures and margin.",
+      },
+      {
+        q: "Why didn't my limit order fill?",
+        a: "A limit order fills only when the market reaches your price. Use a market order or move your limit closer to the current price.",
+      },
+    ],
+  },
+
+  "copy-trading": {
+    slug: "copy-trading",
+    updated: NEW_GUIDES_CHECKED,
+    metaTitle: "Bybit Copy Trading: How It Works and How to Pick a Trader",
+    description:
+      "How Bybit copy trading works: choosing a master trader (track record, max drawdown, leverage), setting your investment and stop-loss, profit sharing, stopping a copy, and why followers still lose money.",
+    socialDescription: "Bybit copy trading — how to pick a master trader and limit your losses.",
+    keywords: [
+      "Bybit copy trading",
+      "how to copy trade on Bybit",
+      "Bybit copy trading review",
+      "Bybit master trader",
+      "best traders to copy on Bybit",
+      "Bybit copy trading profit share",
+      "crypto copy trading",
+    ],
+    navTitle: "Bybit copy trading",
+    navBlurb: "Picking traders, profit share, risks",
+    eyebrow: "Bybit copy trading guide",
+    h1: "Bybit copy trading: how it works and how to pick a trader",
+    lead:
+      "Copy trading mirrors a chosen trader's (a master's) positions in your own account at a ratio you set. It's convenient, but you copy their losses too — so the trader you choose and your stop-loss settings matter most.",
+    sections: [
+      {
+        id: "start",
+        heading: "How to start",
+        steps: [
+          "Complete KYC and have USDT ready.",
+          "Open Copy Trading from the app home screen or the Trade menu.",
+          "Sort and filter the master list by return, track record length, followers and more.",
+          "Open a master's profile and review their trade history, max drawdown and the coins they trade.",
+          "Tap Copy, then set your investment, per-order sizing (fixed amount or ratio) and a stop-loss.",
+          "Confirm. New orders the master places from now on are copied into your account.",
+        ],
+        tip: "Always set the investment stop-loss. It stops the copy at a loss you chose, even if the master keeps losing.",
+      },
+      {
+        id: "choose",
+        heading: "How to pick a master trader",
+        table: [
+          ["Metric", "What to look for"],
+          ["Track record", "Several months at least — a short burst of gains can be luck"],
+          ["Max drawdown", "Largest peak-to-trough loss; lower means steadier"],
+          ["ROI", "Read it together with drawdown — high return with deep drawdown is high risk"],
+          ["Leverage & coins", "High leverage on volatile altcoins means higher liquidation risk"],
+          ["Follower PnL", "What followers actually made; a big gap from the master's ROI is a warning sign"],
+        ],
+      },
+      {
+        id: "profit-share",
+        heading: "Profit share and costs",
+        bullets: [
+          "When a copied trade makes money, part of the profit goes to the master as profit share. The rate is set by each master and shown on their profile.",
+          "No profit share is charged on losing trades.",
+          "Copied orders pay normal trading fees (futures maker/taker).",
+          "Perpetual positions also pay or receive funding.",
+        ],
+      },
+      {
+        id: "risk",
+        heading: "Why followers lose money",
+        bullets: [
+          "Your orders fill slightly later and at different prices than the master's.",
+          "Small investments may skip orders that fall below the minimum order size.",
+          "Picking by recent ROI often means joining a high-risk strategy near its peak.",
+          "Copy trading is futures trading — you can lose your whole investment. Only use money you can afford to lose.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "What's the minimum for Bybit copy trading?",
+        a: "It depends on the master and product and is shown on the copy settings screen. Very small amounts may not follow every order.",
+      },
+      {
+        q: "Is Bybit copy trading profitable?",
+        a: "Not guaranteed. You copy the master's losses as well, and slippage can make your results worse than theirs. Set a stop-loss and size small.",
+      },
+      {
+        q: "How do I stop copying?",
+        a: "Go to My Copy, choose the master and stop copying. You can choose whether to close open positions immediately; then move funds back to your main balance.",
+      },
+    ],
+  },
+
+  safety: {
+    slug: "safety",
+    updated: NEW_GUIDES_CHECKED,
+    metaTitle: "Is Bybit Safe and Legit? Hack Response, Reserves, Security",
+    description:
+      "Is Bybit safe? What happened in the February 2025 hack and how Bybit responded, Proof of Reserves, restricted countries, and the account security settings you should turn on (2FA, withdrawal whitelist, anti-phishing code).",
+    socialDescription: "Is Bybit safe? Hack response, Proof of Reserves and the security settings to use.",
+    keywords: [
+      "is Bybit safe",
+      "is Bybit legit",
+      "Bybit hack",
+      "Bybit proof of reserves",
+      "Bybit security",
+      "Bybit 2FA",
+      "is Bybit trustworthy",
+      "Bybit scam",
+    ],
+    navTitle: "Is Bybit safe?",
+    navBlurb: "Hack response, reserves, security",
+    eyebrow: "Bybit safety guide",
+    h1: "Is Bybit safe? What to know and how to secure your account",
+    lead:
+      "Bybit is one of the largest crypto exchanges by users and volume. It's worth looking at two things separately: how trustworthy the exchange is, and what you can do to secure your own account.",
+    sections: [
+      {
+        id: "hack",
+        heading: "The February 2025 hack",
+        paragraphs: [
+          "In February 2025 roughly $1.5 billion in ETH was stolen from a Bybit cold wallet. The FBI attributed the attack to North Korean state-linked hackers.",
+          "Bybit said client assets remained backed 1:1, kept processing withdrawals, and announced it had closed the gap within days. It's a reminder that even large exchanges get hacked — and that the response matters.",
+        ],
+      },
+      {
+        id: "por",
+        heading: "Proof of Reserves",
+        bullets: [
+          "Bybit publishes Proof of Reserves showing it holds the assets users have deposited.",
+          "It uses a Merkle tree, so you can log in and verify your own balance is included.",
+          "It's a point-in-time snapshot and doesn't cover every liability or operational risk.",
+        ],
+        link: { label: "Bybit Proof of Reserves →", href: BYBIT_POR_URL },
+      },
+      {
+        id: "region",
+        heading: "Regulation and restricted countries",
+        bullets: [
+          "Bybit doesn't serve some countries, including the US, Canada and mainland China, and access changes as regulations change.",
+          "Choose your real country of residence at sign-up — using a VPN to get around restrictions can get your account frozen.",
+          "Tax and reporting obligations are yours; check your local rules.",
+        ],
+        link: { label: "Bybit restricted countries →", href: BYBIT_RESTRICTED_URL },
+      },
+      {
+        id: "account",
+        heading: "Security settings to turn on",
+        steps: [
+          "Enable 2FA with an authenticator app (safer than SMS).",
+          "Turn on the withdrawal address whitelist so funds can only go to saved addresses.",
+          "Set an anti-phishing code — genuine Bybit emails will show it.",
+          "Use a passkey or a strong, unique password.",
+          "Review logged-in devices and sign out anything you don't recognise.",
+        ],
+        tip: "\"Bybit support\" reaching out first on Telegram or WhatsApp is almost always a scam. Bybit never asks for your password or 2FA code.",
+      },
+    ],
+    faq: [
+      {
+        q: "Is Bybit legit?",
+        a: "Bybit is a large, long-running global exchange that publishes Proof of Reserves. No exchange is risk-free, so keep only what you need on it and enable all security settings.",
+      },
+      {
+        q: "Did Bybit users lose money in the 2025 hack?",
+        a: "Bybit said client assets stayed backed 1:1 and continued processing withdrawals after the February 2025 hack.",
+      },
+      {
+        q: "Can I use Bybit in the US?",
+        a: "No. Bybit doesn't serve US residents. Check Bybit's restricted-countries page for the current list.",
+      },
+      {
+        q: "What security settings should I enable first?",
+        a: "Authenticator-app 2FA, the withdrawal whitelist and an anti-phishing code.",
+      },
+    ],
+  },
+
+  "vs-binance": {
+    slug: "vs-binance",
+    updated: NEW_GUIDES_CHECKED,
+    metaTitle: "Bybit vs Binance: Fees, Futures and Features Compared",
+    description:
+      "Bybit vs Binance compared side by side: spot and futures fees, fee discounts, coin selection, copy trading, app experience and availability — and which exchange fits which kind of trader.",
+    socialDescription: "Bybit vs Binance — fees, futures and features compared.",
+    keywords: [
+      "Bybit vs Binance",
+      "Binance vs Bybit",
+      "Bybit or Binance",
+      "Bybit vs Binance fees",
+      "best crypto futures exchange",
+      "Bybit alternative",
+    ],
+    navTitle: "Bybit vs Binance",
+    navBlurb: "Fees, futures and features",
+    eyebrow: "Bybit vs Binance",
+    h1: "Bybit vs Binance: which one should you use?",
+    lead:
+      "Both are among the world's largest exchanges and cover the basics equally well. The differences are in fee discounts, product mix and how the apps feel. Futures-focused traders often lean Bybit; people who want the widest spot selection and ecosystem often lean Binance.",
+    sections: [
+      {
+        id: "table",
+        heading: "At a glance (regular tier)",
+        table: [
+          ["", "Bybit", "Binance"],
+          ["Spot fee (maker/taker)", "0.1% / 0.1%", "0.1% / 0.1% (discount with BNB)"],
+          ["USDT perpetuals", "0.02% maker · 0.055% taker", "0.02% maker · 0.05% taker"],
+          ["Fee discounts", "VIP tiers", "VIP tiers + BNB discount"],
+          ["Copy trading", "Yes", "Yes"],
+          ["Unified margin account", "Unified Trading Account", "Portfolio Margin (eligible users)"],
+          ["US residents", "Not served", "Not served (Binance.US is separate)"],
+        ],
+        paragraphs: ["Fees are each exchange's published regular-tier rates and change often. Check the official fee pages before you trade."],
+      },
+      {
+        id: "bybit-good",
+        heading: "Bybit suits you if…",
+        bullets: [
+          "Futures are your main focus and you want a clean, fast order screen.",
+          "You want spot and derivatives margin in one Unified Trading Account.",
+          "You want to take advantage of new-user missions and rewards.",
+        ],
+      },
+      {
+        id: "binance-good",
+        heading: "Binance suits you if…",
+        bullets: [
+          "Spot coin selection and deep liquidity matter most.",
+          "You hold BNB and can use it for fee discounts.",
+          "You want Binance ecosystem products like Launchpool.",
+        ],
+      },
+      {
+        id: "both",
+        heading: "Or use both",
+        paragraphs: [
+          "Sign-up is free, so many traders keep accounts on both and choose by listing, promotion or fee. On Bybit the referral code only counts if you enter it on the sign-up screen, so check that field before you create your account.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        q: "Is Bybit cheaper than Binance?",
+        a: "Spot fees are 0.1% on both at the regular tier, with a BNB discount on Binance. On USDT perpetuals maker fees are both 0.02%; taker is 0.055% on Bybit and 0.05% on Binance. Rates change.",
+      },
+      {
+        q: "Which is better for beginners?",
+        a: "Both are usable. Bybit's menus are simpler; Binance has more features. Try both with a small amount and keep the one you prefer.",
+      },
+      {
+        q: "Can I have accounts on both Bybit and Binance?",
+        a: "Yes. Sign up and complete KYC separately. On Bybit, enter the referral code during sign-up — it can't be added later.",
+      },
+    ],
+  },
 };
 
 export function getBybitGuide(slug: BybitGuideSlug, locale: string): BybitGuide {
   return (locale === "en" ? EN : KO)[slug];
+}
+
+/** 가이드를 마지막으로 확인한 날짜 */
+export function bybitGuideUpdated(guide: Pick<BybitGuide, "updated">): string {
+  return guide.updated ?? BYBIT_GUIDES_CHECKED;
 }
 
 export function getBybitGuides(locale: string): BybitGuide[] {

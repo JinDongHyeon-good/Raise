@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { COMMUNITY_HIDDEN } from "@/lib/feature-flags";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { getLocalizedBrandName } from "@/lib/brand";
 import { createClient } from "@supabase/supabase-js";
@@ -74,6 +75,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function CommunityPostPage({ params }: Props) {
+  // 커뮤니티 숨김 — 다시 열 때 이 줄 삭제
+  if (COMMUNITY_HIDDEN) notFound();
   const { locale, postId } = await params;
   setRequestLocale(locale);
   if (!UUID_RE.test(postId)) notFound();

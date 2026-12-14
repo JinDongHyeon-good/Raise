@@ -1,3 +1,5 @@
+import { notFound } from "next/navigation";
+import { COMMUNITY_HIDDEN } from "@/lib/feature-flags";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Suspense } from "react";
@@ -17,6 +19,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export default async function CommunityWritePage({ params }: PageProps) {
+  // 커뮤니티 숨김 — 다시 열 때 이 줄 삭제
+  if (COMMUNITY_HIDDEN) notFound();
   const { locale } = await params;
   setRequestLocale(locale);
   return (

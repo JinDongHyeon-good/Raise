@@ -74,6 +74,7 @@ export function HeaderUser() {
           role="menu"
           className="absolute right-0 top-full z-40 mt-2 w-40 overflow-hidden rounded-xl border border-[var(--rz-line)] bg-[var(--rz-panel)] text-sm shadow-[var(--rz-shadow)]"
         >
+          {/* 커뮤니티 숨김 (다시 열 때 주석 해제)
           <Link
             href={`/community?author=${me.id}`}
             onClick={() => setOpen(false)}
@@ -82,6 +83,7 @@ export function HeaderUser() {
           >
             {t("myPosts")}
           </Link>
+          */}
           <button type="button" onClick={() => void changeNickname()} className="block w-full px-3 py-2 text-left hover:bg-[var(--rz-panel-2)]" role="menuitem">
             {t("changeNickname")}
           </button>
