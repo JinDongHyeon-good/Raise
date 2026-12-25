@@ -3,7 +3,6 @@ import { privateJson } from "@/lib/private-response";
 import { apiTranslator } from "@/lib/server-i18n";
 import { getVertexGeminiHeaders, getVertexGeminiUrl, isVertexGeminiConfigured } from "@/lib/gemini-fetch";
 import { getGeminiModelChain } from "@/lib/gemini-models";
-import { AiHardLimitError } from "@/lib/ai-hard-limit";
 import { guardAiRequest } from "@/lib/ai-quota";
 import { requireSessionUser } from "@/lib/board-server";
 
@@ -550,10 +549,6 @@ export async function POST(request: NextRequest) {
     console.error("[gemini-analysis] all models failed", { lastErrorMessage });
     return privateJson({ error: lastErrorMessage }, { status: 502 });
   } catch (error) {
-    if (error instanceof AiHardLimitError) {
-      console.error("[gemini-analysis] AI 총량 한도 도달");
-      return privateJson({ error: t("aiQuota.globalLimit"), code: "ai_global_limit" }, { status: 429 });
-    }
     console.error("[gemini-analysis] unexpected error", error);
     if (error instanceof Error && error.name === "AbortError") {
       return privateJson(

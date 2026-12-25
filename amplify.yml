@@ -18,7 +18,6 @@ frontend:
         - echo "SUPABASE_SECRET_KEY=${SUPABASE_SECRET_KEY}" >> .env.production
         - echo "YOUTUBE_API_KEYS=${YOUTUBE_API_KEYS}" >> .env.production
         - echo "VIDEO_SUMMARY_WORKER_SECRET=${VIDEO_SUMMARY_WORKER_SECRET}" >> .env.production
-        - echo "AUTO_SUMMARY_DAILY_LIMIT=${AUTO_SUMMARY_DAILY_LIMIT}" >> .env.production
 
         # 의존성 설치
         - pnpm install --no-frozen-lockfile

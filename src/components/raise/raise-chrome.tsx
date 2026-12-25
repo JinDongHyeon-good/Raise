@@ -12,14 +12,13 @@ import { getLocalizedBrandName } from "@/lib/brand";
 
 const NAV = [
   { href: "/", key: "navVideos", match: (path: string) => path === "/" },
-  { href: "/summary", key: "navSummaries", match: (path: string) => path.startsWith("/summary") },
   { href: "/chart", key: "navChart", match: (path: string) => path.startsWith("/chart") },
   // 커뮤니티 숨김 (다시 열 때 주석 해제)
   // { href: "/community", key: "navCommunity", match: (path: string) => path.startsWith("/community") },
   { href: "/faq", key: "navFaq", match: (path: string) => path.startsWith("/faq") },
 ] as const;
 
-export function RaiseHeader({ hideReferral = false }: { hideReferral?: boolean } = {}) {
+export function RaiseHeader() {
   const t = useTranslations("common");
   const SERVICE_NAME = getLocalizedBrandName(useLocale() as AppLocale);
   const pathname = usePathname() || "/";
@@ -112,7 +111,7 @@ export function RaiseHeader({ hideReferral = false }: { hideReferral?: boolean }
                 </Link>
               );
             })}
-            {hideReferral ? null : <BybitReferralMenu variant="desktop" />}
+            <BybitReferralMenu variant="desktop" />
           </nav>
 
           <div className="relative z-10 ml-auto flex shrink-0 items-center gap-2 self-center">
@@ -198,7 +197,7 @@ export function RaiseHeader({ hideReferral = false }: { hideReferral?: boolean }
                 </Link>
               );
             })}
-            {hideReferral ? null : <BybitReferralMenu variant="mobile" onNavigate={() => setMenuOpen(false)} />}
+            <BybitReferralMenu variant="mobile" onNavigate={() => setMenuOpen(false)} />
           </nav>
           <LanguageSwitcher variant="list" />
         </aside>
@@ -216,7 +215,7 @@ const FOOTER_LINKS = [
   { href: "/terms", key: "footerTerms" },
 ] as const;
 
-export function RaiseFooter({ hideReferral = false }: { hideReferral?: boolean } = {}) {
+export function RaiseFooter() {
   const t = useTranslations("common");
   const SERVICE_NAME = getLocalizedBrandName(useLocale() as AppLocale);
   return (
@@ -237,7 +236,7 @@ export function RaiseFooter({ hideReferral = false }: { hideReferral?: boolean }
           </p>
         </div>
         <nav className="flex flex-wrap gap-x-4 gap-y-2">
-          {FOOTER_LINKS.filter((link) => !hideReferral || link.href !== "/bybit").map((link) => (
+          {FOOTER_LINKS.map((link) => (
             <Link key={link.href} href={link.href} className="transition hover:text-[var(--rz-text)]">
               {t(link.key)}
             </Link>
@@ -249,21 +248,12 @@ export function RaiseFooter({ hideReferral = false }: { hideReferral?: boolean }
 }
 
 /** 소개·문의·약관 등 텍스트 페이지용 레이아웃 */
-export function RaisePageShell({
-  children,
-  plain = false,
-  hideReferral = false,
-}: {
-  children: React.ReactNode;
-  plain?: boolean;
-  /** 메뉴·하단에서 바이비트 가입 링크를 뺀다 */
-  hideReferral?: boolean;
-}) {
+export function RaisePageShell({ children, plain = false }: { children: React.ReactNode; plain?: boolean }) {
   return (
     <div className="raise-app flex min-h-dvh flex-col bg-[var(--rz-bg)] text-[var(--rz-text)]">
-      <RaiseHeader hideReferral={hideReferral} />
+      <RaiseHeader />
       <div className={`min-h-[calc(100dvh-4rem)] ${plain ? "flex-1" : "raise-prose flex-1"}`}>{children}</div>
-      <RaiseFooter hideReferral={hideReferral} />
+      <RaiseFooter />
     </div>
   );
 }

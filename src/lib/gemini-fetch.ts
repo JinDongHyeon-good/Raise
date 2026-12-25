@@ -1,4 +1,3 @@
-import { AiHardLimitError, takeAi } from "@/lib/ai-hard-limit";
 import { getGoogleAccessToken, getServiceAccountProjectId } from "@/lib/google-service-account";
 
 const RETRYABLE_HTTP_STATUS = new Set([408, 429, 500, 502, 503, 504]);
@@ -12,12 +11,7 @@ export function getVertexGeminiUrl(model: string) {
   return `https://${host}/v1/projects/${project}/locations/${location}/publishers/google/models/${model}:generateContent`;
 }
 
-/**
- * Gemini 호출 헤더. 호출할 때마다(재시도 포함) 새로 불러야 한다 — 여기서 총량 한도를 하나씩 쓴다.
- * 모든 Gemini 호출이 이 헤더를 거치므로 한도를 건너뛰는 경로가 없다. 한도에 닿으면 AiHardLimitError
- */
 export async function getVertexGeminiHeaders(): Promise<Record<string, string>> {
-  if (!(await takeAi("gemini_call"))) throw new AiHardLimitError("AI 호출 총량 한도에 닿았습니다.");
   const token = await getGoogleAccessToken(VERTEX_SCOPE);
   return { "Content-Type": "application/json", Authorization: `Bearer ${token}` };
 }
@@ -182,7 +176,6 @@ export async function callGeminiGenerateContent(options: {
 
       return { ok: true, response, data, text, finishReason };
     } catch (error) {
-      if (error instanceof AiHardLimitError) throw error; // 다시 해도 같다
       const isAbort = error instanceof Error && error.name === "AbortError";
       lastError = isAbort ? "AI 응답 시간이 초과되었습니다." : "AI 서버와 통신하지 못했습니다.";
       const hasBudgetLeft = deadlineAt === undefined || deadlineAt - Date.now() >= MIN_ATTEMPT_MS;
