@@ -71,6 +71,8 @@ export type SummaryJob = {
   lockedUntil: number;
   createdAt: number;
   updatedAt: number;
+  /** 자동 요약(src/lib/auto-summary.ts)이 만든 작업이면 대상 이름. 워커는 모르는 값이지만 그대로 다시 저장한다 */
+  auto?: string;
 };
 
 /** 화면에 내려줄 형태 (받아쓰기 포함) */
@@ -162,7 +164,11 @@ export async function getSummary(videoId: string, lang: SummaryLang = "ko"): Pro
  * 작업이 없으면 만들고 워커를 깨운다. 진행 중인데 멈춘 것 같으면 다시 깨운다.
  * 현재 상태를 바로 돌려준다 (요약을 기다리지 않음).
  */
-export async function ensureSummary(videoId: string, lang: SummaryLang = "ko"): Promise<SummaryView> {
+export async function ensureSummary(
+  videoId: string,
+  lang: SummaryLang = "ko",
+  options: { auto?: string } = {},
+): Promise<SummaryView> {
   let job = await loadJob(videoId, lang);
   let kick = false;
 
@@ -174,6 +180,7 @@ export async function ensureSummary(videoId: string, lang: SummaryLang = "ko"): 
         job = {
           ...sibling,
           lang,
+          auto: options.auto,
           status: "summarizing",
           chunks: sibling.chunks.map((c) => ({ ...c, attempts: 0 })),
           draft: null,
@@ -202,6 +209,7 @@ export async function ensureSummary(videoId: string, lang: SummaryLang = "ko"): 
         v: 1,
         videoId,
         lang,
+        auto: options.auto,
         title: meta.title,
         channelTitle: meta.channelTitle,
         durationSec: meta.durationSec,

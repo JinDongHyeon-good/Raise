@@ -4,12 +4,13 @@ import { locales, localizedPath } from "@/i18n/routing";
 import { getSiteUrl } from "@/lib/brand";
 import { BYBIT_GUIDE_SLUGS, bybitGuideUpdated, getBybitGuide } from "@/lib/bybit-guides";
 import { BYBIT_GUIDE_UPDATED } from "@/lib/bybit-signup-manual";
+import { listPublicSummaryPaths } from "@/lib/public-summaries";
 
 /** 요청마다 생성 — Amplify 는 ISR 캐시를 갱신하지 않아 빌드 시점 글 목록(삭제된 글 포함)이 계속 나갔다 */
 export const dynamic = "force-dynamic";
 
 // 커뮤니티 숨김: "/community" 제외 (다시 열 때 추가)
-const STATIC_PATHS: readonly string[] = ["/", "/chart", "/bybit", "/faq", "/about", "/contact", "/privacy", "/terms"];
+const STATIC_PATHS: readonly string[] = ["/", "/summary", "/chart", "/bybit", "/faq", "/about", "/contact", "/privacy", "/terms"];
 
 async function fetchCommunityPosts() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -56,8 +57,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     localizedEntries(siteUrl, path, {
       // 내용이 정해진 날짜에만 바뀌는 페이지는 실제 수정일을 준다 (매번 '지금'이면 검색엔진이 lastmod 를 무시한다)
       lastModified: path === "/bybit" ? new Date(BYBIT_GUIDE_UPDATED) : now,
-      changeFrequency: path === "/" || path === "/chart" || path === "/community" ? "hourly" : "monthly",
-      priority: path === "/" ? 1 : path === "/chart" || path === "/community" ? 0.9 : path === "/bybit" ? 0.9 : path === "/faq" ? 0.6 : 0.4,
+      changeFrequency: path === "/" || path === "/summary" || path === "/chart" || path === "/community" ? "hourly" : "monthly",
+      priority: path === "/" ? 1 : path === "/summary" || path === "/chart" || path === "/community" ? 0.9 : path === "/bybit" ? 0.9 : path === "/faq" ? 0.6 : 0.4,
     }),
   );
 
@@ -80,5 +81,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  return [...staticEntries, ...guideEntries, ...postEntries];
+  // 공개 영상 요약 — 요약이 있는 언어의 주소만 올린다. 조회에 실패해도 나머지 사이트맵은 내보낸다
+  const summaries = await listPublicSummaryPaths().catch((error: unknown) => {
+    console.error("[sitemap] 요약 목록 조회 실패", error instanceof Error ? error.message : error);
+    return [];
+  });
+  const summaryEntries: MetadataRoute.Sitemap = summaries.flatMap(({ videoId, langs, updatedAt }) => {
+    const urlFor = (lang: "ko" | "en") => new URL(localizedPath(`/summary/${videoId}`, lang), siteUrl).toString();
+    return langs.map((lang) => ({
+      url: urlFor(lang),
+      lastModified: new Date(updatedAt),
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
+      alternates: { languages: Object.fromEntries(langs.map((l) => [l, urlFor(l)])) },
+    }));
+  });
+
+  return [...staticEntries, ...summaryEntries, ...guideEntries, ...postEntries];
 }

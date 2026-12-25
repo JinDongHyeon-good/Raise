@@ -13,4 +13,5 @@ alter table public."YOUTUBE_SEARCH_CACHE" enable row level security;
 create index if not exists youtube_search_cache_fetched_idx on public."YOUTUBE_SEARCH_CACHE" (fetched_at);
 
 -- 30일 지난 캐시 정리는 필요할 때 수동으로:
--- delete from public."YOUTUBE_SEARCH_CACHE" where fetched_at < now() - interval '30 days';
+-- (summary:* 는 공개 요약 페이지 /summary/<videoId> 의 원본이라 지우면 그 페이지가 404가 된다 — 반드시 제외)
+-- delete from public."YOUTUBE_SEARCH_CACHE" where fetched_at < now() - interval '30 days' and query_key not like 'summary:%';

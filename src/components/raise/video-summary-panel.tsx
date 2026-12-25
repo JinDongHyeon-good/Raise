@@ -33,7 +33,7 @@ type View = {
 };
 type Quota = { used: number; limit: number };
 
-function mmss(sec: number) {
+export function mmss(sec: number) {
   const s = Math.max(0, Math.floor(sec));
   const h = Math.floor(s / 3600);
   const m = Math.floor((s % 3600) / 60);
@@ -41,7 +41,7 @@ function mmss(sec: number) {
   return h > 0 ? `${h}:${pad(m)}:${pad(s % 60)}` : `${m}:${pad(s % 60)}`;
 }
 
-function TimeButton({ t, onSeek }: { t: number; onSeek: (sec: number) => void }) {
+export function TimeButton({ t, onSeek }: { t: number; onSeek: (sec: number) => void }) {
   const tr = useTranslations("summary");
   return (
     <button
@@ -55,18 +55,18 @@ function TimeButton({ t, onSeek }: { t: number; onSeek: (sec: number) => void })
   );
 }
 
-function SectionTitle({ children }: { children: React.ReactNode }) {
+export function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mb-2.5 flex items-center gap-2">
+    <span className="mb-2.5 flex items-center gap-2">
       <span className="h-3 w-0.5 shrink-0 rounded-full bg-[var(--rz-accent)]" aria-hidden />
-      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--rz-accent)] sm:tracking-[0.14em]">
+      <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--rz-accent)] sm:tracking-[0.14em]">
         {children}
-      </p>
-    </div>
+      </span>
+    </span>
   );
 }
 
-function SummaryRow({ t, onSeek, children }: { t: number; onSeek: (sec: number) => void; children: React.ReactNode }) {
+export function SummaryRow({ t, onSeek, children }: { t: number; onSeek: (sec: number) => void; children: React.ReactNode }) {
   return (
     <li className="flex flex-col items-start gap-1.5 sm:flex-row sm:gap-3">
       <TimeButton t={t} onSeek={onSeek} />
@@ -76,24 +76,33 @@ function SummaryRow({ t, onSeek, children }: { t: number; onSeek: (sec: number) 
 }
 
 /** 서버가 돌려준 관점 라벨(한국어·영어) → 상승/하락 */
-function stanceDirection(label: string): "up" | "down" | null {
+export function stanceDirection(label: string): "up" | "down" | null {
   const key = label.trim().toLowerCase();
   if (key === "상승" || key === "bullish") return "up";
   if (key === "하락" || key === "bearish") return "down";
   return null;
 }
 
-const STANCE_COLOR: Record<"up" | "down", string> = {
+export const STANCE_COLOR: Record<"up" | "down", string> = {
   up: "text-[var(--rz-up)]",
   down: "text-[var(--rz-down)]",
 };
 
-const STANCE_BG: Record<"up" | "down", string> = {
+export const STANCE_BG: Record<"up" | "down", string> = {
   up: "border-[var(--rz-up)]/30 bg-[var(--rz-up)]/10",
   down: "border-[var(--rz-down)]/30 bg-[var(--rz-down)]/10",
 };
 
-export function VideoSummaryPanel({ videoId, onSeek }: { videoId: string; onSeek: (sec: number) => void }) {
+export function VideoSummaryPanel({
+  videoId,
+  onSeek,
+  onSummaryPage = false,
+}: {
+  videoId: string;
+  onSeek: (sec: number) => void;
+  /** 공개 요약 페이지(/summary/<id>) 안에서 쓸 때 — 바이비트 안내와 공개 페이지 링크를 넣지 않는다 */
+  onSummaryPage?: boolean;
+}) {
   const { me, requireLogin, refresh } = useAuth();
   const t = useTranslations("summary");
   const locale = useLocale();
@@ -206,7 +215,7 @@ export function VideoSummaryPanel({ videoId, onSeek }: { videoId: string; onSeek
               {me && usage ? t("usageToday", { used: usage.used, limit: usage.limit }) : t("loginDailyLimit")}
             </p>
             {error ? <p className="mt-2 text-xs text-[var(--rz-up)]">{error}</p> : null}
-            {quotaHit ? (
+            {quotaHit && !onSummaryPage ? (
               <Link
                 href="/bybit#bybit-ai-bonus"
                 className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#f7a600] transition hover:brightness-110"
@@ -260,7 +269,7 @@ export function VideoSummaryPanel({ videoId, onSeek }: { videoId: string; onSeek
       ) : null}
 
       {error ? <p className="relative mt-3 pl-2 text-xs text-[var(--rz-up)] sm:pl-3">{error}</p> : null}
-      {quotaHit ? (
+      {quotaHit && !onSummaryPage ? (
         <Link
           href="/bybit#bybit-ai-bonus"
           className="relative mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#f7a600] transition hover:brightness-110"
@@ -384,6 +393,14 @@ export function VideoSummaryPanel({ videoId, onSeek }: { videoId: string; onSeek
             {summary.dropped > 0 ? <p>{t("disclaimerDropped", { count: summary.dropped })}</p> : null}
             <p>{t("disclaimerSeek")}</p>
             <p>{t("disclaimerNotice")}</p>
+            {!onSummaryPage && !summary.noSpeech && summary.overview.length > 0 ? (
+              <Link
+                href={`/summary/${videoId}`}
+                className="mt-1.5 inline-block font-medium text-[var(--rz-accent)] underline-offset-2 hover:underline"
+              >
+                {t("publicPage")} →
+              </Link>
+            ) : null}
           </div>
 
         </div>

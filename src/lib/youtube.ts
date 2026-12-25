@@ -273,7 +273,14 @@ async function excludeShorts<T extends { id: string; title: string; duration: st
   return videos.filter((_, i) => !verdicts[i]);
 }
 
-async function fetchFromApi(query: string, page: number, pageToken: string | null, lang: SearchLang): Promise<YoutubeSearchResult> {
+async function fetchFromApi(
+  query: string,
+  page: number,
+  pageToken: string | null,
+  lang: SearchLang,
+  /** search.list 에 덧붙이거나 바꿀 값 (예: order, publishedAfter) */
+  overrides: Record<string, string> = {},
+): Promise<YoutubeSearchResult> {
   // search.list = 100 units (maxResults와 무관하므로 최대치 50개를 한 번에)
   const { data: search, credential } = await ytGet<{ items?: SearchItem[]; nextPageToken?: string }>("search", {
     ...(pageToken ? { pageToken } : {}),
@@ -285,6 +292,7 @@ async function fetchFromApi(query: string, page: number, pageToken: string | nul
     regionCode: SEARCH_LOCALE[lang].regionCode,
     relevanceLanguage: SEARCH_LOCALE[lang].relevanceLanguage,
     safeSearch: "moderate",
+    ...overrides,
   });
 
   // 라이브 중·예정 방송 제외
@@ -397,6 +405,15 @@ export async function searchYoutube(
     }
     throw error;
   }
+}
+
+/**
+ * 최근 withinMs 안에 올라온 영상을 조회수순으로 (자동 요약 대상 고르기용). 캐시하지 않는다 — 1번에 101 units
+ */
+export async function searchRecentPopular(rawQuery: string, lang: SearchLang, withinMs: number): Promise<YoutubeVideo[]> {
+  const publishedAfter = new Date(Date.now() - withinMs).toISOString().replace(/\.\d+Z$/, "Z");
+  const { videos } = await fetchFromApi(normalizeQuery(rawQuery), 0, null, lang, { order: "viewCount", publishedAfter });
+  return videos.sort((a, b) => (b.viewCount ?? 0) - (a.viewCount ?? 0));
 }
 
 // ── 단일 영상 정보 (요약 전 검증용, videos.list = 1 unit) ──

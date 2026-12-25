@@ -146,6 +146,35 @@ async function saveJob(job: SummaryJob) {
   if (!res.ok) throw new Error(`DB 저장 실패 ${res.status}: ${await res.text()}`);
 }
 
+/**
+ * 이 실행이 작업을 잡는다. 읽은 뒤 다른 실행이 먼저 바꿨으면 false.
+ * 조건부 수정 한 번으로 처리해, 동시에 여러 번 불려도 같은 단계를 두 번 (=AI 비용 두 번) 돌리지 않는다.
+ */
+async function claimJob(job: SummaryJob): Promise<boolean> {
+  const seen = job.updatedAt;
+  job.updatedAt = Math.max(Date.now(), seen + 1);
+  job.lockedUntil = Date.now() + LOCK_MS;
+  const filter = `query_key=eq.${encodeURIComponent(keyOf(job.videoId, job.lang ?? "ko"))}&${encodeURIComponent("payload->updatedAt")}=eq.${seen}`;
+  const res = await fetch(`${env("SUPABASE_URL")}/rest/v1/YOUTUBE_SEARCH_CACHE?${filter}&select=query_key`, {
+    method: "PATCH",
+    headers: dbHeaders({ Prefer: "return=representation" }),
+    body: JSON.stringify({ payload: job, fetched_at: new Date().toISOString() }),
+  });
+  if (!res.ok) throw new Error(`DB 잠금 실패 ${res.status}: ${await res.text()}`);
+  return ((await res.json()) as unknown[]).length === 1;
+}
+
+/** Gemini 호출 총량 한도 (supabase/sql/ai_hard_limit.sql). 허가를 못 받거나 확인이 안 되면 던진다 → 호출하지 않는다 */
+async function takeGeminiCall() {
+  const res = await fetch(`${env("SUPABASE_URL")}/rest/v1/rpc/ai_take`, {
+    method: "POST",
+    headers: dbHeaders(),
+    body: JSON.stringify({ p_scope: "gemini_call" }),
+  });
+  if (!res.ok) throw new Error(`AI 한도 확인 실패 ${res.status}`);
+  if ((await res.json()) !== true) throw new Error("AI 호출 총량 한도에 닿음");
+}
+
 // ── Vertex AI (서비스 계정 JWT) ──────────────────────────
 
 let cachedToken: { token: string; exp: number } | null = null;
@@ -199,6 +228,7 @@ async function generate(opts: {
   thinkingLow?: boolean;
   maxOutputTokens?: number;
 }): Promise<string> {
+  await takeGeminiCall();
   const sa = serviceAccount();
   const location = env("GOOGLE_VERTEX_LOCATION") || "global";
   const host = location === "global" ? "aiplatform.googleapis.com" : `${location}-aiplatform.googleapis.com`;
@@ -627,8 +657,7 @@ async function step(videoId: string, lang: Lang): Promise<boolean> {
   if (!job || job.status === "done" || job.status === "failed") return false;
   if (job.lockedUntil > Date.now()) return false;
 
-  job.lockedUntil = Date.now() + LOCK_MS;
-  await saveJob(job);
+  if (!(await claimJob(job))) return false;
 
   try {
     if (job.status === "transcribing") {
