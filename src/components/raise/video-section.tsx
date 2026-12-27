@@ -14,69 +14,18 @@ import { useVideoFilterDefault } from "@/hooks/use-video-filter-default";
 import {
   activeFilterCount,
   applyVideoFilters,
+  DEFAULT_FILTERS,
   type VideoFilters,
 } from "@/lib/video-filters";
-
-export type Video = {
-  id: string;
-  title: string;
-  channelTitle: string;
-  channelId?: string;
-  publishedAt: string;
-  thumbnail: string;
-  viewCount: number | null;
-  duration: string | null;
-};
+import { formatCount, formatDuration, timeAgo, type Video, type VideoPage } from "@/lib/video-format";
 
 type Page = { videos: Video[]; nextPageToken: string | null };
 
-
 /** 한 번에 더 보여줄 개수 / 서버에서 받을 수 있는 최대 페이지 (서버 MAX_PAGES와 맞춤) */
 const REVEAL_STEP = 12;
+/** 모아보기 페이지에서 처음(서버 HTML 포함) 보여 줄 개수 */
+const COLLECTION_FIRST = 24;
 const MAX_PAGES = 4;
-
-/** 조회수 — ko: 1.2만회 / en: 12K views */
-export function formatCount(n: number | null, locale = "ko") {
-  if (n === null) return "";
-  if (locale !== "ko") {
-    const compact = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 }).format(n);
-    return `${compact} ${n === 1 ? "view" : "views"}`;
-  }
-  if (n >= 100_000_000) return `${(n / 100_000_000).toFixed(1)}억회`;
-  if (n >= 10_000) return `${(n / 10_000).toFixed(n >= 100_000 ? 0 : 1)}만회`;
-  if (n >= 1_000) return `${(n / 1_000).toFixed(1)}천회`;
-  return `${n}회`;
-}
-
-function formatDuration(iso: string | null) {
-  if (!iso) return "";
-  const m = iso.match(/P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/);
-  if (!m) return "";
-  const [, d, h, min, s] = m.map((v) => Number(v ?? 0));
-  const hours = d * 24 + h;
-  const pad = (n: number) => String(n).padStart(2, "0");
-  return hours > 0 ? `${hours}:${pad(min)}:${pad(s)}` : `${min}:${pad(s)}`;
-}
-
-/** 업로드 시점 — ko: 3시간 전 / en: 3 hours ago */
-export function timeAgo(iso: string, locale = "ko") {
-  const diff = Date.now() - new Date(iso).getTime();
-  const min = Math.floor(diff / 60_000);
-  const hr = Math.floor(min / 60);
-  const day = Math.floor(hr / 24);
-  const mon = Math.floor(day / 30);
-  if (locale !== "ko") {
-    const rtf = new Intl.RelativeTimeFormat("en", { numeric: "always" });
-    if (min < 60) return rtf.format(-Math.max(1, min), "minute");
-    if (hr < 24) return rtf.format(-hr, "hour");
-    if (day < 30) return rtf.format(-day, "day");
-    return mon < 12 ? rtf.format(-mon, "month") : rtf.format(-Math.floor(mon / 12), "year");
-  }
-  if (min < 60) return `${Math.max(1, min)}분 전`;
-  if (hr < 24) return `${hr}시간 전`;
-  if (day < 30) return `${day}일 전`;
-  return mon < 12 ? `${mon}개월 전` : `${Math.floor(mon / 12)}년 전`;
-}
 
 /**
  * 검색 배지는 현재 언어의 종목 이름으로 만든다
@@ -86,12 +35,18 @@ export function VideoSection({
   coinName,
   coinNameEn,
   hideTitle = false,
+  collection = false,
+  initialPage = null,
 }: {
   /** 한국어 종목 이름 */
   coinName: string;
   /** 영어 종목 이름 (없으면 coinName) */
   coinNameEn?: string;
   hideTitle?: boolean;
+  /** 코인별 모아보기 페이지(/videos/...): 최신순 기본, 목록 아래 설명을 읽을 수 있게 자동 로딩 대신 '더 보기' 버튼 */
+  collection?: boolean;
+  /** 서버가 받아 둔 첫 검색 결과 — 있으면 목록이 HTML 에 들어가고 첫 요청을 생략한다 */
+  initialPage?: VideoPage | null;
 }) {
   const t = useTranslations("video");
   const locale = useLocale();
@@ -107,7 +62,7 @@ export function VideoSection({
   // 필터 (정렬·업로드 날짜·길이). 저장된 기본값 위에 이번 화면에서 바꾼 값을 덮어쓴다
   const filterDefault = useVideoFilterDefault();
   const savedFilters = filterDefault.saved;
-  const [filterOverride, setFilterOverride] = useState<VideoFilters | null>(null);
+  const [filterOverride, setFilterOverride] = useState<VideoFilters | null>(collection ? { ...DEFAULT_FILTERS, order: "date" } : null);
   const filters = filterOverride ?? savedFilters;
   const [filterOpen, setFilterOpen] = useState(false);
   // 내 키워드·채널 (계정에 저장) — 추가·삭제는 필터 창 안의 관리 창에서
@@ -131,10 +86,12 @@ export function VideoSection({
   const customKey = custom ? `${lang}|k:${selKeywords.join("\u0001")}|c:${selChannels.join(",")}` : "";
   const filterCount = activeFilterCount(filters) + selKeywords.length + selChannels.length;
 
-  const [pages, setPages] = useState<{ key: string; list: Page[]; error: string | null }>({ key: "", list: [], error: null });
+  const [pages, setPages] = useState<{ key: string; list: Page[]; error: string | null }>(() =>
+    initialPage ? { key: initialPage.query, list: [initialPage], error: null } : { key: "", list: [], error: null },
+  );
   const [customFeed, setCustomFeed] = useState<{ key: string; videos: Video[]; error: string | null }>({ key: "", videos: [], error: null });
   const [loadingMore, setLoadingMore] = useState(false);
-  const [visible, setVisible] = useState(REVEAL_STEP);
+  const [visible, setVisible] = useState(collection ? COLLECTION_FIRST : REVEAL_STEP);
   const [playing, setPlaying] = useState<Video | null>(null);
   const [playStart, setPlayStart] = useState(0);
   const sentinel = useRef<HTMLDivElement | null>(null);
@@ -156,9 +113,12 @@ export function VideoSection({
   useEffect(() => {
     if (custom) return;
     let alive = true;
-    fetch(`/api/youtube/search?q=${encodeURIComponent(query)}&lang=${lang}`, { headers: { "x-ui-locale": locale } })
-      .then(async (res) => {
-        const data = (await res.json()) as Partial<Page> & { error?: string };
+    const request: Promise<Partial<Page> & { error?: string }> =
+      initialPage?.query === query
+        ? Promise.resolve(initialPage)
+        : fetch(`/api/youtube/search?q=${encodeURIComponent(query)}&lang=${lang}`, { headers: { "x-ui-locale": locale } }).then((res) => res.json());
+    request
+      .then((data) => {
         if (!alive) return;
         setPages(
           data.videos
@@ -170,7 +130,7 @@ export function VideoSection({
     return () => {
       alive = false;
     };
-  }, [custom, query, lang, locale, loadFailed]);
+  }, [custom, query, lang, locale, loadFailed, initialPage]);
 
   // 체크한 키워드(각각 검색) + 체크한 채널(최신 영상)을 합쳐서
   useEffect(() => {
@@ -258,13 +218,25 @@ export function VideoSection({
   // 무한 스크롤: 목록 끝이 보이면 더 불러오기
   useEffect(() => {
     const el = sentinel.current;
-    if (!el || !hasMore) return;
+    if (!el || !hasMore || collection) return;
     const observer = new IntersectionObserver((entries) => {
       if (entries.some((e) => e.isIntersecting)) void loadMore();
     }, { rootMargin: "600px 0px" });
     observer.observe(el);
     return () => observer.disconnect();
-  }, [hasMore, loadMore]);
+  }, [hasMore, loadMore, collection]);
+
+  // /videos 에서 고른 영상(#v=영상ID)을 바로 재생한다. 쿼리스트링이면 검색엔진에 같은 페이지가 주소만 바뀌어 쌓인다
+  useEffect(() => {
+    const id = initialPage ? window.location.hash.match(/^#v=([\w-]{11})$/)?.[1] : undefined;
+    const target = id ? initialPage?.videos.find((v) => v.id === id) : undefined;
+    if (!target) return;
+    const frame = window.requestAnimationFrame(() => {
+      setPlaying(target);
+      document.getElementById("videos")?.scrollIntoView();
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [initialPage]);
 
   // 검색어로 찾으면 체크한 키워드·채널은 풀린다 (검색이 우선)
   const runSearch = (q: string) => {
@@ -504,7 +476,8 @@ export function VideoSection({
                     {v.title}
                   </p>
                   <p className="mt-0.5 truncate text-[11px] text-[var(--rz-muted)] sm:mt-1 sm:text-xs">{v.channelTitle}</p>
-                  <p className="truncate text-[11px] text-[var(--rz-muted)] sm:text-xs">
+                  {/* 서버와 브라우저의 '지금'이 달라 '3분 전' 표기가 어긋날 수 있다 */}
+                  <p suppressHydrationWarning className="truncate text-[11px] text-[var(--rz-muted)] sm:text-xs">
                     {[formatCount(v.viewCount, locale), timeAgo(v.publishedAt, locale)].filter(Boolean).join(" · ")}
                   </p>
                 </button>
@@ -517,7 +490,18 @@ export function VideoSection({
         </div>
       )}
 
-      {!loading && hasMore ? (
+      {!loading && hasMore && collection ? (
+        <div className="flex justify-center pt-5">
+          <button
+            type="button"
+            onClick={() => void loadMore()}
+            disabled={loadingMore}
+            className="rounded-xl border border-[var(--rz-line-strong)] px-6 py-2.5 text-sm font-medium transition hover:bg-[var(--rz-panel)] disabled:opacity-50"
+          >
+            {loadingMore ? t("loadingMore") : t("loadMore")}
+          </button>
+        </div>
+      ) : !loading && hasMore ? (
         <div ref={sentinel} className="flex justify-center py-5" aria-hidden={!loadingMore}>
           {loadingMore ? (
             <div className="rz-linear-indeterminate w-full max-w-xs" role="status" aria-label={t("loadingMore")}>

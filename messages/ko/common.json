@@ -25,5 +25,6 @@
   "errorBody": "일시적인 오류예요. 잠시 후 다시 시도해 주세요.",
   "goHome": "홈으로",
   "goCommunity": "커뮤니티",
-  "retry": "다시 시도"
+  "retry": "다시 시도",
+  "footerVideos": "코인 분석 영상"
 }

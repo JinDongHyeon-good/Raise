@@ -98,5 +98,27 @@
     "none": "아직 추가한 채널이 없어요.",
     "subscribers": "구독자 {count}명",
     "chipTitle": "{channel} 영상만 보기"
+  },
+  "loadMore": "더 보기",
+  "hub": {
+    "home": "홈",
+    "nav": "코인 분석 영상",
+    "title": "코인 분석 영상 모아보기",
+    "metaTitle": "코인 분석 영상 모아보기 – 비트코인·알트코인 유튜브 최신 전망",
+    "metaDescription": "비트코인·이더리움·리플·솔라나 등 코인 분석 유튜브 영상을 코인별 최신순으로 모았습니다. 여러 유튜버의 전망과 차트분석을 비교하고 긴 영상은 AI로 요약하세요.",
+    "lead": "여러 유튜버의 최신 코인 분석을 코인별로 모았습니다. 채널을 하나씩 찾아다니지 않고 전망을 비교하고, 긴 영상은 AI 요약으로 핵심만 확인하세요.",
+    "coinTitle": "{name} 분석 영상 모아보기",
+    "coinSection": "{name} 분석 영상",
+    "seeAll": "전체 보기",
+    "coinNav": "코인별 모아보기",
+    "updated": "{date} 기준",
+    "weekCount": "최근 7일 영상 {count}개",
+    "channelsTitle": "이 목록에 많이 나온 채널",
+    "channelCount": "{count}개",
+    "pointsTitle": "{name} 분석 영상, 이렇게 비교해 보세요",
+    "faqTitle": "자주 묻는 질문",
+    "otherCoins": "다른 코인 분석 영상",
+    "empty": "지금은 영상을 불러오지 못했어요. 코인별 페이지에서 다시 확인해 주세요.",
+    "disclaimer": "영상은 YouTube 검색 결과이며 저작권은 각 채널에 있습니다. 영상 속 전망은 제작자의 의견으로, 투자 권유가 아닙니다."
   }
 }

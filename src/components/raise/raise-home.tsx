@@ -10,6 +10,7 @@ import { useMarketTickers } from "@/hooks/use-market-tickers";
 import { ASSETS, type Asset, type Market } from "@/lib/markets";
 import type { AppLocale } from "@/i18n/routing";
 import { getLocalizedBrandName } from "@/lib/brand";
+import { Link } from "@/navigation";
 
 export default function RaiseHome({ children }: { children?: ReactNode }) {
   const t = useTranslations("home");
@@ -46,10 +47,15 @@ export default function RaiseHome({ children }: { children?: ReactNode }) {
       <main className="rz-container space-y-5 py-5 sm:py-7">
         <h1 className="sr-only">{t("srTitle", { brand: serviceName })}</h1>
 
-        <header className="space-y-1.5">
+        <header className="flex items-end justify-between gap-3">
           <h2 className="font-[family-name:var(--font-brand-display)] text-xl font-semibold tracking-tight sm:text-2xl">
             {t("relatedVideos", { name: marketTabLabel })}
           </h2>
+          {market === "crypto" ? (
+            <Link href="/videos" className="shrink-0 pb-0.5 text-xs text-[var(--rz-muted)] transition hover:text-white sm:text-sm">
+              {t("byCoin")} →
+            </Link>
+          ) : null}
         </header>
 
         <VideoSection coinName={coin.name} coinNameEn={coin.nameEn} hideTitle />

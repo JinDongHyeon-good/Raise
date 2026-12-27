@@ -25,5 +25,6 @@
   "errorBody": "This is a temporary error. Please try again in a moment.",
   "goHome": "Home",
   "goCommunity": "Community",
-  "retry": "Try again"
+  "retry": "Try again",
+  "footerVideos": "Crypto analysis videos"
 }

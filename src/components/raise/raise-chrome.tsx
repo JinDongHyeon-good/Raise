@@ -11,7 +11,7 @@ import type { AppLocale } from "@/i18n/routing";
 import { getLocalizedBrandName } from "@/lib/brand";
 
 const NAV = [
-  { href: "/", key: "navVideos", match: (path: string) => path === "/" },
+  { href: "/", key: "navVideos", match: (path: string) => path === "/" || path.startsWith("/videos") },
   { href: "/chart", key: "navChart", match: (path: string) => path.startsWith("/chart") },
   // 커뮤니티 숨김 (다시 열 때 주석 해제)
   // { href: "/community", key: "navCommunity", match: (path: string) => path.startsWith("/community") },
@@ -207,6 +207,7 @@ export function RaiseHeader() {
 }
 
 const FOOTER_LINKS = [
+  { href: "/videos", key: "footerVideos" },
   { href: "/bybit", key: "footerBybit" },
   { href: "/faq", key: "footerFaq" },
   { href: "/about", key: "footerAbout" },

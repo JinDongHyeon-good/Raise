@@ -343,20 +343,22 @@ async function fetchFromApi(query: string, page: number, pageToken: string | nul
 
 /**
  * 캐시 우선 검색. allowNetwork=false면 캐시에 없을 때 API를 부르지 않고 null.
+ * maxAgeMs: 이보다 새로운 캐시는 그대로 쓴다 (기본 FRESH_MS).
  */
 export async function searchYoutube(
   rawQuery: string,
-  options: { allowNetwork?: boolean; page?: number; lang?: SearchLang } = {},
+  options: { allowNetwork?: boolean; page?: number; lang?: SearchLang; maxAgeMs?: number } = {},
 ): Promise<{ result: YoutubeSearchResult; source: CacheSource } | null> {
   const query = normalizeQuery(rawQuery);
   const page = Math.min(MAX_PAGES - 1, Math.max(0, options.page ?? 0));
   const lang: SearchLang = options.lang === "en" ? "en" : "ko";
   const key = cacheKey(query, page, lang);
   const now = Date.now();
+  const maxAge = options.maxAgeMs ?? FRESH_MS;
 
   let cached: YoutubeSearchResult | null = l1.get(key) ?? null;
   let source: CacheSource = "memory";
-  if (!cached || now - cached.fetchedAt >= FRESH_MS) {
+  if (!cached || now - cached.fetchedAt >= maxAge) {
     const fromDb = await l2Get(key).catch(() => null);
     if (fromDb && (!cached || fromDb.fetchedAt > cached.fetchedAt)) {
       cached = fromDb;
@@ -365,7 +367,7 @@ export async function searchYoutube(
     }
   }
 
-  if (cached && now - cached.fetchedAt < FRESH_MS) return { result: cached, source };
+  if (cached && now - cached.fetchedAt < maxAge) return { result: cached, source };
   if (options.allowNetwork === false) return cached && now - cached.fetchedAt < STALE_MS ? { result: cached, source: "stale" } : null;
 
   let pending = inflight.get(key);

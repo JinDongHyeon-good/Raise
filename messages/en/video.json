@@ -98,5 +98,27 @@
     "none": "No channels yet.",
     "subscribers": "{count} subscribers",
     "chipTitle": "Only {channel} videos"
+  },
+  "loadMore": "Load more",
+  "hub": {
+    "home": "Home",
+    "nav": "Crypto analysis videos",
+    "title": "Crypto Analysis Videos",
+    "metaTitle": "Crypto Analysis Videos – Latest Bitcoin & Altcoin Predictions",
+    "metaDescription": "The latest crypto analysis videos from YouTube, grouped by coin: Bitcoin, Ethereum, XRP, Solana and more. Compare predictions and summarize long videos with AI.",
+    "lead": "The latest crypto analysis from many YouTubers, grouped by coin. Compare predictions without hopping between channels, and let AI summarize the long ones.",
+    "coinTitle": "{name} Analysis Videos",
+    "coinSection": "{name} analysis videos",
+    "seeAll": "See all",
+    "coinNav": "Browse by coin",
+    "updated": "As of {date}",
+    "weekCount": "{count, plural, one {# video} other {# videos}} in the last 7 days",
+    "channelsTitle": "Most featured channels in this list",
+    "channelCount": "{count, plural, one {# video} other {# videos}}",
+    "pointsTitle": "How to compare {name} analysis videos",
+    "faqTitle": "FAQ",
+    "otherCoins": "Analysis videos for other coins",
+    "empty": "Videos could not be loaded right now. Please try a coin page below.",
+    "disclaimer": "Videos come from YouTube search results and belong to their channels. Predictions are the creators' opinions, not investment advice."
   }
 }
