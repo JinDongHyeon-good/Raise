@@ -381,6 +381,10 @@ p { margin: 0; }
 @media (max-width: 1359px) { .decor span { --drift: 14px !important; top: -62px; width: auto; } .decor span img { width: auto; height: 126px; } .decor .l { left: 28px; } .decor .r { right: 28px; } .decor span + span { display: none; } }
 @media (max-width: 800px) { .decor span { --drift: 6px !important; top: -48px; } .decor span img { height: 82px; } .decor .l { left: 18px; } .decor .r { right: 18px; } }
 .decor img { width: 100%; height: auto; transform-origin: 50% 100%; animation: float 7s ease-in-out var(--delay) infinite; filter: drop-shadow(0 14px 14px rgb(98 58 54 / .14)); }
+/* 풍선을 잡고 날아가는 토끼: 풍선을 축으로 흔들리고, 스크롤하면 옆으로도 날아간다 */
+.decor .fly { --fx: -16px; } .decor .fly.l { --fx: 8px; } .decor .fly img { transform-origin: 50% 18%; animation-name: dangle; }
+@media (max-width: 1359px) { .section:has(> .decor .fly) { padding-top: 124px; } .decor .fly { --fx: -12vw; top: -64px; } .decor .fly.l { --fx: 12vw; } .decor .fly img { height: 170px; } .decor .fly.r { right: 16vw; } .decor .fly.l { left: 16vw; } }
+@media (max-width: 800px) { .section:has(> .decor .fly) { padding-top: 94px; } .decor .fly { top: -46px; } .decor .fly img { height: 122px; } }
 
 .pop .phrases button, .pop .phrases li > span { color: var(--ink); border-color: transparent; }
 .pop .phrases button:hover { border-color: var(--rose); }
@@ -457,7 +461,7 @@ p { margin: 0; }
 
 /* 스크롤에 맞춰 떠오르기. 지원하지 않는 브라우저에서는 처음부터 보인다 */
 @supports (animation-timeline: view()) {
-  .decor span { animation: drift linear both; animation-timeline: view(); }
+  .decor span { animation: drift linear both; animation-timeline: view(); } .decor .fly { animation-name: fly; }
   .balloons li, .product, .cards li, .head, .points > div { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 85%; }
   .balloons li { --rise: 70px; } .balloons li:nth-child(2n) { --rise: 40px; } .balloons li:nth-child(3n) { --rise: 100px; }
 }
@@ -467,6 +471,8 @@ p { margin: 0; }
 @keyframes drop { from { opacity: 0; transform: scale(.92) translateY(-10px); } }
 @keyframes float { 0%, 100% { transform: rotate(-4deg); } 50% { transform: translateY(-14px) rotate(4deg); } }
 @keyframes sway { 0%, 100% { transform: rotate(-1.8deg); } 50% { transform: rotate(1.8deg) translateY(-3px); } }
+@keyframes dangle { 0%, 100% { transform: rotate(-5deg); } 50% { transform: translateY(-8px) rotate(5deg); } }
+@keyframes fly { from { transform: translate(calc(var(--fx) * -1), var(--drift)); } to { transform: translate(var(--fx), calc(var(--drift) * -1)); } }
 @keyframes drift { from { transform: translateY(var(--drift)); } to { transform: translateY(calc(var(--drift) * -1)); } }
 @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 @keyframes slide { to { transform: translateX(-50%); } }

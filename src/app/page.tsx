@@ -28,7 +28,7 @@ export default function HomePage() {
       <Hero />
 
       <section className="section">
-        <Decor items={[{ b: "gold", side: "r", w: 140, y: "-70px" }]} />
+        <Decor items={[{ b: "bunny-haru", side: "r", w: 146, x: "4px", y: "-70px" }]} />
         <div className="wrap">
           <div className="head"><div><h2>마음에 드는 풍선을 골라 보세요</h2><p>누르면 스마트스토어에서 바로 주문할 수 있어요. 계좌이체도 돼요.</p></div></div>
           <ProductList even />
@@ -50,7 +50,7 @@ export default function HomePage() {
       </section>
 
       <section className="section bg-blush">
-        <Decor items={[{ b: "pearl", side: "l", w: 120, y: "-80px", drift: 40 }]} />
+        <Decor items={[{ b: "bunny-pearl", side: "l", w: 108, x: "14px", y: "-100px", drift: 40 }]} />
         <div className="wrap">
           <div className="head"><div><h2>뭐라고 적을지 막막하다면</h2><p>마음에 드는 한 줄을 누르면 복사돼요. 주문할 때 그대로 붙여 넣으세요.</p></div><Link className="more" href="/phrases">문구 전체 보기 ›</Link></div>
         </div>
@@ -67,7 +67,7 @@ export default function HomePage() {
       </section>
 
       <section className="section bg-cream">
-        <Decor items={[{ b: "heart", side: "l", w: 130, x: "8vw", y: "6%" }, { b: "confetti", side: "r", w: 130, x: "8vw", y: "44%" }]} />
+        <Decor items={[{ b: "bunny-heart", side: "r", w: 160, x: "8vw", y: "10%" }, { b: "confetti", side: "l", w: 130, x: "8vw", y: "46%" }]} />
         <div className="wrap narrow">
           <div className="head"><h2>다들 이런 걸 궁금해하세요</h2></div>
           <FaqSearch faqs={faqGroups.flatMap((g) => g.items)} />
