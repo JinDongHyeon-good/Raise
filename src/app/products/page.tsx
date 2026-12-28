@@ -14,7 +14,7 @@ export default function ProductsPage() {
         <Crumbs items={[{ label: "풍선 상품", href: "/products" }]} />
         <div style={{ padding: "28px 0 40px" }}>
           <h1>헬륨풍선 상품과 가격</h1>
-          <p className="lead">문구를 넣는 큰 풍선부터 아이 손에 쥐여 주는 작은 하트까지 다섯 가지입니다. 상품을 누르면 실제 제작 사진과 문구 요령을 볼 수 있습니다.</p>
+          <p className="lead">축 칠순, 젠더리빌, 로또풍선을 가장 많이 만듭니다. 가격이 적힌 상품을 누르면 스마트스토어 상세페이지로 바로 이동합니다.</p>
         </div>
         <ProductList />
         <p className="small" style={{ marginTop: 28 }}>할인과 옵션에 따라 금액이 달라질 수 있습니다. <Link className="text-link" href="/occasions/gender-reveal">젠더리빌 풍선</Link>도 스마트스토어에서 주문하실 수 있습니다.</p>

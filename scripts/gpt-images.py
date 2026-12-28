@@ -34,6 +34,7 @@ JOBS = {
     "anniversary": (["heart"], W, "Tone-on-tone vivid red set. Two clear coupe glasses with sparkling wine on a red cylinder and a single red tulip, one large glossy red foil heart balloon with white lettering." + ball("foil heart balloon", "우리 1주년")),
     "pet": (["pastel"], W, "Clear sky blue set. A happy small white West Highland terrier wearing a small orange party hat sitting next to a tiny dog cake on a white cylinder, one large clear bubble balloon filled with orange, white and blue balloons." + ball("clear bubble balloon", "생일 축하해")),
     "wedding": (["wedding"], W, "Pure white on white set with crisp shadows. Three white cylinders of different heights with white calla lilies in a clear glass cylinder, one large clear silver confetti bubble balloon." + ball("clear confetti balloon", "Happy Wedding Day")),
+    "flowergirl": (["heart"], W, "Calm warm ivory set. A small white woven flower basket full of white rose petals and one pair of tiny white satin children's shoes on a low ivory plinth, a few petals on the floor, one matte pearl white foil heart balloon on a white stick with black lettering." + ball("foil heart balloon on a white stick", "신부 입장!")),
     "proposal": (["wedding"], W, "Midnight navy set with a warm round spotlight on the backdrop. A single modern bouquet of red roses and a small open white ring box on a navy cube, five slim lit candles, one large clear silver confetti bubble balloon." + ball("clear confetti balloon", "나랑 결혼해 줄래?")),
     "bridal": (["heart"], W, "Fresh lilac set. Two champagne coupes and a small stack of white macarons on a lilac cylinder, a short white tulle veil floating beside it, one large matte white foil heart balloon." + ball("foil heart balloon", "Bride to be")),
     "retirement": (["haru"], W, "Clean teal set. A modern black leather tote briefcase, one fountain pen and a bouquet of orange and white tulips on a teal cube, one large pearly white balloon." + ball("pearly white balloon", "그동안 고생 많으셨습니다")),
@@ -57,15 +58,11 @@ JOBS = {
     "g-travel": (["haru"], W, "A blank pearly white balloon tied to the handle of a bright yellow suitcase near a large airport window with blue sky and a blurred plane." + NOTEXT),
     "g-dispose": ([], W, "Deflated colourful latex and foil balloons neatly folded in a brown kraft paper bag on a light wooden floor, scissors and ribbon beside it, green plant in the back." + NOTEXT),
     # 배경
-    "bg-hero": ([], W, "Seamless photo studio backdrop in an extremely pale, clear, fresh baby pink that is almost white, brightest in the middle, wall melting smoothly into the floor, perfectly even modern softbox light, completely empty. No leaf shadows, no dusty or salmon tone."),
-    "bg-contact": ([], W, "Seamless studio backdrop in an extremely pale clear baby pink, almost white, with three glossy modern balloons partly cropped at the bottom left corner (white, baby pink) and two at the top right corner (sky blue, clear transparent), crisp clean light, the centre two thirds completely empty." + NOTEXT),
-    "s-silk": ([], W, "Smooth modern blurred colour gradient, extremely pale: baby pink at the left melting into white and a touch of peach at the right, like light through frosted glass, no shapes, no fabric." + NOTEXT),
-    "s-sky": ([], W, "Smooth modern blurred colour gradient, extremely pale: icy sky blue at the top melting into pure white at the bottom, no clouds, no shapes." + NOTEXT),
-    "s-wall": ([], W, "Smooth modern blurred colour gradient, extremely pale: warm white with a touch of lemon cream at the top right and a touch of mint at the bottom left, no shapes, no shadows." + NOTEXT),
+    "bg-hero": ([], W, "Real photograph of an empty bright studio: smooth warm ivory plaster wall with very fine texture, soft daylight falling from the left in one broad gentle diagonal gradient, the wall slightly deeper champagne beige towards the right, calm, refined and luxurious, no pink, no yellow cast, completely empty."),
 }
 
 
-SETS = "birthday baby100 dol hwangap chilsun pregnancy anniversary pet wedding proposal bridal retirement graduation opening gender money kids custom".split()
+SETS = "flowergirl birthday baby100 dol hwangap chilsun pregnancy anniversary pet wedding proposal bridal retirement graduation opening gender money kids custom".split()
 
 
 def secret():
@@ -76,7 +73,7 @@ def secret():
 
 def make(key, name):
     refs, size, prompt = JOBS[name]
-    fields = dict(model="gpt-image-2.6-sunburst", prompt=prompt + (PLAIN if name.startswith(("bg-", "s-")) else SET if name in SETS else STYLE), size=size, quality="high")
+    fields = dict(model="gpt-image-2.6-sunburst", prompt=prompt + (PLAIN if name == "bg-hero" else SET if name in SETS else STYLE), size=size, quality="high")
     if refs:
         b = uuid.uuid4().hex
         body = b"".join(f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode() for k, v in fields.items())

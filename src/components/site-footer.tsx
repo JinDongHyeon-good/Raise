@@ -1,9 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import { getOccasion } from "@/content/occasions";
 import { products } from "@/content/products";
 import { guides } from "@/content/guides";
 import { BANK, BUSINESS, LINKS, SITE_NAME, smsUrl, storeUrl } from "@/lib/site";
-import { SmsIcon } from "./icons";
+import { ChannelIcon, SmsIcon } from "./icons";
 
 export function BusinessInfo() {
   return (
@@ -19,9 +20,22 @@ export function BusinessInfo() {
   );
 }
 
+/** 문의 띠 양옆에 떠 있는 실제 상품 풍선 */
+const BALLS: { b: string; w: number; side?: boolean; style: Record<string, string | number> }[] = [
+  { b: "gold", w: 210, style: { left: "max(4%, calc(50vw - 620px))", top: 64 } },
+  { b: "confetti", w: 210, style: { right: "max(4%, calc(50vw - 620px))", top: 56, "--delay": "-3s" } },
+  { b: "pearl", w: 120, side: true, style: { left: "max(1%, calc(50vw - 700px))", bottom: -30, "--delay": "-5s" } },
+  { b: "heart", w: 130, side: true, style: { right: "max(1%, calc(50vw - 700px))", bottom: -40, "--delay": "-1.5s" } },
+];
+
 export function ContactBand({ from }: { from: string }) {
   return (
     <section className="contact-band" aria-label="문의와 주문">
+      <div aria-hidden="true">
+        {BALLS.map(({ b, w, side, style }) => (
+          <Image key={b} className={side ? "contact-ball side" : "contact-ball"} src={`/img/d-${b}`} alt="" width={480} height={720} sizes={`${w}px`} loading="eager" style={{ height: "auto", ...style, "--w": `${w}px` } as React.CSSProperties} />
+        ))}
+      </div>
       <div className="wrap">
         <div className="contact-card">
           <h2>궁금한 건 문자로 편하게 물어보세요</h2>
@@ -42,7 +56,7 @@ const shop = [
   { href: "/make", label: "문구 미리보기" },
 ];
 const events = [
-  ...["birthday", "first-birthday", "hwangap", "chilsun-palsun", "wedding", "gender-reveal"].map((s) => getOccasion(s)!).map((o) => ({ href: `/occasions/${o.slug}`, label: `${o.name} 풍선` })),
+  ...["chilsun-palsun", "gender-reveal", "hwangap", "first-birthday", "birthday", "wedding", "flower-girl"].map((s) => getOccasion(s)!).map((o) => ({ href: `/occasions/${o.slug}`, label: `${o.name} 풍선` })),
   { href: "/occasions", label: "행사 전체 보기" },
 ];
 const tips = [
@@ -59,12 +73,12 @@ const help = [
   { href: "/privacy", label: "개인정보 안내" },
 ];
 const COLUMNS = [["풍선 상품", shop], ["행사별 풍선", events], ["만들기·보관법", tips], ["이용 안내", help]] as const;
-const SNS = [["스마트스토어", storeUrl("footer")], ["인스타그램", LINKS.instagram], ["카카오톡", LINKS.kakao], ["당근", LINKS.daangn]] as const;
+const SNS = [["smartstore", "스마트스토어", storeUrl("footer")], ["instagram", "인스타그램", LINKS.instagram], ["kakao", "카카오톡", LINKS.kakao], ["daangn", "당근", LINKS.daangn]] as const;
 
 export function SiteFooter() {
   return (
     <>
-      <footer className="site-footer scallop shell">
+      <footer className="site-footer">
         <div className="wrap">
           <div className="foot-top">
             <Link href="/" className="brand" aria-label={`${SITE_NAME} 홈`}>
@@ -72,7 +86,7 @@ export function SiteFooter() {
               <img src="/logo.webp" alt="" width={44} height={38} loading="lazy" />
               {SITE_NAME}
             </Link>
-            <ul className="sns">{SNS.map(([label, href]) => <li key={label}><a href={href} target="_blank" rel="noopener">{label}</a></li>)}</ul>
+            <ul className="sns">{SNS.map(([icon, label, href]) => <li key={label}><a href={href} target="_blank" rel="noopener"><ChannelIcon name={icon} />{label}</a></li>)}</ul>
           </div>
           <nav className="foot-nav" aria-label="바닥글 메뉴">
             {COLUMNS.map(([title, links]) => (

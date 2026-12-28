@@ -16,7 +16,7 @@ export default function ContactPage() {
         <div style={{ padding: "28px 0 48px" }}>
           <h1>문자 주시는 게 가장 편해요</h1>
           <p className="lead">아래 번호로 문구, 희망 색, 사용할 날짜를 문자로 보내 주세요. 확인하는 대로 답장드립니다. 상담 시간은 {BUSINESS.hours}입니다.</p>
-          <a href={smsUrl()} style={{ display: "inline-block", font: "400 clamp(38px, 8vw, 64px)/1.2 var(--display)", color: "var(--rose)", marginTop: 20 }}>{BUSINESS.phone}</a>
+          <a href={smsUrl()} style={{ display: "inline-block", font: "700 clamp(38px, 8vw, 64px)/1.2 var(--display)", color: "var(--rose)", marginTop: 20 }}>{BUSINESS.phone}</a>
           <div className="btn-row">
             <a className="btn btn-rose" href={smsUrl()}>문자 보내기</a>
             <a className="btn btn-line" href={`tel:${BUSINESS.phone}`}>전화 걸기</a>

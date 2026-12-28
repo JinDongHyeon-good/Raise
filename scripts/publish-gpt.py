@@ -5,14 +5,11 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 IMG = ROOT / "public/img"
-LIGHTEN = {"bg-hero": 0.3, "s-sky": 0.6, "s-silk": 0.55, "s-wall": 0.3}
+LIGHTEN = {"bg-hero": 0.5}
 
 
 def scene(f):
     im = Image.open(f).convert("RGB")
-    if f.stem in ("bg-hero", "bg-contact", "s-silk"):  # 보랏빛을 덜어 사이트 분홍과 맞춘다
-        r, g, b = im.split()
-        im = Image.merge("RGB", (r, g, b.point(lambda v: round(v * .968))))
     if f.stem in LIGHTEN:  # 글자가 또렷하도록 흰색을 섞는다
         im = Image.blend(im, Image.new("RGB", im.size, "white"), LIGHTEN[f.stem])
     im.save(IMG / f"{f.stem}-1536.webp", quality=84, method=5)
@@ -27,7 +24,7 @@ def cutout(f):
         g = im.convert("L").point(lambda v: min(255, round(255 * (v / 255 * 1.13) ** .8)))
         im = Image.merge("RGBA", (g, g, g, a))
     if not name.startswith("c-"):  # c-* 는 문구 미리보기용이라 1024x1536 틀을 그대로 둔다
-        im, name = im.crop(a.point(lambda v: 255 if v > 40 else 0).getbbox()), f"b-{name}"
+        im, name = im.crop(a.point(lambda v: 255 if v > 40 else 0).getbbox()), name if name[:2] in ("o-", "d-") else f"b-{name}"
     im.save(IMG / f"{name}-1536.webp", quality=86, alpha_quality=90, method=5)
     return f"{name} {im.width}x{im.height}"
 

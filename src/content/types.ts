@@ -42,6 +42,9 @@ export type Occasion = {
   h1: string;
   lead: string;
   image: string;
+  /** 행사 고르기에 쓰는 상품 풍선(투명 배경)과 색지 색 */
+  cut: string;
+  tone: "ivory" | "champagne" | "greige" | "sage" | "stone" | "green";
   alt: string;
   products: string[];
   /** phrases.ts 의 slug */

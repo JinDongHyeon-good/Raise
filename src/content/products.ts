@@ -225,3 +225,14 @@ export const moreProducts = [
   { name: "헬륨 다발풍선", short: "색과 구성을 골라 묶는 헬륨풍선 묶음", image: "real-bunch", alt: "흰색과 투명 풍선을 묶은 헬륨 다발풍선" },
   { name: "숫자풍선", short: "나이와 기념일을 크게 세우는 풍선", image: "real-one", alt: "흰색 숫자 1 풍선과 다발풍선" },
 ];
+
+/**
+ * 가장 먼저 크게 보여 주는 대표 풍선. no(스토어 상품번호)가 있으면 스토어 상세페이지로, 없으면 href 로 간다.
+ * staged 는 실제 제작 사진이 없어 만든 이미지라는 표시다. 젠더리빌 실물 사진을 받으면 바꾸고 지운다.
+ * 축 칠순·젠더리빌은 상품번호를 확인하는 대로 no 를 채운다.
+ */
+export const mainBalloons: { name: string; desc: string; cut: string; tone: string; href: string; no?: string; staged?: boolean }[] = [
+  { name: "축 칠순 풍선", desc: "샴페인 골드 풍선에 성함을 세로로 적습니다", cut: "b-chilsun", tone: "sage", href: "/occasions/chilsun-palsun" },
+  { name: "젠더리빌 풍선", desc: "검은 풍선 하나로 준비하는 Boy or Girl?", cut: "b-gender", tone: "greige", href: "/occasions/gender-reveal", staged: true },
+  { name: "로또풍선", desc: "생년월일을 당첨 번호처럼 적습니다", cut: "b-lotto", tone: "ivory", href: "/products/lotto-balloon", no: "13027199065" },
+];

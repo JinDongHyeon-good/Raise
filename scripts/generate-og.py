@@ -8,7 +8,7 @@ from PIL import ImageChops, Image, ImageDraw, ImageFont, ImageOps
 ROOT = Path(__file__).resolve().parents[1]
 FONTS = ROOT / "node_modules/pretendard/dist/public/static"
 OUT = ROOT / "public/og"; OUT.mkdir(exist_ok=True)
-INK, ROSE, BG = (43, 38, 56), (163, 41, 71), (253, 241, 242)
+INK, ROSE, BG = (38, 36, 31), (33, 72, 58), (246, 241, 230)
 LOGO = Image.open(ROOT / "public/icon-512.png").convert("RGBA").resize((92, 92), Image.LANCZOS)
 font = lambda w, s: ImageFont.truetype(str(FONTS / f"Pretendard-{w}.otf"), s)
 # 원본에서 풍선이 있는 가로 위치 (0 왼쪽 ~ 1 오른쪽). 적지 않은 사진은 오른쪽에 있다
@@ -39,7 +39,7 @@ def make(x):
     im.paste(ImageChops.multiply(im.crop((56, 44, 148, 136)), LOGO.convert("RGB")), (56, 44)); d.text((160, 90), "멜로벌룬", font=font("Bold", 32), fill=INK, anchor="lm")
     for l in lines: d.text((60, y), l, font=f, fill=INK); y += h
     d.text((62, y + 18), x["sub"], font=font("SemiBold", 32), fill=ROSE)
-    d.text((62, 566), "주문 문의 010-3849-4814", font=font("Medium", 25), fill=(92, 87, 107))
+    d.text((62, 566), "주문 문의 010-3849-4814", font=font("Medium", 25), fill=(99, 93, 82))
     im.save(OUT / f"{x['key']}.jpg", quality=86, optimize=True)
     return x["key"]
 

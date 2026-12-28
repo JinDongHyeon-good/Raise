@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Faq, Guide, Occasion, Product, Section } from "@/content/types";
 import { guides as allGuides } from "@/content/guides";
-import { moreProducts, products as allProducts } from "@/content/products";
+import { mainBalloons, moreProducts, products as allProducts } from "@/content/products";
 import { breadcrumbLd, faqLd } from "@/lib/seo";
 import { smsUrl, storeUrl, won } from "@/lib/site";
 import { JsonLd } from "./json-ld";
@@ -28,13 +28,32 @@ export function Photo({ src, alt, staged, ratio = "3 / 2", eager, sizes = "(max-
   );
 }
 
-export function ProductList({ slugs, few }: { slugs?: string[]; few?: boolean }) {
-  const list = slugs ? slugs.map((s) => allProducts.find((p) => p.slug === s)).filter((p): p is Product => !!p) : allProducts;
+/** 대표 풍선 세 가지 */
+function MainBalloons() {
   return (
+    <ul className="mains">
+      {mainBalloons.map((m) => {
+        const body = (
+          <>
+            <span className="tile" style={{ "--tone": `var(--${m.tone})` } as React.CSSProperties}><Image src={`/img/${m.cut}`} alt="" width={720} height={1080} sizes="(max-width: 620px) 40vw, 300px" />{m.staged && <span className="tag">연출 이미지</span>}</span>
+            <span className="txt"><b>{m.name}</b><span>{m.desc}</span></span>
+          </>
+        );
+        return <li key={m.name}>{m.no ? <a href={storeUrl(`main_${m.cut}`, m.no)} target="_blank" rel="noopener">{body}</a> : <Link href={m.href}>{body}</Link>}</li>;
+      })}
+    </ul>
+  );
+}
+
+export function ProductList({ slugs, few }: { slugs?: string[]; few?: boolean }) {
+  const list = slugs ? slugs.map((s) => allProducts.find((p) => p.slug === s)).filter((p): p is Product => !!p) : allProducts.filter((p) => !mainBalloons.some((m) => m.no === p.no));
+  return (
+    <>
+    {!slugs && <MainBalloons />}
     <ul className={few ? "products few" : "products"}>
       {list.map((p) => (
         <li key={p.slug} className="product">
-          <Link href={`/products/${p.slug}`}>
+          <a href={storeUrl(`card_${p.slug}`, p.no)} target="_blank" rel="noopener">
             <span className="shot">
               <Image src={`/img/${p.image}`} alt={p.imageAlt} width={960} height={960} sizes="(max-width: 620px) 45vw, (max-width: 1000px) 31vw, 290px" />
               {p.staged && <span className="tag">연출 이미지</span>}
@@ -42,7 +61,7 @@ export function ProductList({ slugs, few }: { slugs?: string[]; few?: boolean })
             <h3>{p.name}</h3>
             <p className="desc">{p.short}</p>
             <p className="price">{won(p.price)}{p.listPrice > p.price && <s aria-label={`정상가 ${won(p.listPrice)}`}>{won(p.listPrice)}</s>}</p>
-          </Link>
+          </a>
         </li>
       ))}
       {!slugs && moreProducts.map((p) => (
@@ -57,35 +76,36 @@ export function ProductList({ slugs, few }: { slugs?: string[]; few?: boolean })
       ))}
       {!slugs && (
         <li className="product product-more">
-          <a href={storeUrl("product_list")} target="_blank" rel="noopener"><h3>스토어에서<br />더 보기</h3><p className="desc">색과 크기별 상품이 모두 있습니다.</p><p className="price ask">스마트스토어 ›</p></a>
+          <a href={storeUrl("product_list")} target="_blank" rel="noopener"><h3>스토어에서 더 보기</h3><p className="desc">색과 크기별 상품이 모두 있습니다.</p><p className="price ask">스마트스토어 ›</p></a>
         </li>
       )}
     </ul>
+    </>
   );
 }
 
+/** 대표 풍선(축 칠순·젠더리빌·로또)이 어울리는 행사를 앞에 둔다 */
+const FIRST = ["chilsun-palsun", "gender-reveal", "hwangap"];
+const rank = (slug: string) => (FIRST.indexOf(slug) + 1 || FIRST.length + 1);
+
+/** 실제 상품 풍선을 색지 위에 띄운 행사 고르기 */
 export function OccasionBalloons({ items }: { items: Occasion[] }) {
+  const all = [...items.toSorted((a, b) => rank(a.slug) - rank(b.slug)).map((o) => ({ href: `/occasions/${o.slug}`, name: o.name, cut: o.cut, tone: o.tone }))];
   return (
     <ul className="balloons">
-      {items.map((o) => (
-        <li key={o.slug}>
-          <Link href={`/occasions/${o.slug}`}>
-            <span className="sway"><span className="ball"><Image src={`/img/${o.image}`} alt="" width={480} height={480} sizes="(max-width: 760px) 160px, 240px" style={{ objectPosition: POS[o.image] }} /></span></span>
+      {all.map((o) => (
+        <li key={o.href}>
+          <Link href={o.href}>
+            <span className="tile" style={{ "--tone": `var(--${o.tone})` } as React.CSSProperties}>
+              <span className="sway"><Image src={`/img/${o.cut}`} alt="" width={480} height={720} sizes="(max-width: 620px) 30vw, (max-width: 960px) 23vw, 180px" /></span>
+            </span>
             {o.name}
           </Link>
         </li>
       ))}
-      <li>
-        <Link href="/make">
-          <span className="sway"><span className="ball"><Image src="/img/custom" alt="" width={480} height={480} sizes="(max-width: 760px) 160px, 240px" style={{ objectPosition: POS.custom }} /></span></span>
-          내 문구로 만들기
-        </Link>
-      </li>
     </ul>
   );
 }
-/** 원형으로 자를 때 풍선이 가운데 오는 가로 위치 */
-const POS: Record<string, string> = { anniversary: "86% 50%", baby100: "69% 50%", birthday: "62% 50%", bridal: "68% 50%", chilsun: "75% 50%", custom: "48% 50%", dol: "89% 50%", gender: "50% 50%", graduation: "56% 50%", hwangap: "75% 50%", kids: "48% 50%", money: "66% 50%", opening: "77% 50%", pet: "74% 50%", pregnancy: "53% 50%", proposal: "65% 50%", retirement: "50% 50%", wedding: "71% 50%" };
 
 export function GuideCards({ slugs }: { slugs?: string[] }) {
   const list = slugs ? slugs.map((s) => allGuides.find((g) => g.slug === s)).filter((g): g is Guide => !!g) : allGuides;

@@ -38,10 +38,42 @@ ITEMS |= {
     "c-heart": ("real-heart", "one matte pure white foil heart balloon with its white stick"),
 }
 
+# 행사 고르기(o-*): 실제 상품 사진의 재질·리본은 그대로 두고 문구만 행사에 맞게 바꾼다
+LETTER = (
+    "Use the attached photo as the exact product reference. Make a cut-out on a fully transparent background: {what}. "
+    "Keep the real product's shape, proportions, material, thickness, reflections, seams and ribbon exactly as photographed. Remove the original lettering and logo. "
+    "The only text is neat vinyl lettering on the balloon in the same style and size as the original, spelled exactly: \"{text}\". "
+    "It must look like a real photograph taken in soft daylight from the left, not a 3D render or illustration. Whole object visible with a small margin. No background, wall, props, shadow or watermark."
+)
+TEXTS = {
+    "o-birthday": ("real-pastel", "the clear bubble balloon filled with pastel balloons and its ribbon", "생일 축하해"),
+    "o-baby100": ("real-haru", "the pearly white round balloon with gold lettering and its two thin ribbons", "백일 축하해"),
+    "o-pregnancy": ("real-wedding-2", "the clear bubble balloon with silver confetti and white ribbon, without the ring balloon inside, truly see-through, black lettering", "곧 만나요"),
+    "o-anniversary": ("real-heart", "the foil heart balloon and its white stick, in deep wine red foil with white script lettering", "우리 1주년"),
+    "o-proposal": ("real-wedding-2", "the clear confetti bubble balloon with the silver ring balloon inside and white ribbon, truly see-through, black lettering", "나랑 결혼해 줄래?"),
+    "o-retirement": ("real-chilsun", "the clear bubble balloon filled with champagne gold and white balloons and its ribbon, black lettering", "그동안 고생 많으셨습니다"),
+    "o-graduation": ("real-jinwoo", "only the large pearly white round balloon seen straight from the front, neutral pearl white without any green or grey cast, black serif lettering in two lines exactly in the centre of the balloon, with a thin white ribbon", "졸업 축하해"),
+    "o-flowergirl": ("real-heart", "the matte foil heart balloon and its white stick, in soft pearl white foil with black script lettering", "신부 입장!"),
+    "o-opening": ("real-haru", "the pearly white round balloon with its two ribbons in deep green, deep green lettering", "개업 축하드려요"),
+}
+ITEMS |= {k: (src, what) for k, (src, what, _) in TEXTS.items()}
+ITEMS |= {
+    "o-pet": ("real-yangmal", "the three round black balloons with the white letters H, B and D, one letter on each, floating close together as one bunch in that order with thin ribbons gathered below. No dog, no number balloon"),
+    "o-kids": ("real-soyul", "a bunch of round latex balloons like the balloon bunch in the photo, with the same latex, dots, shine and strings, but in butter yellow, sky blue, white and soft green, one heart balloon on top in tomato red, no lettering"),
+}
+# 스크롤할 때 떠다니는 장식(d-*). 글자 없는 실제 상품
+ITEMS |= {
+    "d-pearl": ("real-bunch", "one single round pearl white helium balloon from the bunch, knot at the bottom and one softly curled thin white ribbon"),
+    "d-clear": ("real-bunch", "one single round clear transparent helium balloon from the bunch, truly see-through, knot at the bottom and one softly curled thin white ribbon"),
+    "d-gold": ("real-chilsun", "the clear bubble balloon filled with champagne gold and white balloons and its ribbon"),
+    "d-confetti": ("real-wedding-2", "the clear bubble balloon with only silver confetti inside, no ring balloon, truly see-through, with its white ribbon"),
+    "d-heart": ("real-heart", "one matte pearl white foil heart balloon with a thin white ribbon instead of the stick"),
+}
+
 
 def make(key, name):
     src, what = ITEMS[name]
-    prompt = (BLANK if name.startswith("c-") else KEEP if name != "gender" else BLANK.replace("The balloon front is completely blank: remove every letter, number, sticker and logo. ", "Remove the original lettering. ").replace(", text", "")).format(what=what)
+    prompt = LETTER.format(what=what, text=TEXTS[name][2]) if name in TEXTS else (BLANK if name.startswith(("c-", "d-")) else KEEP if name != "gender" else BLANK.replace("The balloon front is completely blank: remove every letter, number, sticker and logo. ", "Remove the original lettering. ").replace(", text", "")).format(what=what)
     png = io.BytesIO()
     Image.open(ROOT / f"public/img/{src}-1536.webp").convert("RGB").save(png, "PNG")
     b = uuid.uuid4().hex
