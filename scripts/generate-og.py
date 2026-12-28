@@ -1,18 +1,19 @@
 """공유(OG) 이미지 1200x630 생성: pnpm og
-왼쪽에 제목, 오른쪽에 사진. 제목 글꼴은 node_modules 의 Pretendard 를 쓴다."""
+첫 화면과 같은 연한 세이지 배경. 왼쪽에 제목, 오른쪽에 풍선이나 둥근 사진. 제목 글꼴은 node_modules 의 Pretendard 를 쓴다."""
 import json, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from PIL import ImageChops, Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
 FONTS = ROOT / "node_modules/pretendard/dist/public/static"
 OUT = ROOT / "public/og"; OUT.mkdir(exist_ok=True)
-INK, ROSE, BG = (38, 36, 31), (33, 72, 58), (246, 241, 230)
-LOGO = Image.open(ROOT / "public/icon-512.png").convert("RGBA").resize((92, 92), Image.LANCZOS)
+INK, ROSE = (38, 36, 31), (33, 72, 58)
+BG = ImageOps.fit(Image.open(ROOT / "public/img/bg-hall-1536.webp").convert("RGB"), (1200, 630), Image.LANCZOS, centering=(0, 1))
+LOGO = ImageOps.contain(Image.open(ROOT / "public/logo.webp").convert("RGBA"), (92, 92), Image.LANCZOS)
 font = lambda w, s: ImageFont.truetype(str(FONTS / f"Pretendard-{w}.otf"), s)
 # 원본에서 풍선이 있는 가로 위치 (0 왼쪽 ~ 1 오른쪽). 적지 않은 사진은 오른쪽에 있다
-FOCUS = {"anniversary": 0.81, "baby100": 0.67, "birthday": 0.6, "bridal": 0.66, "chilsun": 0.72, "custom": 0.49, "dol": 0.84, "gender": 0.5, "graduation": 0.55, "hwangap": 0.72, "kids": 0.49, "money": 0.64, "opening": 0.73, "pet": 0.71, "pregnancy": 0.53, "proposal": 0.63, "retirement": 0.5, "wedding": 0.68, "g-arch": 0.8, "g-diy": 0.7, "g-shop": 0.95, "g-gender": 0.48, "g-foil": 0.45, "g-bubble": 0.3, "g-dispose": 0.8, "g-duration": 0.7, "g-room": 0.4, "g-lettering": 0.9, "g-phrase": 0.85, "g-travel": 0.75}
+FOCUS = {"g-arch": 0.8, "g-diy": 0.7, "g-shop": 0.95, "g-gender": 0.48, "g-foil": 0.45, "g-bubble": 0.3, "g-dispose": 0.8, "g-duration": 0.7, "g-room": 0.4, "g-lettering": 0.9, "g-phrase": 0.85, "g-travel": 0.75}
 
 def wrap(draw, text, f, width):
     lines = []
@@ -25,22 +26,51 @@ def wrap(draw, text, f, width):
         lines.append(cur)
     return lines
 
+def paste(im, layer, x, y, blur=16, shadow=.2):
+    """아래로 옅은 그림자를 깔고 얹는다"""
+    a = Image.new("L", im.size); a.paste(layer.getchannel("A"), (x + 8, y + 14))
+    im.paste((40, 58, 48), (0, 0), a.filter(ImageFilter.GaussianBlur(blur)).point(lambda v: int(v * shadow)))
+    im.paste(layer, (x, y), layer)
+
+def balloons(im, names):
+    n = len(names); cuts = []
+    for c in names:
+        b = Image.open(ROOT / f"public/img/{c}-1536.webp").convert("RGBA")
+        h = {1: 570, 2: 490, 3: 420}[n] * (.88 if c == "b-lotto" and n > 1 else 1)
+        k = min(h / b.height, {1: 430, 2: 330, 3: 262}[n] / b.width)
+        cuts.append(b.resize((round(b.width * k), round(b.height * k)), Image.LANCZOS))
+    left, right = {1: (640, 1160), 2: (590, 1170), 3: (540, 1180)}[n]
+    gap = min(24, (right - left - sum(b.width for b in cuts)) / max(1, n - 1))
+    x = (left + right - sum(b.width for b in cuts) - gap * (n - 1)) / 2
+    for i, b in enumerate(cuts):
+        paste(im, b, round(x), 604 - b.height - (36 if n > 1 and i % 2 == 0 and names[i] != "b-lotto" else 0) if n > 1 else 315 - b.height // 2)
+        x += b.width + gap
+
+def photo(im, name):
+    p = Image.open(ROOT / f"public/img/{name}-1536.webp").convert("RGB")
+    p = ImageOps.fit(p, (530, 530), Image.LANCZOS, centering=(FOCUS.get(name, .85 if p.width > p.height else .5), .3)).convert("RGBA")
+    m = Image.new("L", (1060, 1060)); ImageDraw.Draw(m).rounded_rectangle((0, 0, 1059, 1059), 68, fill=255)
+    p.putalpha(m.resize((530, 530), Image.LANCZOS)); paste(im, p, 620, 50)
+
 def make(x):
-    im = Image.new("RGB", (1200, 630), BG)
-    photo = Image.open(ROOT / f"public/img/{x['image']}-1536.webp").convert("RGB")
-    im.paste(ImageOps.fit(photo, (580, 630), Image.LANCZOS, centering=(FOCUS.get(x["image"], .85 if photo.width > photo.height else .5), .3)), (620, 0))
+    im = BG.copy()
+    photo(im, x["image"]) if "image" in x else balloons(im, x["cuts"])
     d = ImageDraw.Draw(im)
-    size = 72
+    size, wide = (66, 480) if len(x.get("cuts", [])) == 3 else (72, 510)
     while True:
-        f = font("ExtraBold", size); lines = wrap(d, x["title"], f, 510)
-        if (len(lines) <= 3 and all(d.textlength(l, f) <= 510 for l in lines)) or size <= 44: break
+        f = font("ExtraBold", size); lines = wrap(d, x["title"], f, wide)
+        if (len(lines) <= 3 and all(d.textlength(l, f) <= wide for l in lines)) or size <= 44: break
         size -= 4
+    while "\n" not in x["title"] and len(lines) > 1 and wide > 200:  # 마지막 줄에 한두 글자만 남지 않게 줄 길이를 고른다
+        tight = wrap(d, x["title"], f, wide - 10)
+        if len(tight) > len(lines) or any(d.textlength(l, f) > wide - 10 for l in tight): break
+        lines, wide = tight, wide - 10
     h = int(size * 1.28); y = 315 - (len(lines) * h + 56) // 2
-    im.paste(ImageChops.multiply(im.crop((56, 44, 148, 136)), LOGO.convert("RGB")), (56, 44)); d.text((160, 90), "멜로벌룬", font=font("Bold", 32), fill=INK, anchor="lm")
+    im.paste(LOGO, (56, 90 - LOGO.height // 2), LOGO); d.text((160, 90), "멜로벌룬", font=font("Bold", 32), fill=INK, anchor="lm")
     for l in lines: d.text((60, y), l, font=f, fill=INK); y += h
     d.text((62, y + 18), x["sub"], font=font("SemiBold", 32), fill=ROSE)
-    d.text((62, 566), "주문 문의 010-3849-4814", font=font("Medium", 25), fill=(99, 93, 82))
-    im.save(OUT / f"{x['key']}.jpg", quality=86, optimize=True)
+    d.text((62, 566), "주문 문의 010-3849-4814", font=font("Medium", 25), fill=(74, 82, 76))
+    im.save(OUT / f"{x['key']}.jpg", quality=88, optimize=True)
     return x["key"]
 
 with ThreadPoolExecutor(8) as ex:
