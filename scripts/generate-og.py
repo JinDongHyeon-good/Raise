@@ -1,5 +1,5 @@
 """공유(OG) 이미지 1200x630 생성: pnpm og
-첫 화면과 같은 연한 세이지 배경. 왼쪽에 제목, 오른쪽에 풍선이나 둥근 사진. 제목 글꼴은 src/fonts 의 나눔스퀘어라운드를 쓴다."""
+사이트와 같은 연핑크에서 아이보리로 번지는 배경. 왼쪽에 제목, 오른쪽에 풍선이나 둥근 사진. 제목 글꼴은 src/fonts 의 나눔스퀘어라운드를 쓴다."""
 import json, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -8,8 +8,11 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 ROOT = Path(__file__).resolve().parents[1]
 FONTS = {"Regular": "R", "Medium": "R", "SemiBold": "B", "Bold": "EB", "ExtraBold": "EB"}
 OUT = ROOT / "public/og"; OUT.mkdir(exist_ok=True)
-INK, ROSE = (38, 36, 31), (33, 72, 58)
-BG = ImageOps.fit(Image.open(ROOT / "public/img/bg-hall-1536.webp").convert("RGB"), (1200, 630), Image.LANCZOS, centering=(0, 1))
+INK, ROSE = (47, 39, 37), (156, 86, 96)
+PINK, IVORY = (248, 221, 218), (252, 243, 228)
+# 45도로 번지는 바탕. 32비트로 섞은 뒤 줄여 색 띠가 생기지 않게 한다
+RAMP = Image.linear_gradient("L").rotate(90).resize((1800, 1800), Image.BICUBIC).rotate(-24, Image.BICUBIC).crop((300, 585, 1500, 1215))
+BG = Image.composite(Image.new("RGB", (1200, 630), IVORY), Image.new("RGB", (1200, 630), PINK), RAMP)
 LOGO = ImageOps.contain(Image.open(ROOT / "public/logo.webp").convert("RGBA"), (92, 92), Image.LANCZOS)
 font = lambda w, s: ImageFont.truetype(str(ROOT / f"src/fonts/NanumSquareRound{FONTS[w]}.woff"), s)
 # 원본에서 풍선이 있는 가로 위치 (0 왼쪽 ~ 1 오른쪽). 적지 않은 사진은 오른쪽에 있다
@@ -29,7 +32,7 @@ def wrap(draw, text, f, width):
 def paste(im, layer, x, y, blur=16, shadow=.2):
     """아래로 옅은 그림자를 깔고 얹는다"""
     a = Image.new("L", im.size); a.paste(layer.getchannel("A"), (x + 8, y + 14))
-    im.paste((40, 58, 48), (0, 0), a.filter(ImageFilter.GaussianBlur(blur)).point(lambda v: int(v * shadow)))
+    im.paste((120, 72, 66), (0, 0), a.filter(ImageFilter.GaussianBlur(blur)).point(lambda v: int(v * shadow)))
     im.paste(layer, (x, y), layer)
 
 def balloons(im, names):
@@ -69,7 +72,7 @@ def make(x):
     im.paste(LOGO, (56, 90 - LOGO.height // 2), LOGO); d.text((160, 90), "멜로벌룬", font=font("Bold", 32), fill=INK, anchor="lm")
     for l in lines: d.text((60, y), l, font=f, fill=INK); y += h
     d.text((62, y + 18), x["sub"], font=font("SemiBold", 32), fill=ROSE)
-    d.text((62, 566), "주문 문의 010-3849-4814", font=font("Medium", 25), fill=(74, 82, 76))
+    d.text((62, 566), "주문 문의 010-3849-4814", font=font("Medium", 25), fill=(104, 92, 89))
     im.save(OUT / f"{x['key']}.jpg", quality=88, optimize=True)
     return x["key"]
 

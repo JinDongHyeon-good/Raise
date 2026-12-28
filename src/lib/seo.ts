@@ -7,7 +7,7 @@ export const ogKey = (path: string) => (path === "/" ? "home" : path.slice(1).re
 
 export function pageMeta(o: { title: string; description: string; path: string; type?: "website" | "article"; published?: string }): Metadata {
   const title = o.title.includes(SITE_NAME) ? o.title : `${o.title} | ${SITE_NAME}`;
-  const image = { url: `/og/${ogKey(o.path)}.jpg?v=5`, width: 1200, height: 630, alt: title };
+  const image = { url: `/og/${ogKey(o.path)}.jpg?v=6`, width: 1200, height: 630, alt: title };
   return {
     title: { absolute: title },
     description: o.description,
