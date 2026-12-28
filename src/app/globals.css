@@ -321,31 +321,48 @@ p { margin: 0; }
 }
 
 
-/* 바닥글 */
-.site-footer { position: relative; background: #fff; padding-block: 52px 44px; font-size: 15px; color: var(--sub); }
-.foot-top { display: flex; justify-content: space-between; align-items: center; gap: 16px 32px; flex-wrap: wrap; padding-bottom: 8px; }
-.site-footer .brand { color: var(--ink); min-height: 44px; margin: 0; }
+/* 바닥글: 카드 세 장 (브랜드·채널 / 메뉴 / 사업자 정보) */
+.site-footer { position: relative; background: #fff; padding-block: 40px; font-size: 15px; color: var(--sub); }
 .site-footer ul { list-style: none; margin: 0; padding: 0; }
-/* 글자는 차분하게 두고 채널 아이콘에만 원래 색을 쓴다 */
-.sns { display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; }
-.sns a { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; font-size: 14px; color: var(--sub); text-decoration: none; }
-.ch { display: grid; place-items: center; place-content: center; flex: none; width: 26px; height: 26px; border-radius: 7px; overflow: hidden; } .ch > * { display: block; }
-.foot-nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 24px; padding-block: 28px 36px; }
-.site-footer h2 { font: 700 16px/1.4 var(--sans); color: var(--ink); margin-bottom: 8px; }
-.foot-nav a { display: inline-flex; align-items: center; min-height: 34px; }
 .site-footer a:hover { color: var(--rose-dark); }
-.foot-biz { background: rgb(255 255 255 / .72); border-radius: 24px; padding: 24px 28px; font-size: 14px; }
-.foot-biz > p { margin-top: 12px; } .foot-biz > p a { color: var(--rose-dark); font-weight: 700; }
-.foot-biz .biz { display: grid; grid-template-columns: auto 1.7fr auto 1fr; gap: 6px 16px; }
-.biz { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; }
+.foot-cards { display: grid; grid-template-columns: 330px minmax(0, 1fr); gap: 16px; }
+.foot-card { min-width: 0; border-radius: 28px; padding: 32px; }
+.foot-brand { position: relative; display: flex; flex-direction: column; align-items: flex-start; background: linear-gradient(165deg, #fbe9e5, #fdf6ee); }
+.foot-brand .brand { color: var(--ink); min-height: 44px; margin: 0; }
+.foot-brand p { margin: 14px 0 28px; font-size: 19px; font-weight: 700; line-height: 1.5; color: var(--ink); }
+.foot-ball { position: absolute; right: 16px; top: 32px; width: 84px; height: auto; transform-origin: 50% 100%; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) { .foot-ball { animation: sway 8s ease-in-out infinite; } }
+/* 글자는 차분하게 두고 채널 아이콘에만 원래 색을 쓴다 */
+.sns { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; width: 100%; margin-top: auto !important; }
+.sns a { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 11px; border-radius: 14px; background: #fff; font-size: 13.5px; white-space: nowrap; color: var(--sub); text-decoration: none; }
+.ch { display: grid; place-items: center; place-content: center; flex: none; width: 26px; height: 26px; border-radius: 7px; overflow: hidden; } .ch > * { display: block; }
+.foot-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 20px; background: #fdf9f2; }
+.foot-nav h2 { font: 700 16px/1.4 var(--sans); color: var(--ink); margin-bottom: 8px; } .foot-nav h2 button { display: none; }
+.foot-nav a { display: inline-flex; align-items: center; min-height: 34px; }
+.foot-biz { grid-column: 1 / -1; background: #faf6f3; padding: 20px 32px; font-size: 14px; }
+.biz { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; } .biz > div { display: contents; }
 .biz dt { white-space: nowrap; color: var(--sub); }
 .biz dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
-@media (max-width: 860px) {
-  .foot-nav { grid-template-columns: 1fr 1fr; gap: 28px 20px; }
-  .foot-nav a { min-height: 44px; }
-  .foot-biz .biz { grid-template-columns: auto 1fr; }
+.foot-biz .biz { display: flex; flex-wrap: wrap; gap: 4px 22px; } .foot-biz .biz > div { display: flex; gap: 7px; }
+@media (max-width: 1060px) {
+  .foot-cards { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .foot-brand p { margin-bottom: 24px; } .foot-ball { right: 32px; top: 22px; }
 }
-@media (max-width: 520px) { .foot-top { justify-content: flex-start; } .sns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; width: 100%; } .sns a { display: grid; justify-items: center; align-content: center; gap: 6px; padding: 10px 2px 8px; font-size: 12.5px; } }
+@media (min-width: 621px) and (max-width: 1060px) { .sns { grid-template-columns: repeat(4, minmax(0, 1fr)); } .foot-ball { width: 72px; } }
+@media (max-width: 620px) {
+  .site-footer { padding-block: 24px; }
+  .foot-card { padding: 24px; } .foot-ball { right: 20px; top: 26px; width: 80px; }
+  .foot-nav { display: block; padding-block: 8px; }
+  .foot-nav > div + div { border-top: 1px solid #efe3dc; }
+  .foot-nav h2 { margin: 0; } .foot-nav h2 span { display: none; }
+  .foot-nav h2 button { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 54px; padding: 0 6px 0 0; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+  .foot-nav h2 button::after { content: ""; width: 9px; height: 9px; border: solid var(--rose); border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -2px; transition: rotate .25s, translate .25s; }
+  .is-open h2 button::after { rotate: 225deg; translate: 0 3px; }
+  .foot-nav ul { display: none; } .foot-nav .is-open ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-bottom: 14px; }
+  .foot-nav a { min-height: 44px; }
+  .foot-biz { padding: 20px 24px; } .foot-biz .biz { flex-direction: column; } .foot-biz dt { flex: none; }
+}
+@media (max-width: 350px) { .foot-card { padding-inline: 18px; } .sns a { gap: 6px; padding: 0 8px; font-size: 12.5px; } }
 
 /* 공유하기 */
 .share { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 18px; font-size: 15px; font-weight: 600; color: var(--sub); }

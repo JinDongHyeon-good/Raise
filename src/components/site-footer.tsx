@@ -4,18 +4,19 @@ import { getOccasion } from "@/content/occasions";
 import { products } from "@/content/products";
 import { guides } from "@/content/guides";
 import { BANK, BUSINESS, LINKS, SITE_NAME, smsUrl, storeUrl } from "@/lib/site";
+import { FootMenu } from "./foot-menu";
 import { ChannelIcon, SmsIcon } from "./icons";
 
 export function BusinessInfo() {
   return (
     <dl className="biz">
-      <dt>상호명</dt><dd>{BUSINESS.legalName} ({BUSINESS.type})</dd>
-      <dt>대표자</dt><dd>{BUSINESS.owner}</dd>
-      <dt>고객센터</dt><dd><a href={smsUrl()}>{BUSINESS.phone}</a></dd>
-      <dt>사업자등록번호</dt><dd>{BUSINESS.registrationNumber}</dd>
-      <dt>사업장 소재지</dt><dd>{BUSINESS.address} (우: {BUSINESS.postalCode})</dd>
-      <dt>이메일</dt><dd><a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a></dd>
-      <dt>계좌번호</dt><dd>{BANK.name} {BANK.number} (예금주 {BANK.holder})</dd>
+      <div><dt>상호명</dt><dd>{BUSINESS.legalName} ({BUSINESS.type})</dd></div>
+      <div><dt>대표자</dt><dd>{BUSINESS.owner}</dd></div>
+      <div><dt>고객센터</dt><dd><a href={smsUrl()}>{BUSINESS.phone}</a></dd></div>
+      <div><dt>사업자등록번호</dt><dd>{BUSINESS.registrationNumber}</dd></div>
+      <div><dt>사업장 소재지</dt><dd>{BUSINESS.address} (우: {BUSINESS.postalCode})</dd></div>
+      <div><dt>이메일</dt><dd><a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a></dd></div>
+      <div><dt>계좌번호</dt><dd>{BANK.name} {BANK.number} (예금주 {BANK.holder})</dd></div>
     </dl>
   );
 }
@@ -64,35 +65,27 @@ const help = [
   { href: "/about", label: "멜로벌룬 소개" },
   { href: "/privacy", label: "개인정보 안내" },
 ];
-const COLUMNS = [["풍선 상품", shop], ["행사별 풍선", events], ["만들기·보관법", tips], ["이용 안내", help]] as const;
+const COLUMNS = [{ title: "풍선 상품", links: shop }, { title: "행사별 풍선", links: events }, { title: "만들기·보관법", links: tips }, { title: "이용 안내", links: help }];
 const SNS = [["smartstore", "스마트스토어", storeUrl("footer")], ["instagram", "인스타그램", LINKS.instagram], ["kakao", "카카오톡", LINKS.kakao], ["daangn", "당근", LINKS.daangn]] as const;
 
+/** 바닥글: 브랜드·채널, 메뉴, 사업자 정보를 카드 세 장으로 나눈다 */
 export function SiteFooter() {
   return (
-    <>
-      <footer className="site-footer">
-        <div className="wrap">
-          <div className="foot-top">
-            <Link href="/" className="brand" aria-label={`${SITE_NAME} 홈`}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.webp" alt="" width={44} height={38} loading="lazy" />
-              {SITE_NAME}
-            </Link>
-            <ul className="sns">{SNS.map(([icon, label, href]) => <li key={label}><a href={href} target="_blank" rel="noopener"><ChannelIcon name={icon} />{label}</a></li>)}</ul>
-          </div>
-          <nav className="foot-nav" aria-label="바닥글 메뉴">
-            {COLUMNS.map(([title, links]) => (
-              <div key={title}>
-                <h2>{title}</h2>
-                <ul>{links.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul>
-              </div>
-            ))}
-          </nav>
-          <div className="foot-biz">
-            <BusinessInfo />
-          </div>
+    <footer className="site-footer">
+      <div className="wrap foot-cards">
+        <div className="foot-card foot-brand">
+          <Link href="/" className="brand" aria-label={`${SITE_NAME} 홈`}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo.webp" alt="" width={44} height={38} loading="lazy" />
+            {SITE_NAME}
+          </Link>
+          <p>하고 싶은 말을 <br />풍선에 적어 드려요</p>
+          <Image className="foot-ball" src="/img/d-heart" alt="" width={480} height={720} sizes="90px" />
+          <ul className="sns">{SNS.map(([icon, label, href]) => <li key={label}><a href={href} target="_blank" rel="noopener"><ChannelIcon name={icon} />{label}</a></li>)}</ul>
         </div>
-      </footer>
-    </>
+        <FootMenu columns={COLUMNS} />
+        <div className="foot-card foot-biz"><BusinessInfo /></div>
+      </div>
+    </footer>
   );
 }
