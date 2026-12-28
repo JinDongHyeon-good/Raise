@@ -13,6 +13,10 @@ frontend:
         - echo "NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION=${NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION}" >> .env.production
         - echo "NEXT_PUBLIC_NAVER_SITE_VERIFICATION=${NEXT_PUBLIC_NAVER_SITE_VERIFICATION}" >> .env.production
 
+        # 스토어 상품 DB. Amplify 환경변수에 없으면 사이트는 마지막 동기화 사본을 쓴다
+        - echo "NEXT_PUBLIC_SUPABASE_URL=${NEXT_PUBLIC_SUPABASE_URL}" >> .env.production
+        - echo "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=${NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY}" >> .env.production
+
         # 의존성 설치
         - pnpm install --no-frozen-lockfile
 

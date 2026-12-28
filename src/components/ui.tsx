@@ -1,11 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Faq, Guide, Occasion, Product, Section } from "@/content/types";
+import type { Faq, Guide, Occasion, Section } from "@/content/types";
 import { guides as allGuides } from "@/content/guides";
-import { mainBalloons, moreProducts, products as allProducts } from "@/content/products";
+import { mainBalloons, storeNo } from "@/content/products";
 import { breadcrumbLd, faqLd } from "@/lib/seo";
-import { smsUrl, storeUrl, won } from "@/lib/site";
+import { storeUrl, won } from "@/lib/site";
+import { getStoreProducts, type StoreProduct } from "@/lib/store";
 import { JsonLd } from "./json-ld";
+import { PhraseList } from "./phrase-list";
 
 export function Crumbs({ items }: { items: { label: string; href: string }[] }) {
   const all = [{ label: "홈", href: "/" }, ...items];
@@ -22,61 +24,62 @@ export function Crumbs({ items }: { items: { label: string; href: string }[] }) 
 export function Photo({ src, alt, staged, ratio = "3 / 2", eager, sizes = "(max-width: 800px) 100vw, 600px" }: { src: string; alt: string; staged?: boolean; ratio?: string; eager?: boolean; sizes?: string }) {
   return (
     <figure className="photo">
-      <Image src={`/img/${src}`} alt={alt} width={1536} height={1024} sizes={sizes} style={{ aspectRatio: ratio, height: "auto" }} {...(eager ? { loading: "eager" as const, fetchPriority: "high" as const } : {})} />
+      <Image src={src.startsWith("https://") ? src : `/img/${src}`} alt={alt} width={1536} height={1024} sizes={sizes} style={{ aspectRatio: ratio, height: "auto" }} {...(eager ? { loading: "eager" as const, fetchPriority: "high" as const } : {})} />
       {staged && <figcaption className="tag">연출 이미지</figcaption>}
     </figure>
   );
 }
 
+const Price = ({ p }: { p: StoreProduct }) => <>{won(p.price)}{p.list_price > p.price && <s aria-label={`정상가 ${won(p.list_price)}`}>{won(p.list_price)}</s>}</>;
+
+const isMain = (p: StoreProduct) => mainBalloons.some((m) => m.no === String(p.id));
+
 /** 대표 풍선 세 가지 */
-function MainBalloons() {
+function MainBalloons({ store }: { store: StoreProduct[] }) {
   return (
     <ul className="mains">
       {mainBalloons.map((m) => {
-        const body = (
-          <>
-            <span className="tile"><Image src={`/img/${m.cut}`} alt="" width={720} height={1080} sizes="(max-width: 620px) 40vw, 300px" />{m.staged && <span className="tag">연출 이미지</span>}</span>
-            <span className="txt"><b>{m.name}</b><span>{m.desc}</span></span>
-          </>
+        const p = store.find((x) => String(x.id) === m.no);
+        return (
+          <li key={m.name}>
+            <a href={storeUrl(`main_${m.cut}`, m.no)} target="_blank" rel="noopener">
+              <span className="tile"><Image src={`/img/${m.cut}`} alt="" width={720} height={1080} sizes="(max-width: 620px) 40vw, 300px" /></span>
+              <span className="txt"><b>{m.name}</b><span>{m.desc}</span>{p && <span className="price"><Price p={p} /></span>}</span>
+            </a>
+          </li>
         );
-        return <li key={m.name}>{m.no ? <a href={storeUrl(`main_${m.cut}`, m.no)} target="_blank" rel="noopener">{body}</a> : <Link href={m.href}>{body}</Link>}</li>;
       })}
     </ul>
   );
 }
 
-export function ProductList({ slugs, few }: { slugs?: string[]; few?: boolean }) {
-  const list = slugs ? slugs.map((s) => allProducts.find((p) => p.slug === s)).filter((p): p is Product => !!p) : allProducts.filter((p) => !mainBalloons.some((m) => m.no === p.no));
+/** 스토어 상품. 누르면 그 상품의 스마트스토어 상세페이지로 간다. slugs 를 주면 그 상품만, 없으면 전체를 보여 준다. even 이면 대표 풍선을 따로 키우지 않고 대표 상품부터 같은 크기로 늘어놓는다 */
+export async function ProductList({ slugs, few, even }: { slugs?: string[]; few?: boolean; even?: boolean }) {
+  const store = await getStoreProducts();
+  const list = slugs
+    ? slugs.map((s) => store.find((p) => String(p.id) === storeNo[s])).filter((p): p is StoreProduct => !!p)
+    : even ? [...store].sort((a, b) => Number(isMain(b)) - Number(isMain(a)))
+    : store.filter((p) => !mainBalloons.some((m) => m.no === String(p.id) && m.whole));
   return (
     <>
-    {!slugs && <MainBalloons />}
-    <ul className={few ? "products few" : "products"}>
+    {!slugs && !even && <MainBalloons store={store} />}
+    <ul className={few ? "products few" : even ? "products even" : "products"}>
       {list.map((p) => (
-        <li key={p.slug} className="product">
-          <a href={storeUrl(`card_${p.slug}`, p.no)} target="_blank" rel="noopener">
-            <span className="shot">
-              <Image src={`/img/${p.image}`} alt={p.imageAlt} width={960} height={960} sizes="(max-width: 620px) 45vw, (max-width: 1000px) 31vw, 290px" />
-              {p.staged && <span className="tag">연출 이미지</span>}
-            </span>
+        <li key={p.id} className="product">
+          <a href={storeUrl(`card_${p.id}`, String(p.id))} target="_blank" rel="noopener">
+            <span className="shot"><Image src={p.images[0].url} alt={p.images[0].alt} width={960} height={960} sizes="(max-width: 620px) 45vw, (max-width: 1000px) 31vw, 290px" /></span>
             <h3>{p.name}</h3>
             <p className="desc">{p.short}</p>
-            <p className="price">{won(p.price)}{p.listPrice > p.price && <s aria-label={`정상가 ${won(p.listPrice)}`}>{won(p.listPrice)}</s>}</p>
-          </a>
-        </li>
-      ))}
-      {!slugs && moreProducts.map((p) => (
-        <li key={p.name} className="product">
-          <a href={smsUrl(`[${p.name}] 문의드려요. `)}>
-            <span className="shot"><Image src={`/img/${p.image}`} alt={p.alt} width={960} height={960} sizes="(max-width: 620px) 45vw, (max-width: 1000px) 31vw, 290px" /></span>
-            <h3>{p.name}</h3>
-            <p className="desc">{p.short}</p>
-            <p className="price ask">문자로 문의</p>
+            <p className="price"><Price p={p} /></p>
           </a>
         </li>
       ))}
       {!slugs && (
         <li className="product product-more">
-          <a href={storeUrl("product_list")} target="_blank" rel="noopener"><h3>스토어에서 더 보기</h3><p className="desc">색과 크기별 상품이 모두 있습니다.</p><p className="price ask">스마트스토어 ›</p></a>
+          <a href={storeUrl("product_list")} target="_blank" rel="noopener">
+            <i aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M12 5v14M5 12h14" /></svg></i>
+            <span><b>더보기</b><span>스토어 전체 상품</span></span>
+          </a>
         </li>
       )}
     </ul>
@@ -135,18 +138,6 @@ export function PhraseMarquee({ rows }: { rows: string[][] }) {
         </div>
       ))}
     </div>
-  );
-}
-
-export function PhraseList({ items }: { items: string[] }) {
-  return (
-    <ul className="phrases">
-      {items.map((t) => (
-        <li key={t}>
-          <Link href={`/make?text=${encodeURIComponent(t.replaceAll(" / ", "\n"))}`} prefetch={false} rel="nofollow" title="풍선에 적어 보기">{t.replaceAll(" / ", " ")}</Link>
-        </li>
-      ))}
-    </ul>
   );
 }
 

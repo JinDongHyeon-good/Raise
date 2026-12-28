@@ -16,7 +16,6 @@ const NAV = [
   { href: "/products", label: "풍선 상품" },
   { href: "/occasions", label: "행사별 풍선" },
   { href: "/phrases", label: "문구 모음" },
-  { href: "/make", label: "문구 미리보기" },
   { href: "/guide", label: "만들기·보관법" },
   { href: "/order", label: "주문 안내" },
 ];
@@ -32,6 +31,26 @@ export function SiteHeader() {
     addEventListener("keydown", close);
     return () => removeEventListener("keydown", close);
   }, [open]);
+  // 내리면 헤더를 숨기고 올리면 다시 보인다. 움직임은 globals.css 의 [data-bars] 가 맡는다
+  useEffect(() => {
+    const root = document.documentElement;
+    const show = () => { delete root.dataset.bars; };
+    show();
+    if (open) return;
+    // 화면 끝에서 튕기는 움직임은 방향으로 치지 않는다
+    const at = () => Math.min(Math.max(scrollY, 0), root.scrollHeight - innerHeight);
+    let last = at();
+    const onScroll = () => {
+      const y = at();
+      if (y < 80) show();
+      else if (Math.abs(y - last) < 8) return;
+      else if (y > last) root.dataset.bars = "hidden";
+      else show();
+      last = y;
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    return () => { removeEventListener("scroll", onScroll); show(); };
+  }, [open, path]);
   const link = (n: { href: string; label: string }) => (
     <Link key={n.href} href={n.href} aria-current={path.startsWith(n.href) ? "page" : undefined} onClick={() => setOpenAt(null)}>
       {n.label}
@@ -53,7 +72,6 @@ export function SiteHeader() {
         <button type="button" className="menu-btn" aria-expanded={open} aria-controls="mobile-nav" aria-label={open ? "메뉴 닫기" : "메뉴 열기"} onClick={() => setOpenAt(open ? null : path)}>
           <MenuIcon open={open} />
         </button>
-        <span className="progress" aria-hidden="true"><i /></span>
       </div>
       {open && <>
         <div className="menu-back" onClick={() => setOpenAt(null)} />

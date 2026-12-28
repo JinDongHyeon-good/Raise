@@ -69,6 +69,9 @@ HALL = "A smooth seamless matte wall in very pale sage green (#dfe7e1) meeting a
 JOBS["bg-hall"] = ([], W, HALL)
 JOBS["bg-hall-m"] = ([], T, HALL + " Tall vertical composition for a phone screen.")
 
+# 휴대폰 하단 문의 패널 배경
+JOBS["bg-contact"] = ([], "1024x1024", "A smooth seamless studio backdrop in deep forest green (#21483a), with a soft wide pool of slightly lighter green light in the upper centre fading evenly to a darker green (#17362b) at the edges. Dark overall, fully opaque.")
+
 SETS = "flowergirl birthday baby100 dol hwangap chilsun pregnancy anniversary pet wedding proposal bridal retirement graduation opening gender money kids custom".split()
 
 

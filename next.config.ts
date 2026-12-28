@@ -6,7 +6,7 @@ const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob:",
+  "img-src 'self' data: blob: https://xkgrclhvjettrtfysqxe.supabase.co",
   "font-src 'self' data:",
   `connect-src 'self'${isDev ? " ws:" : ""}`,
   "object-src 'none'",
@@ -42,7 +42,10 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     // 예전 영어 주소로 들어온 사람은 한국어 첫 화면으로 보낸다
-    return [{ source: "/en", destination: "/", permanent: true }];
+    return [
+      { source: "/en", destination: "/", permanent: true },
+      { source: "/make", destination: "/phrases", permanent: true }, // 없앤 문구 미리보기
+    ];
   },
 };
 

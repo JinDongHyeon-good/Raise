@@ -29,14 +29,13 @@ export function ContactBand({ from }: { from: string }) {
           <div className="contact-balls" aria-hidden="true">
             {["pearl", "gold", "heart"].map((b) => <Image key={b} src={`/img/d-${b}`} alt="" width={480} height={720} sizes="150px" />)}
           </div>
-          <div className="contact-text">
-            <h2>궁금한 건 문자로 편하게 물어보세요</h2>
-            <a className="num" href={smsUrl()}>{BUSINESS.phone}</a>
-          </div>
-          <div className="contact-btns">
-            <a className="btn btn-cream" href={smsUrl()}><SmsIcon size={20} /> 문자 보내기</a>
-            <a href={LINKS.kakao} target="_blank" rel="noopener">카카오톡 문의</a>
-            <a href={storeUrl(from)} target="_blank" rel="noopener">스토어에서 주문</a>
+          <div className="contact-main">
+            <h2>무슨 말을 적을지, 같이 고민해 드려요</h2>
+            <div className="contact-btns">
+              <a className="btn btn-blush" href={smsUrl()}><SmsIcon size={20} /> 문자 문의</a>
+              <a className="btn" href={LINKS.kakao} target="_blank" rel="noopener"><ChannelIcon name="kakao" /> 카톡 문의</a>
+              <a className="btn" href={storeUrl(from)} target="_blank" rel="noopener"><ChannelIcon name="smartstore" /> 스토어에서 주문</a>
+            </div>
           </div>
         </div>
       </div>
@@ -46,7 +45,7 @@ export function ContactBand({ from }: { from: string }) {
 
 const shop = [
   ...products.map((p) => ({ href: `/products/${p.slug}`, label: p.name })),
-  { href: "/make", label: "문구 미리보기" },
+  { href: "/products", label: "상품 전체 보기" },
 ];
 const events = [
   ...["chilsun-palsun", "gender-reveal", "hwangap", "first-birthday", "birthday", "wedding", "flower-girl"].map((s) => getOccasion(s)!).map((o) => ({ href: `/occasions/${o.slug}`, label: `${o.name} 풍선` })),
@@ -94,10 +93,6 @@ export function SiteFooter() {
           </div>
         </div>
       </footer>
-      <div className="dock">
-        <a className="btn btn-line" href={smsUrl()} aria-label={`문자 문의 ${BUSINESS.phone}`}><SmsIcon size={18} /> 문자 문의</a>
-        <a className="btn btn-rose" href={storeUrl("mobile_dock")} target="_blank" rel="noopener">스토어에서 주문</a>
-      </div>
     </>
   );
 }

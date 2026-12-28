@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PhraseList } from "@/components/phrase-list";
 import { Share } from "@/components/share";
 import { ContactBand } from "@/components/site-footer";
-import { Crumbs, FaqList, GuideCards, Photo, PhraseList, ProductList, Sections } from "@/components/ui";
+import { Crumbs, FaqList, GuideCards, Photo, ProductList, Sections } from "@/components/ui";
 import { getOccasion, occasions } from "@/content/occasions";
 import { getPhraseSet } from "@/content/phrases";
 import { pageMeta } from "@/lib/seo";
@@ -35,18 +36,18 @@ export default async function OccasionPage({ params }: Props) {
             </div>
             <Share title={o.h1} path={`/occasions/${o.slug}`} />
           </div>
-          <Photo src={o.image} alt={o.alt} staged eager />
+          <Photo src={o.image} alt={o.alt} staged={!o.image.startsWith("real-")} eager />
         </div>
       </div>
       <section className="section">
         <div className="wrap">
-          <div className="head"><h2>{o.name}에 어울리는 풍선</h2><Link className="more" href="/products">상품 비교하기 ›</Link></div>
+          <div className="head"><h2>{o.name}에 어울리는 풍선</h2><Link className="more" href="/products">상품 전체 ›</Link></div>
           <ProductList few slugs={o.products} />
         </div>
       </section>
       <section className="section">
         <div className="wrap">
-          <div className="head"><div><h2>바로 쓰는 {set.name}</h2><p>누르면 풍선에 적힌 모습을 볼 수 있습니다.</p></div><Link className="more" href={`/phrases/${set.slug}`}>{set.name} 더 보기 ›</Link></div>
+          <div className="head"><div><h2>바로 쓰는 {set.name}</h2><p>마음에 드는 문구를 누르면 복사돼요.</p></div><Link className="more" href={`/phrases/${set.slug}`}>{set.name} 더 보기 ›</Link></div>
           <PhraseList items={set.groups.flatMap((g) => g.items.slice(0, 3)).slice(0, 8)} />
         </div>
       </section>

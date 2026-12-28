@@ -19,7 +19,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...products.map((p) => entry(`/products/${p.slug}`, 0.9, [p.image, ...(p.gallery ?? []).map((g) => g.src)])),
     entry("/occasions", 0.8),
     ...occasions.map((o) => entry(`/occasions/${o.slug}`, 0.9, [o.image])),
-    entry("/make", 0.8),
     entry("/phrases", 0.8),
     ...phraseSets.map((s) => entry(`/phrases/${s.slug}`, 0.8)),
     entry("/guide", 0.7),

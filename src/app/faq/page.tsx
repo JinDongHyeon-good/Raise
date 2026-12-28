@@ -4,7 +4,7 @@ import { Crumbs, FaqList } from "@/components/ui";
 import { faqGroups } from "@/content/faq";
 import { faqLd, pageMeta } from "@/lib/seo";
 
-export const metadata = pageMeta({ title: "자주 묻는 질문 | 레터링풍선 주문, 배송, 보관", description: "멜로벌룬 레터링풍선 주문 방법, 문구 수정, 전국 배송과 픽업, 글자색, 헬륨풍선 유지 시간과 안전에 관한 자주 묻는 질문입니다.", path: "/faq" });
+export const metadata = pageMeta({ title: "자주 묻는 질문 | 레터링풍선 주문, 배송, 보관", description: "멜로벌룬 레터링풍선 주문 방법, 문구 수정, 전국 배송과 픽업, 글자색, 헬륨풍선 유지 시간과 안전에 관한 자주 묻는 질문이에요.", path: "/faq" });
 
 export default function FaqPage() {
   return (

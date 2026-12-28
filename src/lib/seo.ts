@@ -7,7 +7,7 @@ export const ogKey = (path: string) => (path === "/" ? "home" : path.slice(1).re
 
 export function pageMeta(o: { title: string; description: string; path: string; type?: "website" | "article"; published?: string }): Metadata {
   const title = o.title.includes(SITE_NAME) ? o.title : `${o.title} | ${SITE_NAME}`;
-  const image = { url: `/og/${ogKey(o.path)}.jpg?v=2`, width: 1200, height: 630, alt: title };
+  const image = { url: `/og/${ogKey(o.path)}.jpg?v=5`, width: 1200, height: 630, alt: title };
   return {
     title: { absolute: title },
     description: o.description,
@@ -83,12 +83,12 @@ export const faqLd = (faqs: Faq[]) => ({
   mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
 });
 
-export const productLd = (p: Product) => ({
+export const productLd = (p: Product, shots?: string[]) => ({
   "@context": "https://schema.org",
   "@type": "Product",
   name: `${SITE_NAME} ${p.name}`,
   description: p.description,
-  image: [p.image, ...(p.gallery ?? []).map((g) => g.src)].map((s) => absoluteUrl(`/img/${s}-1536.webp`)),
+  image: shots ?? [p.image, ...(p.gallery ?? []).map((g) => g.src)].map((s) => absoluteUrl(`/img/${s}-1536.webp`)),
   sku: p.no,
   brand: { "@type": "Brand", name: SITE_NAME },
   url: absoluteUrl(`/products/${p.slug}`),

@@ -36,7 +36,7 @@ export default async function GuidePage({ params }: Props) {
           <Share title={g.h1} path={`/guide/${g.slug}`} label="이 글 공유하기" />
         </div>
       </article>
-      <section className="section"><div className="wrap"><div className="head"><div><h2>완성품이 필요하다면</h2><p>문구를 적어 만들어 보내 드립니다.</p></div></div><ProductList few slugs={g.products} /></div></section>
+      <section className="section"><div className="wrap"><div className="head"><div><h2>완성품이 필요하다면</h2><p>문구를 적어 만들어 보내 드려요.</p></div></div><ProductList few slugs={g.products} /></div></section>
       <section className="section"><div className="wrap"><div className="head"><h2>이어서 읽기</h2></div><GuideCards slugs={g.related} /></div></section>
       <ContactBand from={`guide_${g.slug}`} />
     </>

@@ -1,4 +1,4 @@
-export type Faq = { q: string; a: string };
+export type Faq = { /** 질문이나 답에 없지만 검색으로 찾을 만한 말 */ k?: string; q: string; a: string };
 export type LinkItem = { label: string; href: string };
 
 export type Section = {

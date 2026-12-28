@@ -4,7 +4,7 @@ export const SITE_NAME = "멜로벌룬";
 export const SITE_NAME_EN = "MeloBalloon";
 
 export const SITE_DESCRIPTION =
-  "멜로벌룬은 이름과 문구를 적어 드리는 레터링 헬륨풍선 주문 제작 스토어입니다. 칠순풍선, 젠더리빌 풍선, 로또풍선, 돌풍선, 화동풍선, 웨딩풍선 같은 이벤트풍선을 전국 택배와 서울 중랑구 픽업으로 받아 보세요.";
+  "멜로벌룬은 이름과 문구를 적어 드리는 레터링 헬륨풍선 주문 제작 스토어예요. 칠순풍선, 젠더리빌 풍선, 로또풍선, 돌풍선, 화동풍선, 웨딩풍선 같은 이벤트풍선을 전국 택배와 서울 중랑구 픽업으로 받아 보세요.";
 
 export function getSiteUrl() {
   const raw = process.env.NEXT_PUBLIC_SITE_URL?.trim();
@@ -31,7 +31,7 @@ export const BUSINESS = {
   address: "서울특별시 중랑구 봉우재로41길 12 (명가) 303호",
   postalCode: "02153",
   hours: "매일 10:00~19:00",
-  visit: "매장 방문은 픽업하실 때만 가능합니다.",
+  visit: "매장 방문은 픽업하실 때만 가능해요.",
   geo: { lat: 37.59404, lng: 127.08963 },
 } as const;
 

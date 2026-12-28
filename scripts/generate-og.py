@@ -1,17 +1,17 @@
 """공유(OG) 이미지 1200x630 생성: pnpm og
-첫 화면과 같은 연한 세이지 배경. 왼쪽에 제목, 오른쪽에 풍선이나 둥근 사진. 제목 글꼴은 node_modules 의 Pretendard 를 쓴다."""
+첫 화면과 같은 연한 세이지 배경. 왼쪽에 제목, 오른쪽에 풍선이나 둥근 사진. 제목 글꼴은 src/fonts 의 나눔스퀘어라운드를 쓴다."""
 import json, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
-FONTS = ROOT / "node_modules/pretendard/dist/public/static"
+FONTS = {"Regular": "R", "Medium": "R", "SemiBold": "B", "Bold": "EB", "ExtraBold": "EB"}
 OUT = ROOT / "public/og"; OUT.mkdir(exist_ok=True)
 INK, ROSE = (38, 36, 31), (33, 72, 58)
 BG = ImageOps.fit(Image.open(ROOT / "public/img/bg-hall-1536.webp").convert("RGB"), (1200, 630), Image.LANCZOS, centering=(0, 1))
 LOGO = ImageOps.contain(Image.open(ROOT / "public/logo.webp").convert("RGBA"), (92, 92), Image.LANCZOS)
-font = lambda w, s: ImageFont.truetype(str(FONTS / f"Pretendard-{w}.otf"), s)
+font = lambda w, s: ImageFont.truetype(str(ROOT / f"src/fonts/NanumSquareRound{FONTS[w]}.woff"), s)
 # 원본에서 풍선이 있는 가로 위치 (0 왼쪽 ~ 1 오른쪽). 적지 않은 사진은 오른쪽에 있다
 FOCUS = {"g-arch": 0.8, "g-diy": 0.7, "g-shop": 0.95, "g-gender": 0.48, "g-foil": 0.45, "g-bubble": 0.3, "g-dispose": 0.8, "g-duration": 0.7, "g-room": 0.4, "g-lettering": 0.9, "g-phrase": 0.85, "g-travel": 0.75}
 

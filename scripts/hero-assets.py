@@ -22,21 +22,23 @@ ITEMS = {
     "pastel": ("real-pastel", "the clear bubble balloon filled with pastel balloons and its ribbon"),
     "chilsun": ("real-chilsun", "the clear bubble balloon filled with champagne gold and white balloons and its ribbon"),
 }
-# 문구 미리보기(/make)에 쓰는 글자 없는 풍선. public/img/c-* 의 원본
+# 스토어 상품 사진(store-assets/store/<상품번호>-<순서>.jpg)으로 만든 것
+ITEMS |= {
+    "gender": ("store/13615948370-2", "only the LEFT one of the two black balloons, complete, with its black satin bow on top, the lettering (small white Korean line, blue \"Boy?\" with footprints, white \"or\", pink \"Girl?\"), white organza around the base and the white round pot with the small melo logo"),
+    "gender-baby": ("store/13615948370-1", "the glossy black round balloon with the white baby face, the white Korean lettering, small pink and blue hearts, the pale blue ribbon bow on top, white organza around the base and the plain white round pot with no logo or print on it"),
+    "dol": ("store/13031174615-5", "the clear bubble balloon filled with small white and clear balloons, black Korean lettering, and its long pale ribbon tassel"),
+    "eden": ("store/13095801597-5", "the glossy black round balloon with white lettering, two small pale blue ribbon bows and the thin ribbon below"),
+    "liz": ("store/13095801597-1", "the pearly white round balloon with black script lettering, two black ribbon bows and the black ribbon below"),
+    "coating": ("store/13594237454-1", "the bunch of three pearly white round helium balloons with small pale blue ribbon bows, white strings and the ribbon tied below"),
+    "number": ("store/13152484964-1", "the tall white foil number 1 balloon together with the bunch of white pearl and clear balloons on its left, curled ribbons hanging below"),
+    "hwangap": ("store/13558615914-2", "the glossy black foil heart balloon with white Korean lettering and its thin black ribbon"),
+}
+# 글자 없는 풍선 지시문. 배경 장식(d-*)에 쓴다
 BLANK = (
     "Use the attached photo only as the reference for real material, reflections and ribbon. Make a cut-out on a fully transparent background: {what}. "
     "The balloon front is completely blank: remove every letter, number, sticker and logo. Real photograph in soft daylight from the left, not a 3D render. "
     "Whole object visible, horizontally centred, balloon at the top and ribbon below, small margin. No background, props, shadow, text or watermark."
 )
-ITEMS |= {
-    "gender": ("real-haru", "one large round opaque matte black balloon with a pink and light blue tulle ribbon hanging down, with neat thin white handwriting on it spelled exactly \"Boy or Girl?\""),
-    "c-macaron": ("real-haru", "one large round pure white pearly balloon with a white satin ribbon bow hanging down"),
-    "c-bubble": ("real-pastel", "one large round clear bubble balloon with small pink and white balloons resting only in its lower third, the upper two thirds empty and see-through, white tulle ribbon hanging down"),
-    "c-lotto": ("real-lotto", "the green balloon wrapped at the bottom with white organza standing in the white round pot"),
-    "c-gender": ("real-haru", "one large round opaque matte black balloon with a pink and light blue tulle ribbon hanging down"),
-    "c-set": ("real-soyul", "the white round balloon with its ribbon on the left together with the pink heart, dotted and white balloon bunch on the right, strings visible"),
-    "c-heart": ("real-heart", "one matte pure white foil heart balloon with its white stick"),
-}
 
 # 행사 고르기(o-*): 실제 상품 사진의 재질·리본은 그대로 두고 문구만 행사에 맞게 바꾼다
 LETTER = (
@@ -73,9 +75,9 @@ ITEMS |= {
 
 def make(key, name):
     src, what = ITEMS[name]
-    prompt = LETTER.format(what=what, text=TEXTS[name][2]) if name in TEXTS else (BLANK if name.startswith(("c-", "d-")) else KEEP if name != "gender" else BLANK.replace("The balloon front is completely blank: remove every letter, number, sticker and logo. ", "Remove the original lettering. ").replace(", text", "")).format(what=what)
+    prompt = LETTER.format(what=what, text=TEXTS[name][2]) if name in TEXTS else (BLANK if name.startswith("d-") else KEEP).format(what=what)
     png = io.BytesIO()
-    Image.open(ROOT / f"public/img/{src}-1536.webp").convert("RGB").save(png, "PNG")
+    Image.open(ROOT / (f"store-assets/{src}.jpg" if src.startswith("store/") else f"public/img/{src}-1536.webp")).convert("RGB").save(png, "PNG")
     b = uuid.uuid4().hex
     fields = dict(model="gpt-image-2.6-sunburst", prompt=prompt, size="1024x1536", quality="high", background="transparent", output_format="png")
     body = b"".join(f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode() for k, v in fields.items())
@@ -96,6 +98,6 @@ if __name__ == "__main__":
         sys.exit(".env.local 에 OPENAI_API_KEY 가 없습니다.")
     OUT.mkdir(parents=True, exist_ok=True)
     secret = found.group(1)
-    with cf.ThreadPoolExecutor(5) as ex:
+    with cf.ThreadPoolExecutor(9) as ex:
         for line in ex.map(lambda n: make(secret, n), sys.argv[1:] or [n for n in ITEMS if not (OUT / f"{n}.png").exists()]):
             print(line, flush=True)

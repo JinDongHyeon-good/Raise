@@ -17,11 +17,7 @@ def cutout(f):
     a = im.getchannel("A").point(lambda v: 0 if v < 10 else v)
     im.putalpha(a)
     name = f.stem
-    if name in ("c-macaron", "c-heart"):  # 색을 곱해 쓰는 흰 풍선은 밝고 색기 없는 흰색이어야 색이 맑게 나온다
-        g = im.convert("L").point(lambda v: min(255, round(255 * (v / 255 * 1.13) ** .8)))
-        im = Image.merge("RGBA", (g, g, g, a))
-    if not name.startswith("c-"):  # c-* 는 문구 미리보기용이라 1024x1536 틀을 그대로 둔다
-        im, name = im.crop(a.point(lambda v: 255 if v > 40 else 0).getbbox()), name if name[:2] in ("o-", "d-") else f"b-{name}"
+    im, name = im.crop(a.point(lambda v: 255 if v > 40 else 0).getbbox()), name if name[:2] in ("o-", "d-") else f"b-{name}"
     im.save(IMG / f"{name}-1536.webp", quality=86, alpha_quality=90, method=5)
     return f"{name} {im.width}x{im.height}"
 

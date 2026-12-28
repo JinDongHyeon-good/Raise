@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PhraseList } from "@/components/phrase-list";
 import { Share } from "@/components/share";
 import { ContactBand } from "@/components/site-footer";
-import { Crumbs, PhraseList, ProductList } from "@/components/ui";
+import { Crumbs, ProductList } from "@/components/ui";
 import { getOccasion } from "@/content/occasions";
 import { getPhraseSet, phraseSets } from "@/content/phrases";
 import { pageMeta } from "@/lib/seo";
@@ -31,7 +32,7 @@ export default async function PhrasePage({ params }: Props) {
         </div>
         {s.groups.map((g) => <section key={g.label} className="phrase-group"><h2 style={{ fontSize: 24 }}>{g.label}</h2><PhraseList items={g.items} /></section>)}
         <section className="prose" style={{ padding: "56px 0 72px" }}>
-          <section><h2>문구를 정할 때 알아두세요</h2><ul className="list">{s.tips.map((t) => <li key={t}>{t}</li>)}<li>60cm 풍선에는 한 줄에 한글 8자 안팎, 3줄까지가 읽기 좋습니다.</li></ul></section>
+          <section><h2>문구를 정할 때 알아두세요</h2><ul className="list">{s.tips.map((t) => <li key={t}>{t}</li>)}<li>60cm 풍선에는 한 줄에 한글 8자 안팎, 3줄까지가 읽기 좋아요.</li></ul></section>
         </section>
       </div>
       <section className="section">

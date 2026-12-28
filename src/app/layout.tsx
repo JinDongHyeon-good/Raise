@@ -4,7 +4,7 @@ import "./globals.css";
 import { SiteFooter } from "@/components/site-footer";
 import { Toaster } from "@/components/toaster";
 import { SiteHeader } from "@/components/site-header";
-import { pen } from "@/lib/fonts";
+import { pen, round } from "@/lib/fonts";
 import { GOOGLE_SITE_VERIFICATION, NAVER_SITE_VERIFICATION, SITE_DESCRIPTION, SITE_NAME, getSiteUrl } from "@/lib/site";
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#ffffff" };
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ko" data-scroll-behavior="smooth" className={pen.variable}>
+    <html lang="ko" data-scroll-behavior="smooth" className={`${round.variable} ${pen.variable}`}>
       <body>
         <SiteHeader />
         <main>{children}</main>
