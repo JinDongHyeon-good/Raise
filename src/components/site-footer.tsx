@@ -7,16 +7,20 @@ import { BANK, BUSINESS, LINKS, SITE_NAME, smsUrl, storeUrl } from "@/lib/site";
 import { FootMenu } from "./foot-menu";
 import { ChannelIcon, SmsIcon } from "./icons";
 
+/** 줄이 바뀔 때 중간에서 끊기지 않는 덩어리 */
+const Unit = ({ children }: { children: React.ReactNode }) => <span className="unit">{children}</span>;
+
 export function BusinessInfo() {
+  const [, city, street] = BUSINESS.address.match(/^(\S+ \S+) (.+)$/)!;
   return (
     <dl className="biz">
-      <div><dt>상호명</dt><dd>{BUSINESS.legalName} ({BUSINESS.type})</dd></div>
+      <div><dt>상호명</dt><dd><Unit>{BUSINESS.legalName}</Unit> <Unit>({BUSINESS.type})</Unit></dd></div>
       <div><dt>대표자</dt><dd>{BUSINESS.owner}</dd></div>
       <div><dt>고객센터</dt><dd><a href={smsUrl()}>{BUSINESS.phone}</a></dd></div>
       <div><dt>사업자등록번호</dt><dd>{BUSINESS.registrationNumber}</dd></div>
-      <div><dt>사업장 소재지</dt><dd>{BUSINESS.address} (우: {BUSINESS.postalCode})</dd></div>
+      <div><dt>사업장 소재지</dt><dd><Unit>({BUSINESS.postalCode}) {city}</Unit> <Unit>{street}</Unit></dd></div>
       <div><dt>이메일</dt><dd><a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a></dd></div>
-      <div><dt>계좌번호</dt><dd>{BANK.name} {BANK.number} (예금주 {BANK.holder})</dd></div>
+      <div><dt>계좌번호</dt><dd><Unit>{BANK.name} {BANK.number}</Unit> <Unit>(예금주 {BANK.holder})</Unit></dd></div>
     </dl>
   );
 }
