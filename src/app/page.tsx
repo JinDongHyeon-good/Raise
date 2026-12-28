@@ -6,7 +6,6 @@ import { Hero } from "@/components/hero";
 import { SmsIcon } from "@/components/icons";
 import { JsonLd } from "@/components/json-ld";
 import { ReviewSlider } from "@/components/review-slider";
-import { SectionBg } from "@/components/section-bg";
 import { ContactBand } from "@/components/site-footer";
 import { FaqList, OccasionBalloons, PhraseMarquee, ProductList } from "@/components/ui";
 import { faqGroups } from "@/content/faq";
@@ -39,19 +38,16 @@ export default function HomePage() {
       <JsonLd data={websiteLd()} />
       <Hero />
 
-      <section className="section scene">
-        <SectionBg name="occasion" />
+      <section className="section">
         <div className="wrap">
           <div className="head"><div><h2>어떤 날에 쓰실 풍선인가요?</h2><p>행사를 고르면 어울리는 풍선과 문구, 준비 순서를 함께 보여 드립니다. 사진은 실제 제작한 풍선을 바탕으로 연출했습니다.</p></div></div>
           <OccasionBalloons items={occasions} />
         </div>
       </section>
 
-      <section className="section scene">
-        <SectionBg name="product" />
+      <section className="section">
         <Decor items={[
           { b: "gold", w: 150, style: { right: "-28px", top: "-70px" }, drift: 130 },
-          { b: "pearl", w: 104, style: { left: "-14px", top: "46%" }, drift: 170 },
         ]} />
         <div className="wrap">
           <div className="head"><div><h2>멜로벌룬 풍선 상품</h2><p>결제는 네이버 스마트스토어나 계좌이체로 하실 수 있습니다.</p></div><Link className="more" href="/products">상품 비교하기 ›</Link></div>
@@ -59,11 +55,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section scene">
-        <SectionBg name="work" />
+      <section className="section">
         <Decor items={[
           { b: "confetti", w: 140, style: { left: "-30px", top: "8%" }, drift: 150 },
-          { b: "heart", w: 112, style: { right: "-18px", top: "58%" }, drift: 120 },
         ]} />
         <div className="wrap">
           <div className="head"><div><h2>직접 만들어 보내 드린 풍선</h2><p>멜로벌룬이 제작한 실제 사진입니다.</p></div><a className="more" href={LINKS.instagram} target="_blank" rel="noopener">인스타그램에서 더 보기 ›</a></div>
@@ -75,27 +69,20 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section scene">
-        <SectionBg name="review" />
+      <section className="section">
         <div className="wrap">
           <ReviewSlider title="받아 본 분들의 이야기" sub="보내 주신 영상과 실제 주문 이야기입니다." items={STORIES} />
         </div>
       </section>
 
-      <section className="section scene">
-        <SectionBg name="phrase" />
+      <section className="section">
         <div className="wrap">
           <div className="head"><div><h2>뭐라고 적을지 고민된다면</h2><p>문구를 누르면 풍선에 적힌 모습을 바로 볼 수 있습니다.</p></div><Link className="more" href="/phrases">문구 전체 보기 ›</Link></div>
           </div>
         <PhraseMarquee rows={PICKS} />
       </section>
 
-      <section className="section scene">
-        <SectionBg name="order" />
-        <Decor items={[
-          { b: "clear", w: 110, style: { left: "-10px", top: "30%" }, drift: 160 },
-          { b: "pearl", w: 120, style: { right: "-24px", top: "12%" }, drift: 110 },
-        ]} />
+      <section className="section">
         <div className="wrap">
           <div className="head"><div><h2>주문 방법</h2><p>상담이 필요하면 문자, 바로 사고 싶으면 스토어가 빠릅니다.</p></div><Link className="more" href="/order">주문·배송 안내 ›</Link></div>
           <div className="ways">
@@ -139,8 +126,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section scene">
-        <SectionBg name="faq" />
+      <section className="section">
         <div className="wrap narrow">
           <div className="head"><h2>자주 묻는 질문</h2><Link className="more" href="/faq">전체 보기 ›</Link></div>
           <div className="sheet"><FaqList ld={false} faqs={[faqGroups[0].items[0], faqGroups[1].items[0], faqGroups[1].items[1], faqGroups[2].items[0], faqGroups[3].items[0]]} /></div>

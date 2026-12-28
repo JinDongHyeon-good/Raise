@@ -1,6 +1,5 @@
 import { JsonLd } from "@/components/json-ld";
 import { BusinessInfo, ContactBand } from "@/components/site-footer";
-import { SectionBg } from "@/components/section-bg";
 import { Crumbs, Photo, Sections } from "@/components/ui";
 import { businessLd, pageMeta } from "@/lib/seo";
 
@@ -20,7 +19,7 @@ export default function AboutPage() {
           <Photo src="real-soyul" alt="멜로벌룬이 제작한 1st Birthday 풍선 세트" ratio="1 / 1" eager />
         </div>
       </div>
-      <section className="section scene"><SectionBg name="work" />
+      <section className="section">
         <div className="wrap narrow prose">
           <Sections items={[
             { h: "주문받은 문구로 하나씩", p: ["미리 찍어 둔 문구가 아니라 주문하신 이름과 날짜, 인사말을 풍선에 적습니다. 그래서 문구와 사용할 날짜를 먼저 여쭤봅니다."], links: [{ label: "풍선 상품 보기", href: "/products" }] },

@@ -6,7 +6,6 @@ import { JsonLd } from "@/components/json-ld";
 import { Share } from "@/components/share";
 import details from "@/content/details.json";
 import { ContactBand } from "@/components/site-footer";
-import { SectionBg } from "@/components/section-bg";
 import { Crumbs, FaqList, Photo, ProductList, Sections } from "@/components/ui";
 import { getProduct, products } from "@/content/products";
 import { pageMeta, productLd } from "@/lib/seo";
@@ -54,7 +53,7 @@ export default async function ProductPage({ params }: Props) {
           </div>
         </div>
       </div>
-      <section className="section scene"><SectionBg name="occasion" /><div className="wrap points">{p.points.map((x) => <div key={x.t}><h3>{x.t}</h3><p>{x.d}</p></div>)}</div></section>
+      <section className="section"><div className="wrap points">{p.points.map((x) => <div key={x.t}><h3>{x.t}</h3><p>{x.d}</p></div>)}</div></section>
       {detail && (
         <section className="section">
           <div className="wrap narrow">
@@ -70,7 +69,7 @@ export default async function ProductPage({ params }: Props) {
           <section><h2>{p.name} 자주 묻는 질문</h2><FaqList faqs={p.faqs} /></section>
         </div>
       </section>
-      <section className="section scene"><SectionBg name="product" />
+      <section className="section">
         <div className="wrap">
           <div className="head"><h2>다른 풍선도 비교해 보세요</h2><Link className="more" href="/products">상품 전체 ›</Link></div>
           <ProductList few slugs={products.filter((x) => x.slug !== p.slug).map((x) => x.slug)} />

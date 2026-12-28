@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { storeUrl } from "@/lib/site";
-import { SectionBg } from "./section-bg";
 
 /**
  * 실제 제작 사진을 레퍼런스로 만든 풍선 에셋 (scripts/hero-assets.py).
@@ -20,10 +19,16 @@ const BALLOONS: { src: string; w: number; h: number; pc: number[]; m: number[]; 
   { src: "b-lotto", w: 911, h: 1489, pc: [68, 31, 28], m: [63, 38, 37], alt: "생년월일을 번호로 적은 화분형 로또풍선", still: true },
 ];
 
+/** 첫 화면 배경 사진 (scripts/gpt-images.py). v 는 src/lib/image-loader.ts 와 같은 값 */
+const bg = (name: string, widths: number[]) => widths.map((w) => `/img/${name}-${w}.webp?v=10 ${w}w`).join(", ");
+
 export function Hero() {
   return (
     <section className="hero">
-      <SectionBg name="hall" eager />
+      <picture className="bg">
+        <source media="(max-width: 760px)" srcSet={bg("bg-hall-m", [480, 720, 960])} sizes="100vw" />
+        <img src="/img/bg-hall-1536.webp?v=10" srcSet={bg("bg-hall", [960, 1536])} sizes="100vw" alt="" decoding="async" />
+      </picture>
       <div className="hero-copy">
         <h1>멜로벌룬 <span>레터링 헬륨풍선</span></h1>
         <div className="hero-btns">
@@ -33,7 +38,7 @@ export function Hero() {
       </div>
       <ul className="hero-stage">
         {BALLOONS.map((b, i) => (
-          <li key={b.src} className={b.still ? "still" : undefined} style={{ "--l": b.pc[0], "--t": b.pc[1], "--w": b.pc[2], "--ml": b.m[0], "--mt": b.m[1], "--mw": b.m[2], "--d": `${-1.3 * i}s`, "--s": `${5.5 + (i % 4)}s` } as React.CSSProperties}>
+          <li key={b.src} className={b.still ? "still" : undefined} style={{ "--l": b.pc[0], "--t": b.pc[1], "--w": b.pc[2], "--ml": b.m[0], "--mt": b.m[1], "--mw": b.m[2], "--i": i, "--d": `${-1.3 * i}s`, "--s": `${5.5 + (i % 4)}s` } as React.CSSProperties}>
             <Image src={`/img/${b.src}`} alt={b.alt} width={b.w} height={b.h} sizes={`(max-width: 760px) ${b.m[2]}vw, ${Math.round(b.pc[2] * 0.62)}vw`} loading="eager" fetchPriority={i > 6 ? "high" : "auto"} />
           </li>
         ))}

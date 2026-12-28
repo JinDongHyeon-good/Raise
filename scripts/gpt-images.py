@@ -59,41 +59,15 @@ JOBS = {
 }
 
 
-# 섹션 배경. 가로형은 데스크톱, 이름 뒤에 -m 이 붙은 세로형은 휴대폰에서 쓴다. 글과 사진이 얹히므로 가운데를 비운다
+# 첫 화면 배경. 가로형은 데스크톱, -m 이 붙은 세로형은 휴대폰에서 쓴다
 BACK = (
-    " Real interior and still-life photograph for a calm, luxurious Korean celebration brand, medium format, natural materials with visible fine texture, soft daylight, gentle long shadows, low contrast, airy and refined. "
-    "It is used as a website background with text and photos on top, so the whole middle stays open, quiet and evenly lit, and every object sits only at the outer edges, partly cropped by the frame and slightly out of focus. "
-    "Muted palette only: ivory, champagne, warm greige, soft sage. No pink, no bright colours, no gold glitter. No balloons, no people, no text, no logos, no watermark."
+    " Empty background photograph for the first screen of a 2026 premium minimal brand website; product cutouts and dark text will be laid over it, so the picture stays bright, calm, low in detail and low in contrast. "
+    "Real architectural photograph on medium format, clean modern lines, true materials, sharp but quiet. "
+    "No flowers, no plants, no leaf shadows, no curtains, no fabric, no arches, no balloons, no props, no furniture, no gold, no wood, no people, no text, no logo, no watermark. Not a 3D render."
 )
-SCENES = {
-    "bg-hall": "An elegant sunlit salon with ivory limewashed plaster walls, a tall soft arched opening, sheer linen curtains moving at the far left edge, pale limestone floor along the bottom, one large stone urn with airy white blossom branches at the far right edge, clear morning light and faint window shadows across the wall.",
-    "bg-occasion": "A long celebration table seen from the front against a warm ivory plaster wall: only at the lower corners white ranunculus and eucalyptus in low stone bowls, slim ivory candles and folded linen, with delicate leaf shadows falling on the upper wall.",
-    "bg-product": "Champagne silk satin drapery hanging in broad soft folds as a photo-studio backdrop, with rounded travertine plinths and steps at the lower left and lower right edges.",
-    "bg-work": "A quiet balloon maker's atelier: pale oak shelves at the far left and right edges with spools of ivory, champagne and sage satin ribbon, folded tissue paper and scissors, and a large bare off-white plaster wall in between.",
-    "bg-review": "Top-down view of washed pale sage-grey linen cloth with soft creases, white garden roses and an opened blank cream envelope at the upper right corner, a loose ivory satin ribbon trailing at the lower left corner.",
-    "bg-phrase": "Top-down view of overlapping sheets of handmade ivory cotton paper with deckled edges in soft raking light, a black calligraphy brush pen and a small ink dish at the right edge, a few dried white flowers at the left edge.",
-    "bg-order": "An ivory entrance hall with a pale stone console: at the lower right edge a stack of plain cream gift boxes tied with champagne satin ribbon, at the left edge a tall vase of olive branches, soft light from an open door over a greige plaster wall.",
-    "bg-faq": "A bright reading corner: floor-length sheer white curtains glowing with daylight, the edge of a cream boucle armchair at the lower right and a small round stone side table with a cup at the lower left, warm white wall.",
-    "bg-contact": "Deep forest green velvet curtains in heavy vertical folds filling the whole frame, a warm soft pool of light in the centre fading to dark green at the edges, dark green marble ledge along the bottom edge with a few white calla lilies at the far corners. Here the palette is deep forest green instead of ivory, and the picture is dark and moody.",
-}
-for n, p in SCENES.items():
-    JOBS[n] = ([], W, p)
-    JOBS[f"{n}-m"] = ([], T, p + " Tall vertical composition for a phone screen, objects only near the top and bottom corners.")
-
-# 풍선 누끼 뒤에 까는 작은 촬영 세트. 풍선이 가운데에 놓인다
-SETTING = (
-    " Empty studio product-photography set, vertical, straight-on view, seen slightly out of focus. One low round plinth centred at the very bottom, everything above it is open empty backdrop with a soft gradient of light and a gentle shadow. "
-    "Tone on tone, calm and luxurious, real materials. No balloons, no objects on the plinth, no people, no text, no watermark."
-)
-TILES = {
-    "t-ivory": "Ivory limewashed plaster wall with a shallow arched niche and an ivory stone plinth, faint leaf shadow at the upper right.",
-    "t-champagne": "Champagne beige silk drapery in soft vertical folds and a travertine plinth.",
-    "t-greige": "Warm greige plaster wall with diagonal window light and a greige limestone plinth.",
-    "t-sage": "Muted pale sage linen curtain in soft folds and a pale sage painted plinth, olive leaf shadow at the upper left.",
-    "t-stone": "Light grey-white fluted stone wall and a white marble plinth, cool clear daylight.",
-    "t-green": "Deep forest green velvet drapery with a warm spotlight and a dark green marble plinth.",
-}
-JOBS |= {n: ([], T, p) for n, p in TILES.items()}
+HALL = "A smooth seamless matte wall in very pale sage green (#dfe7e1) meeting a slightly lighter floor in the lower fifth. A broad beam of soft daylight opens diagonally across the wall from the upper left, with a gentle clean-edged gradient."
+JOBS["bg-hall"] = ([], W, HALL)
+JOBS["bg-hall-m"] = ([], T, HALL + " Tall vertical composition for a phone screen.")
 
 SETS = "flowergirl birthday baby100 dol hwangap chilsun pregnancy anniversary pet wedding proposal bridal retirement graduation opening gender money kids custom".split()
 
@@ -106,7 +80,7 @@ def secret():
 
 def make(key, name):
     refs, size, prompt = JOBS[name]
-    fields = dict(model="gpt-image-2.6-sunburst", prompt=prompt + (BACK if name.startswith("bg-") else SETTING if name in TILES else SET if name in SETS else STYLE), size=size, quality="high")
+    fields = dict(model="gpt-image-2.6-sunburst", prompt=prompt + (BACK if name.startswith("bg-") else SET if name in SETS else STYLE), size=size, quality="high")
     if refs:
         b = uuid.uuid4().hex
         body = b"".join(f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode() for k, v in fields.items())

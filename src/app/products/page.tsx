@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ContactBand } from "@/components/site-footer";
-import { SectionBg } from "@/components/section-bg";
 import { Crumbs, ProductList, Sections } from "@/components/ui";
 import { products } from "@/content/products";
 import { pageMeta } from "@/lib/seo";
@@ -11,7 +10,7 @@ export const metadata = pageMeta({ title: "헬륨풍선 상품·가격 | 레터�
 export default function ProductsPage() {
   return (
     <>
-      <div className="scene top"><SectionBg name="product" eager /><div className="wrap">
+      <div className="scene-top"><div className="wrap">
         <Crumbs items={[{ label: "풍선 상품", href: "/products" }]} />
         <div style={{ padding: "28px 0 40px" }}>
           <h1>헬륨풍선 상품과 가격</h1>

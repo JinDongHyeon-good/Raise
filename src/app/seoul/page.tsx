@@ -1,6 +1,5 @@
 import { JsonLd } from "@/components/json-ld";
 import { ContactBand } from "@/components/site-footer";
-import { SectionBg } from "@/components/section-bg";
 import { Crumbs, FaqList, Photo, ProductList, Sections } from "@/components/ui";
 import { businessLd, pageMeta } from "@/lib/seo";
 import { BUSINESS, LINKS, smsUrl } from "@/lib/site";
@@ -30,7 +29,7 @@ export default function SeoulPage() {
           <Photo src="real-bunch" alt="멜로벌룬이 제작한 흰색과 투명 헬륨 다발풍선" ratio="4 / 5" eager />
         </div>
       </div>
-      <section className="section scene"><SectionBg name="order" /><div className="wrap"><div className="head"><div><h2>서울에서 많이 찾는 풍선</h2><p>다발풍선 세트는 픽업과 퀵으로만 받을 수 있습니다.</p></div></div><ProductList few slugs={["macaron-set", "macaron-balloon", "lettering-balloon"]} /></div></section>
+      <section className="section"><div className="wrap"><div className="head"><div><h2>서울에서 많이 찾는 풍선</h2><p>다발풍선 세트는 픽업과 퀵으로만 받을 수 있습니다.</p></div></div><ProductList few slugs={["macaron-set", "macaron-balloon", "lettering-balloon"]} /></div></section>
       <section className="section">
         <div className="wrap narrow prose">
           <Sections items={[

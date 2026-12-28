@@ -5,7 +5,6 @@ import { products } from "@/content/products";
 import { guides } from "@/content/guides";
 import { BANK, BUSINESS, LINKS, SITE_NAME, smsUrl, storeUrl } from "@/lib/site";
 import { ChannelIcon, SmsIcon } from "./icons";
-import { SectionBg } from "./section-bg";
 
 export function BusinessInfo() {
   return (
@@ -21,31 +20,23 @@ export function BusinessInfo() {
   );
 }
 
-/** 문의 띠 양옆에 떠 있는 실제 상품 풍선 */
-const BALLS: { b: string; w: number; side?: boolean; style: Record<string, string | number> }[] = [
-  { b: "gold", w: 210, style: { left: "max(4%, calc(50vw - 620px))", top: 64 } },
-  { b: "confetti", w: 210, style: { right: "max(4%, calc(50vw - 620px))", top: 56, "--delay": "-3s" } },
-  { b: "pearl", w: 120, side: true, style: { left: "max(1%, calc(50vw - 700px))", bottom: -30, "--delay": "-5s" } },
-  { b: "heart", w: 130, side: true, style: { right: "max(1%, calc(50vw - 700px))", bottom: -40, "--delay": "-1.5s" } },
-];
-
+/** 페이지 끝의 낮은 문의 패널. 실제 상품 풍선 셋이 패널 위로 살짝 떠 있다 */
 export function ContactBand({ from }: { from: string }) {
   return (
     <section className="contact-band" aria-label="문의와 주문">
-      <SectionBg name="contact" />
-      <div aria-hidden="true">
-        {BALLS.map(({ b, w, side, style }) => (
-          <Image key={b} className={side ? "contact-ball side" : "contact-ball"} src={`/img/d-${b}`} alt="" width={480} height={720} sizes={`${w}px`} loading="eager" style={{ height: "auto", ...style, "--w": `${w}px` } as React.CSSProperties} />
-        ))}
-      </div>
       <div className="wrap">
-        <div className="contact-card">
-          <h2>궁금한 건 문자로 편하게 물어보세요</h2>
-          <a className="num" href={smsUrl()}>{BUSINESS.phone}</a>
+        <div className="contact-panel">
+          <div className="contact-balls" aria-hidden="true">
+            {["pearl", "gold", "heart"].map((b) => <Image key={b} src={`/img/d-${b}`} alt="" width={480} height={720} sizes="150px" />)}
+          </div>
+          <div className="contact-text">
+            <h2>궁금한 건 문자로 편하게 물어보세요</h2>
+            <a className="num" href={smsUrl()}>{BUSINESS.phone}</a>
+          </div>
           <div className="contact-btns">
-            <a className="btn btn-rose" href={smsUrl()}><SmsIcon size={20} /> 문자 보내기</a>
-            <a className="btn btn-line" href={LINKS.kakao} target="_blank" rel="noopener">카카오톡 문의</a>
-            <a className="btn btn-line" href={storeUrl(from)} target="_blank" rel="noopener">스토어에서 주문</a>
+            <a className="btn btn-cream" href={smsUrl()}><SmsIcon size={20} /> 문자 보내기</a>
+            <a href={LINKS.kakao} target="_blank" rel="noopener">카카오톡 문의</a>
+            <a href={storeUrl(from)} target="_blank" rel="noopener">스토어에서 주문</a>
           </div>
         </div>
       </div>

@@ -2,7 +2,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Share } from "@/components/share";
 import { ContactBand } from "@/components/site-footer";
-import { SectionBg } from "@/components/section-bg";
 import { Crumbs, FaqList, GuideCards, Photo, PhraseList, ProductList, Sections } from "@/components/ui";
 import { getOccasion, occasions } from "@/content/occasions";
 import { getPhraseSet } from "@/content/phrases";
@@ -39,13 +38,13 @@ export default async function OccasionPage({ params }: Props) {
           <Photo src={o.image} alt={o.alt} staged eager />
         </div>
       </div>
-      <section className="section scene"><SectionBg name="product" />
+      <section className="section">
         <div className="wrap">
           <div className="head"><h2>{o.name}에 어울리는 풍선</h2><Link className="more" href="/products">상품 비교하기 ›</Link></div>
           <ProductList few slugs={o.products} />
         </div>
       </section>
-      <section className="section scene"><SectionBg name="phrase" />
+      <section className="section">
         <div className="wrap">
           <div className="head"><div><h2>바로 쓰는 {set.name}</h2><p>누르면 풍선에 적힌 모습을 볼 수 있습니다.</p></div><Link className="more" href={`/phrases/${set.slug}`}>{set.name} 더 보기 ›</Link></div>
           <PhraseList items={set.groups.flatMap((g) => g.items.slice(0, 3)).slice(0, 8)} />
@@ -57,7 +56,7 @@ export default async function OccasionPage({ params }: Props) {
           <section><h2>{o.name} 풍선 자주 묻는 질문</h2><FaqList faqs={o.faqs} /></section>
         </div>
       </section>
-      <section className="section scene"><SectionBg name="work" /><div className="wrap"><div className="head"><h2>함께 보면 좋은 가이드</h2></div><GuideCards slugs={o.guides} /></div></section>
+      <section className="section"><div className="wrap"><div className="head"><h2>함께 보면 좋은 가이드</h2></div><GuideCards slugs={o.guides} /></div></section>
       <ContactBand from={`occasion_${o.slug}_bottom`} />
     </>
   );
