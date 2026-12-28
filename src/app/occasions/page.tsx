@@ -1,0 +1,26 @@
+import { ContactBand } from "@/components/site-footer";
+import { Crumbs, OccasionBalloons } from "@/components/ui";
+import { occasions } from "@/content/occasions";
+import { pageMeta } from "@/lib/seo";
+import Link from "next/link";
+
+export const metadata = pageMeta({ title: "행사별 풍선 | 생일, 돌잔치, 환갑, 웨딩, 용돈 이벤트 풍선", description: "생일, 백일, 돌잔치, 환갑, 칠순, 웨딩, 프로포즈, 퇴직, 졸업, 개업까지 행사마다 어울리는 풍선과 문구, 준비 순서를 멜로벌룬이 정리했습니다.", path: "/occasions" });
+
+export default function OccasionsPage() {
+  return (
+    <>
+      <div className="wrap" style={{ paddingBottom: 72 }}>
+        <Crumbs items={[{ label: "행사별 풍선", href: "/occasions" }]} />
+        <div style={{ padding: "28px 0 40px" }}>
+          <h1>행사별 풍선 고르기</h1>
+          <p className="lead">같은 풍선도 자리마다 맞는 색과 문구가 다릅니다. 준비하는 행사를 골라 주세요.</p>
+        </div>
+        <OccasionBalloons items={occasions} />
+        <div className="points" style={{ marginTop: 64 }}>
+          {occasions.map((o) => <div key={o.slug}><h3><Link href={`/occasions/${o.slug}`}>{o.h1}</Link></h3><p>{o.description}</p></div>)}
+        </div>
+      </div>
+      <ContactBand from="occasions_bottom" />
+    </>
+  );
+}

@@ -44,8 +44,9 @@ next-env.d.ts
 # IDE
 .idea/
 
-# Supabase CLI local state
-supabase/.temp/
 !.env.example
 
 __pycache__/
+
+# 스토어 상세 이미지 원본 (변환본만 public/detail 로 올린다)
+/store-assets/*/

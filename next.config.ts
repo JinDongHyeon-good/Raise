@@ -1,25 +1,14 @@
 import type { NextConfig } from "next";
-import createNextIntlPlugin from "next-intl/plugin";
 
-const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
+const isDev = process.env.NODE_ENV === "development";
 
-/**
- * 보안 헤더
- * - 다른 사이트가 이 사이트를 iframe 으로 감싸지 못하게 (클릭재킹)
- * - HTTPS 고정, MIME 추측 금지, 리퍼러 최소화, 카메라·마이크 등 차단
- * - CSP 는 우선 "Report-Only" (위반을 막지 않고 콘솔에만 알림): AdSense 가 쓰는 주소가 바뀔 수 있어
- *   1~2주 문제없으면 키 이름을 Content-Security-Policy 로 바꿔 적용한다.
- *   Next.js·AdSense 가 인라인 스크립트를 써서 'unsafe-inline' 이 필요 — 글 본문 XSS 는 서버 정화로 막는다.
- */
-const supabaseOrigin = (process.env.NEXT_PUBLIC_SUPABASE_URL ?? "").replace(/\/$/, "");
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.adtrafficquality.google https://fundingchoicesmessages.google.com https://www.googletagservices.com https://partner.googleadservices.com",
+  `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https:",
+  "img-src 'self' data: blob:",
   "font-src 'self' data:",
-  `connect-src 'self' ${supabaseOrigin} ${supabaseOrigin.replace("https://", "wss://")} https://*.googlesyndication.com https://*.google.com https://*.adtrafficquality.google https://*.doubleclick.net`,
-  "frame-src https://www.youtube-nocookie.com https://www.youtube.com https://*.googlesyndication.com https://*.doubleclick.net https://www.google.com https://*.adtrafficquality.google",
+  `connect-src 'self'${isDev ? " ws:" : ""}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -27,20 +16,34 @@ const csp = [
 ].join("; ");
 
 const securityHeaders = [
-  { key: "Content-Security-Policy-Report-Only", value: csp },
+  { key: "Content-Security-Policy", value: csp },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  // autoplay·encrypted-media·fullscreen·picture-in-picture 는 막지 않는다 (YouTube 재생에 필요)
-  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=()" },
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
 ];
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  images: {
+    // public/img 에 미리 만들어 둔 240~1536px webp 를 그대로 쓴다 (서버 변환 없음)
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
+    deviceSizes: [480, 720, 960, 1536],
+    imageSizes: [240],
+  },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      // 이미지와 영상은 일주일 동안 다시 받지 않는다. 바꿀 때는 파일 이름도 바꾸는 편이 빠르게 반영된다
+      { source: "/:dir(img|decor|video|og|detail)/:file*", headers: [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }] },
+    ];
+  },
+  async redirects() {
+    // 예전 영어 주소로 들어온 사람은 한국어 첫 화면으로 보낸다
+    return [{ source: "/en", destination: "/", permanent: true }];
   },
 };
 
-export default withNextIntl(nextConfig);
+export default nextConfig;
