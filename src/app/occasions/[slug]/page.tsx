@@ -3,8 +3,8 @@ import { notFound } from "next/navigation";
 import { PhraseList } from "@/components/phrase-list";
 import { Share } from "@/components/share";
 import { ContactBand } from "@/components/site-footer";
-import { Crumbs, FaqList, GuideCards, Photo, ProductList, Sections } from "@/components/ui";
-import { getOccasion, occasions } from "@/content/occasions";
+import { Crumbs, FaqList, GuideCards, OccasionBalloons, Photo, ProductList, Sections } from "@/components/ui";
+import { getOccasion, nextOccasions, occasionKey, occasions } from "@/content/occasions";
 import { getPhraseSet } from "@/content/phrases";
 import { pageMeta } from "@/lib/seo";
 import { BUSINESS, smsUrl, storeUrl } from "@/lib/site";
@@ -22,10 +22,11 @@ export default async function OccasionPage({ params }: Props) {
   const o = getOccasion((await params).slug);
   if (!o) notFound();
   const set = getPhraseSet(o.phrases)!;
+  const key = occasionKey(o);
   return (
     <>
       <div className="wrap">
-        <Crumbs items={[{ label: "행사별 풍선", href: "/occasions" }, { label: `${o.name} 풍선`, href: `/occasions/${o.slug}` }]} />
+        <Crumbs items={[{ label: "행사별 풍선", href: "/occasions" }, { label: key, href: `/occasions/${o.slug}` }]} />
         <div className="intro">
           <div>
             <h1>{o.h1}</h1>
@@ -41,7 +42,7 @@ export default async function OccasionPage({ params }: Props) {
       </div>
       <section className="section">
         <div className="wrap">
-          <div className="head"><h2>{o.name}에 어울리는 풍선</h2><Link className="more" href="/products">상품 전체 ›</Link></div>
+          <div className="head"><h2>{key} 추천 상품</h2><Link className="more" href="/products">상품 전체 ›</Link></div>
           <ProductList few slugs={o.products} />
         </div>
       </section>
@@ -54,10 +55,11 @@ export default async function OccasionPage({ params }: Props) {
       <section className="section">
         <div className="wrap narrow prose">
           <Sections items={o.sections} />
-          <section><h2>{o.name} 풍선 자주 묻는 질문</h2><FaqList faqs={o.faqs} /></section>
+          <section><h2>{key} 자주 묻는 질문</h2><FaqList faqs={o.faqs} /></section>
         </div>
       </section>
       <section className="section"><div className="wrap"><div className="head"><h2>함께 보면 좋은 가이드</h2></div><GuideCards slugs={o.guides} /></div></section>
+      <section className="section"><div className="wrap"><div className="head"><h2>다른 날의 이벤트풍선</h2><Link className="more" href="/occasions">행사 전체 보기 ›</Link></div><OccasionBalloons items={nextOccasions(o.slug)} /></div></section>
       <ContactBand from={`occasion_${o.slug}_bottom`} />
     </>
   );

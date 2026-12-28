@@ -14,7 +14,7 @@ export default function AboutPage() {
         <div className="intro">
           <div>
             <h1>하고 싶은 말을 풍선에 적어 드려요</h1>
-            <p className="lead">멜로벌룬은 서울 중랑구에서 헬륨 레터링풍선을 만드는 스토어예요. 생일, 백일, 돌잔치, 환갑, 칠순, 웨딩처럼 이름을 불러 축하하고 싶은 날에 쓸 풍선을 만들어요.</p>
+            <p className="lead">멜로벌룬은 서울 중랑구에서 헬륨 레터링풍선을 만드는 스토어예요. 생일, 백일, 돌잔치, 환갑, 칠순, 웨딩처럼 이름을 불러 축하하고 싶은 날에 쓸 이벤트풍선을 만들어요.</p>
           </div>
           <Photo src="real-soyul" alt="멜로벌룬이 제작한 1st Birthday 풍선 세트" ratio="1 / 1" eager />
         </div>

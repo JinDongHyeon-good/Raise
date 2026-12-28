@@ -13,7 +13,7 @@ export default function OccasionsPage() {
         <Crumbs items={[{ label: "행사별 풍선", href: "/occasions" }]} />
         <div style={{ padding: "28px 0 40px" }}>
           <h1>어떤 날에 띄울 이벤트풍선인가요?</h1>
-          <p className="lead">같은 풍선도 자리마다 어울리는 색과 문구가 달라요. 준비하는 날을 골라 보세요.</p>
+          <p className="lead">같은 풍선도 자리마다 어울리는 색과 문구가 달라요. 생일 파티풍선부터 칠순풍선, 화동풍선까지 준비하는 날을 골라 보세요.</p>
         </div>
         <OccasionBalloons items={occasions} />
         <div className="points" style={{ marginTop: 64 }}>

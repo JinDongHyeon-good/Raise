@@ -7,7 +7,7 @@ import { ogKey } from "@/lib/seo";
 import { absoluteUrl } from "@/lib/site";
 
 /** 내용을 크게 고친 날에만 바꾼다. 매번 '지금'을 넣으면 검색엔진이 날짜를 믿지 않는다. */
-const UPDATED = "2026-12-27";
+const UPDATED = "2026-12-28";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entry = (path: string, priority: number, images: string[] = [], lastModified = UPDATED) => ({

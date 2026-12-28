@@ -15,7 +15,7 @@ export default function SeoulPage() {
         <div className="intro">
           <div>
             <h1>서울이라면, 부푼 풍선 그대로 받으세요</h1>
-            <p className="lead">서울 헬륨풍선은 픽업과 퀵으로 보내 드려요. 중랑구 상봉동에서 만들어 바로 드리니 행사 시간에 맞추기 좋아요.</p>
+            <p className="lead">서울 풍선 배달은 퀵으로, 직접 찾으실 때는 픽업으로 준비해 드려요. 중랑구 상봉동에서 만들어 바로 드리니 행사 시간에 맞추기 좋아요.</p>
             <dl className="spec">
               <dt>주소</dt><dd>{BUSINESS.address}</dd>
               <dt>시간</dt><dd>{BUSINESS.hours}</dd>
