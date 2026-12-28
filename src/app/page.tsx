@@ -6,6 +6,7 @@ import { Hero } from "@/components/hero";
 import { SmsIcon } from "@/components/icons";
 import { JsonLd } from "@/components/json-ld";
 import { ReviewSlider } from "@/components/review-slider";
+import { SectionBg } from "@/components/section-bg";
 import { ContactBand } from "@/components/site-footer";
 import { FaqList, OccasionBalloons, PhraseMarquee, ProductList } from "@/components/ui";
 import { faqGroups } from "@/content/faq";
@@ -38,14 +39,16 @@ export default function HomePage() {
       <JsonLd data={websiteLd()} />
       <Hero />
 
-      <section className="section">
+      <section className="section scene">
+        <SectionBg name="occasion" />
         <div className="wrap">
           <div className="head"><div><h2>어떤 날에 쓰실 풍선인가요?</h2><p>행사를 고르면 어울리는 풍선과 문구, 준비 순서를 함께 보여 드립니다. 사진은 실제 제작한 풍선을 바탕으로 연출했습니다.</p></div></div>
           <OccasionBalloons items={occasions} />
         </div>
       </section>
 
-      <section className="section tint">
+      <section className="section scene">
+        <SectionBg name="product" />
         <Decor items={[
           { b: "gold", w: 150, style: { right: "-28px", top: "-70px" }, drift: 130 },
           { b: "pearl", w: 104, style: { left: "-14px", top: "46%" }, drift: 170 },
@@ -56,7 +59,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section scene">
+        <SectionBg name="work" />
         <Decor items={[
           { b: "confetti", w: 140, style: { left: "-30px", top: "8%" }, drift: 150 },
           { b: "heart", w: 112, style: { right: "-18px", top: "58%" }, drift: 120 },
@@ -71,20 +75,23 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section tint">
+      <section className="section scene">
+        <SectionBg name="review" />
         <div className="wrap">
           <ReviewSlider title="받아 본 분들의 이야기" sub="보내 주신 영상과 실제 주문 이야기입니다." items={STORIES} />
         </div>
       </section>
 
-      <section className="section pop">
+      <section className="section scene">
+        <SectionBg name="phrase" />
         <div className="wrap">
           <div className="head"><div><h2>뭐라고 적을지 고민된다면</h2><p>문구를 누르면 풍선에 적힌 모습을 바로 볼 수 있습니다.</p></div><Link className="more" href="/phrases">문구 전체 보기 ›</Link></div>
           </div>
         <PhraseMarquee rows={PICKS} />
       </section>
 
-      <section className="section">
+      <section className="section scene">
+        <SectionBg name="order" />
         <Decor items={[
           { b: "clear", w: 110, style: { left: "-10px", top: "30%" }, drift: 160 },
           { b: "pearl", w: 120, style: { right: "-24px", top: "12%" }, drift: 110 },
@@ -132,10 +139,11 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section scene">
+        <SectionBg name="faq" />
         <div className="wrap narrow">
           <div className="head"><h2>자주 묻는 질문</h2><Link className="more" href="/faq">전체 보기 ›</Link></div>
-          <FaqList ld={false} faqs={[faqGroups[0].items[0], faqGroups[1].items[0], faqGroups[1].items[1], faqGroups[2].items[0], faqGroups[3].items[0]]} />
+          <div className="sheet"><FaqList ld={false} faqs={[faqGroups[0].items[0], faqGroups[1].items[0], faqGroups[1].items[1], faqGroups[2].items[0], faqGroups[3].items[0]]} /></div>
         </div>
       </section>
       <ContactBand from="home_bottom" />

@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { Maker, MakerFromQuery } from "@/components/balloon-maker";
 import { ContactBand } from "@/components/site-footer";
+import { SectionBg } from "@/components/section-bg";
 import { Crumbs, Sections } from "@/components/ui";
 import { pageMeta } from "@/lib/seo";
 
@@ -17,7 +18,7 @@ export default function MakePage() {
         </div>
         <Suspense fallback={<Maker />}><MakerFromQuery /></Suspense>
       </div>
-      <section className="section tint">
+      <section className="section scene"><SectionBg name="phrase" />
         <div className="wrap narrow prose">
           <Sections items={[
             { h: "풍선 문구가 예뻐 보이는 세 가지", list: ["이름은 한 줄을 통째로 비워 가장 크게 적습니다.", "한 줄은 한글 8자 안팎으로 줄입니다. 길면 글자가 작아집니다.", "연한 풍선에는 진한 글자, 진한 풍선에는 흰 글자를 고릅니다."], links: [{ label: "문구 모음에서 고르기", href: "/phrases" }] },

@@ -5,6 +5,7 @@ import { products } from "@/content/products";
 import { guides } from "@/content/guides";
 import { BANK, BUSINESS, LINKS, SITE_NAME, smsUrl, storeUrl } from "@/lib/site";
 import { ChannelIcon, SmsIcon } from "./icons";
+import { SectionBg } from "./section-bg";
 
 export function BusinessInfo() {
   return (
@@ -31,6 +32,7 @@ const BALLS: { b: string; w: number; side?: boolean; style: Record<string, strin
 export function ContactBand({ from }: { from: string }) {
   return (
     <section className="contact-band" aria-label="문의와 주문">
+      <SectionBg name="contact" />
       <div aria-hidden="true">
         {BALLS.map(({ b, w, side, style }) => (
           <Image key={b} className={side ? "contact-ball side" : "contact-ball"} src={`/img/d-${b}`} alt="" width={480} height={720} sizes={`${w}px`} loading="eager" style={{ height: "auto", ...style, "--w": `${w}px` } as React.CSSProperties} />

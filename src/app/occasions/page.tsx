@@ -1,4 +1,5 @@
 import { ContactBand } from "@/components/site-footer";
+import { SectionBg } from "@/components/section-bg";
 import { Crumbs, OccasionBalloons } from "@/components/ui";
 import { occasions } from "@/content/occasions";
 import { pageMeta } from "@/lib/seo";
@@ -9,7 +10,7 @@ export const metadata = pageMeta({ title: "행사별 이벤트풍선 | 칠순, �
 export default function OccasionsPage() {
   return (
     <>
-      <div className="wrap" style={{ paddingBottom: 72 }}>
+      <div className="scene top"><SectionBg name="occasion" eager /><div className="wrap">
         <Crumbs items={[{ label: "행사별 풍선", href: "/occasions" }]} />
         <div style={{ padding: "28px 0 40px" }}>
           <h1>행사별 이벤트풍선 고르기</h1>
@@ -19,7 +20,7 @@ export default function OccasionsPage() {
         <div className="points" style={{ marginTop: 64 }}>
           {occasions.map((o) => <div key={o.slug}><h3><Link href={`/occasions/${o.slug}`}>{o.h1}</Link></h3><p>{o.description}</p></div>)}
         </div>
-      </div>
+      </div></div>
       <ContactBand from="occasions_bottom" />
     </>
   );

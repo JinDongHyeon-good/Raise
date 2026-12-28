@@ -6,6 +6,7 @@ import { mainBalloons, moreProducts, products as allProducts } from "@/content/p
 import { breadcrumbLd, faqLd } from "@/lib/seo";
 import { smsUrl, storeUrl, won } from "@/lib/site";
 import { JsonLd } from "./json-ld";
+import { toneStyle } from "./section-bg";
 
 export function Crumbs({ items }: { items: { label: string; href: string }[] }) {
   const all = [{ label: "홈", href: "/" }, ...items];
@@ -35,7 +36,7 @@ function MainBalloons() {
       {mainBalloons.map((m) => {
         const body = (
           <>
-            <span className="tile" style={{ "--tone": `var(--${m.tone})` } as React.CSSProperties}><Image src={`/img/${m.cut}`} alt="" width={720} height={1080} sizes="(max-width: 620px) 40vw, 300px" />{m.staged && <span className="tag">연출 이미지</span>}</span>
+            <span className="tile" style={toneStyle(m.tone, 720)}><Image src={`/img/${m.cut}`} alt="" width={720} height={1080} sizes="(max-width: 620px) 40vw, 300px" />{m.staged && <span className="tag">연출 이미지</span>}</span>
             <span className="txt"><b>{m.name}</b><span>{m.desc}</span></span>
           </>
         );
@@ -96,7 +97,7 @@ export function OccasionBalloons({ items }: { items: Occasion[] }) {
       {all.map((o) => (
         <li key={o.href}>
           <Link href={o.href}>
-            <span className="tile" style={{ "--tone": `var(--${o.tone})` } as React.CSSProperties}>
+            <span className="tile" style={toneStyle(o.tone)}>
               <span className="sway"><Image src={`/img/${o.cut}`} alt="" width={480} height={720} sizes="(max-width: 620px) 30vw, (max-width: 960px) 23vw, 180px" /></span>
             </span>
             {o.name}

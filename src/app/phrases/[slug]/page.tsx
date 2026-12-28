@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Share } from "@/components/share";
 import { ContactBand } from "@/components/site-footer";
+import { SectionBg } from "@/components/section-bg";
 import { Crumbs, PhraseList, ProductList } from "@/components/ui";
 import { getOccasion } from "@/content/occasions";
 import { getPhraseSet, phraseSets } from "@/content/phrases";
@@ -34,7 +35,7 @@ export default async function PhrasePage({ params }: Props) {
           <section><h2>문구를 정할 때 알아두세요</h2><ul className="list">{s.tips.map((t) => <li key={t}>{t}</li>)}<li>60cm 풍선에는 한 줄에 한글 8자 안팎, 3줄까지가 읽기 좋습니다.</li></ul></section>
         </section>
       </div>
-      <section className="section tint">
+      <section className="section scene"><SectionBg name="product" />
         <div className="wrap">
           <div className="head"><h2>이 문구를 적을 풍선</h2><Link className="more" href={`/occasions/${o.slug}`}>{o.name} 풍선 안내 ›</Link></div>
           <ProductList few slugs={o.products} />

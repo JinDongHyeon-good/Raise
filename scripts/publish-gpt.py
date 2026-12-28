@@ -1,17 +1,25 @@
 """store-assets 의 GPT 원본을 public/img/<이름>-1536.webp 로 옮긴다. 이어서 pnpm images 로 작은 크기를 만든다."""
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
-from PIL import Image
+from PIL import Image, ImageChops, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 IMG = ROOT / "public/img"
-LIGHTEN = {"bg-hero": 0.5}
+LIGHTEN = {"hall": .26, "occasion": .48, "product": .45, "work": .4, "review": .52, "phrase": .4, "order": .5, "faq": .4}
+# 카드 뒤 촬영 세트는 globals.css 의 색지 색에 맞춰 색을 누른다
+TONE = {"t-ivory": "#f6efe2", "t-champagne": "#f0e2c9", "t-greige": "#e6ddcf", "t-sage": "#dfe4d5", "t-stone": "#efeee8"}
 
 
 def scene(f):
     im = Image.open(f).convert("RGB")
-    if f.stem in LIGHTEN:  # 글자가 또렷하도록 흰색을 섞는다
-        im = Image.blend(im, Image.new("RGB", im.size, "white"), LIGHTEN[f.stem])
+    if f.stem.startswith("bg-order"):  # 제목이 놓이는 왼쪽에 나뭇잎이 오지 않게 뒤집는다
+        im = ImageOps.mirror(im)
+    light = LIGHTEN.get(f.stem.removeprefix("bg-").removesuffix("-m"), 0) if f.stem.startswith("bg-") else 0
+    if light:  # 글자가 또렷하도록 흰색을 섞는다
+        im = Image.blend(im, Image.new("RGB", im.size, "#fffdf8"), light)
+    if f.stem in TONE:
+        g = ImageOps.autocontrast(im.convert("L"), cutoff=(0, 2)).point(lambda v: round(70 + v * 185 / 255))
+        im = Image.blend(im, ImageChops.multiply(Image.merge("RGB", (g, g, g)), Image.new("RGB", im.size, TONE[f.stem])), .8)
     im.save(IMG / f"{f.stem}-1536.webp", quality=84, method=5)
 
 

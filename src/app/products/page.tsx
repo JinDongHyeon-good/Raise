@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ContactBand } from "@/components/site-footer";
+import { SectionBg } from "@/components/section-bg";
 import { Crumbs, ProductList, Sections } from "@/components/ui";
 import { products } from "@/content/products";
 import { pageMeta } from "@/lib/seo";
@@ -10,7 +11,7 @@ export const metadata = pageMeta({ title: "헬륨풍선 상품·가격 | 레터�
 export default function ProductsPage() {
   return (
     <>
-      <div className="wrap">
+      <div className="scene top"><SectionBg name="product" eager /><div className="wrap">
         <Crumbs items={[{ label: "풍선 상품", href: "/products" }]} />
         <div style={{ padding: "28px 0 40px" }}>
           <h1>헬륨풍선 상품과 가격</h1>
@@ -18,7 +19,7 @@ export default function ProductsPage() {
         </div>
         <ProductList />
         <p className="small" style={{ marginTop: 28 }}>할인과 옵션에 따라 금액이 달라질 수 있습니다. <Link className="text-link" href="/occasions/gender-reveal">젠더리빌 풍선</Link>도 스마트스토어에서 주문하실 수 있습니다.</p>
-      </div>
+      </div></div>
       <section className="section">
         <div className="wrap narrow prose">
           <Sections items={[

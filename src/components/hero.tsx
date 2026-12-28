@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { storeUrl } from "@/lib/site";
+import { SectionBg } from "./section-bg";
 
 /**
  * 실제 제작 사진을 레퍼런스로 만든 풍선 에셋 (scripts/hero-assets.py).
@@ -22,6 +23,7 @@ const BALLOONS: { src: string; w: number; h: number; pc: number[]; m: number[]; 
 export function Hero() {
   return (
     <section className="hero">
+      <SectionBg name="hall" eager />
       <div className="hero-copy">
         <h1>멜로벌룬 <span>레터링 헬륨풍선</span></h1>
         <div className="hero-btns">
