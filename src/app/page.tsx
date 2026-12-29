@@ -58,7 +58,7 @@ export default function HomePage() {
       </section>
 
       <section className="section">
-        <Decor items={[{ b: "clear", side: "r", w: 130, y: "-40px" }, { b: "gold", side: "l", w: 120, y: "46%" }]} />
+        <Decor items={[{ b: "clear", side: "r", w: 130, y: "-40px" }, { b: "heart", side: "l", w: 120, y: "46%" }]} />
         <div className="wrap">
           <div className="head"><div><h2>주문은 두 가지, 둘 다 쉬워요</h2><p>고민되면 문자로, 이미 골랐다면 스토어로 오세요.</p></div><Link className="more" href="/order">주문·배송 안내 ›</Link></div>
           <OrderWays />

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/img";
 import Link from "next/link";
 import type { Faq, Guide, Occasion, Section } from "@/content/types";
 import { guides as allGuides } from "@/content/guides";
@@ -67,7 +67,7 @@ export async function ProductList({ slugs, few, even }: { slugs?: string[]; few?
       {list.map((p) => (
         <li key={p.id} className="product">
           <a href={storeUrl(`card_${p.id}`, String(p.id))} target="_blank" rel="noopener">
-            <span className="shot"><Image src={p.images[0].url} alt={p.images[0].alt} width={960} height={960} sizes="(max-width: 620px) 45vw, (max-width: 1000px) 31vw, 290px" /></span>
+            <span className="shot"><Image src={p.images[0].url} alt={p.images[0].alt} width={960} height={960} sizes="(max-width: 620px) 33vw, (max-width: 1000px) 31vw, 290px" /></span>
             <h3>{p.name}</h3>
             <p className="desc">{p.short}</p>
             <p className="price"><Price p={p} /></p>

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/img";
 
 /** 스크롤할 때 떠오르는 장식 풍선. 실제 상품 사진을 참조해 만든 public/img/d-* (scripts/hero-assets.py). 화면 읽기 프로그램과 클릭에서 제외된다. */
 export type Ball = "pearl" | "clear" | "gold" | "confetti" | "heart";

@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
+import { SmoothView } from "@/components/smooth-view";
 import { SiteFooter } from "@/components/site-footer";
 import { Toaster } from "@/components/toaster";
 import { SiteHeader } from "@/components/site-header";
-import { pen, round } from "@/lib/fonts";
+import { pen, penAll, round, roundAll } from "@/lib/fonts";
 import { GOOGLE_SITE_VERIFICATION, NAVER_SITE_VERIFICATION, SITE_DESCRIPTION, SITE_NAME, getSiteUrl } from "@/lib/site";
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#ffffff" };
@@ -25,12 +25,13 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ko" data-scroll-behavior="smooth" className={`${round.variable} ${pen.variable}`}>
+    <html lang="ko" data-scroll-behavior="smooth" className={`${round.variable} ${roundAll.variable} ${pen.variable} ${penAll.variable}`}>
       <body>
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />
         <Toaster />
+        <SmoothView />
       </body>
     </html>
   );

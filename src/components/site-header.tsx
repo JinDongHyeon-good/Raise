@@ -61,7 +61,7 @@ export function SiteHeader() {
       <div className="bar">
         <Link href="/" className="brand" aria-label={`${SITE_NAME} 홈`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.webp" alt="" width={44} height={38} />
+          <img src="/logo.webp" alt="" width={44} height={38} fetchPriority="high" />
           {SITE_NAME}
         </Link>
         <nav className="nav" aria-label="주요 메뉴">{NAV.map(link)}</nav>

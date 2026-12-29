@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/img";
 import { mainBalloons } from "@/content/products";
 import { BUSINESS, smsUrl, storeUrl } from "@/lib/site";
 import { SmsIcon } from "./icons";

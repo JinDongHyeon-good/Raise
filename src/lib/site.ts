@@ -22,7 +22,6 @@ export const GOOGLE_SITE_VERIFICATION =
 
 export const BUSINESS = {
   legalName: "멜로벌룬(MeloBalloon)",
-  type: "간이 사업자",
   owner: "김민기",
   registrationNumber: "521-42-01374",
   phone: "010-3849-4814",

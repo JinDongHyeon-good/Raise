@@ -1,11 +1,15 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/img";
 import { useRef, useState } from "react";
+import imageLoader from "@/lib/image-loader";
 import { ReelVideo } from "./reel-video";
 import { Slider } from "./slider";
 
 export type ReviewCard = { id: string; from: string; title?: string; text: string; photos: { src: string; alt: string }[]; video?: string };
+
+/** 카드에서 이미 받은 작은 사진. 큰 사진이 올 때까지 밑에 깔아 빈칸이 보이지 않게 한다 */
+const small = (src: string) => imageLoader({ src, width: 480 });
 
 /** 리뷰 카드 목록. 누르면 모달에서 사진 전체와 잘리지 않은 글을 크게 보여 준다 */
 export function ReviewCards({ title, sub, cards }: { title: string; sub: string; cards: ReviewCard[] }) {
@@ -23,7 +27,7 @@ export function ReviewCards({ title, sub, cards }: { title: string; sub: string;
           <li key={c.id}>
             {(c.video || c.photos[0]) && (
               <div className="review-media">
-                {c.video ? <ReelVideo src={c.video} title={c.title ?? c.from} /> : <Image src={c.photos[0].src} alt={c.photos[0].alt} width={480} height={480} sizes="170px" />}
+                {c.video ? <ReelVideo src={c.video} title={c.title ?? c.from} /> : <Image src={c.photos[0].src} alt={c.photos[0].alt} width={480} height={480} sizes="150px" />}
               </div>
             )}
             <div className="review-body">
@@ -41,8 +45,8 @@ export function ReviewCards({ title, sub, cards }: { title: string; sub: string;
             {(card.video || photo) && (
               <div className="review-view">
                 {card.video
-                  ? <video src={`/video/${card.video}.mp4`} poster={`/video/${card.video}-first.webp`} controls autoPlay muted loop playsInline aria-label={card.title} />
-                  : photo && <Image key={photo.src} src={photo.src} alt={photo.alt} width={960} height={1280} sizes="(max-width: 760px) 100vw, 560px" loading="eager" />}
+                  ? <video src={`/video/${card.video}.mp4`} poster={`/video/${card.video}-first.webp`} style={{ backgroundImage: `url(/video/${card.video}-first.webp)` }} controls autoPlay muted loop playsInline aria-label={card.title} />
+                  : photo && <Image key={photo.src} src={photo.src} alt={photo.alt} width={960} height={1280} sizes="(max-width: 760px) 100vw, 560px" loading="eager" style={{ backgroundImage: `url("${small(photo.src)}")` }} />}
                 {card.photos.length > 1 && (
                   <div className="review-thumbs">
                     {card.photos.map((p, i) => (

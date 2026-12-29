@@ -64,6 +64,20 @@ def make(name):
     return save(out.crop(out.getbbox()), name)
 
 
+def peek():
+    """바닥글 채널 버튼 위로 내다보는 토끼. 오른쪽 귀 뒤로 골드 풍선(d-gold)이 겹쳐 보인다."""
+    r = cut("peek")
+    k = r.width / 1000  # 아래 숫자는 토끼 너비를 1000 으로 본 값
+    b = Image.open(IMG / "d-gold-1536.webp").convert("RGBA")
+    b = b.resize((round(640 * k), round(b.height * 640 * k / b.width)), Image.LANCZOS).rotate(-9, Image.BICUBIC, expand=True)
+    up = round(330 * k)
+    x = round(900 * k) - b.width // 2
+    out = Image.new("RGBA", (max(r.width, x + b.width), r.height + up))
+    out.alpha_composite(b.crop((0, 0, b.width, min(b.height, out.height - round(150 * k)))), (x, 0))  # 리본은 토끼 몸 뒤에서 끝난다
+    out.alpha_composite(r, (0, up))
+    return save(out.crop(out.getbbox()), "t-peek-gold")
+
+
 if __name__ == "__main__":
     print("\n".join(map(make, SETS)))
-    print(save(cut("peek"), "t-peek"))  # 바닥글 채널 버튼 위로 내다보는 토끼
+    print(peek())

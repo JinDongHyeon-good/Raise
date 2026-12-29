@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/img";
 import { getStoreProducts } from "@/lib/store";
 import { Slider } from "./slider";
 
@@ -13,7 +13,7 @@ export async function WorkSlider() {
   const photos = [...rounds.slice(1).flat(), { url: "/img/real-yangmal", alt: "H, B, D를 한 글자씩 적은 검은 풍선과 반려견 생일" }, ...rounds[0]];
   return (
     <Slider title="직접 만들어 보내 드린 풍선" sub="멜로벌룬이 만든 실제 풍선이에요. 옆으로 넘기며 구경해 보세요." className="works">
-      {photos.map((x) => <li key={x.url}><Image src={x.url} alt={x.alt} width={960} height={960} sizes="(max-width: 760px) 44vw, 275px" /></li>)}
+      {photos.map((x) => <li key={x.url}><Image src={x.url} alt={x.alt} width={960} height={960} sizes="(max-width: 760px) 33vw, 275px" /></li>)}
     </Slider>
   );
 }

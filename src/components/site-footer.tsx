@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/img";
 import Link from "next/link";
 import { getOccasion } from "@/content/occasions";
 import { products } from "@/content/products";
@@ -10,20 +10,24 @@ import { ChannelIcon, SmsIcon } from "./icons";
 /** 줄이 바뀔 때 중간에서 끊기지 않는 덩어리 */
 const Unit = ({ children }: { children: React.ReactNode }) => <span className="unit">{children}</span>;
 
-export function BusinessInfo() {
-  const [, city, street] = BUSINESS.address.match(/^(\S+ \S+) (.+)$/)!;
-  return (
-    <dl className="biz">
-      <div><dt>상호명</dt><dd><Unit>{BUSINESS.legalName}</Unit> <Unit>({BUSINESS.type})</Unit></dd></div>
-      <div><dt>대표자</dt><dd>{BUSINESS.owner}</dd></div>
-      <div><dt>고객센터</dt><dd><a href={smsUrl()}>{BUSINESS.phone}</a></dd></div>
-      <div><dt>사업자등록번호</dt><dd>{BUSINESS.registrationNumber}</dd></div>
-      <div><dt>사업장 소재지</dt><dd><Unit>({BUSINESS.postalCode}) {city}</Unit> <Unit>{street}</Unit></dd></div>
-      <div><dt>이메일</dt><dd><a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a></dd></div>
-      <div><dt>계좌번호</dt><dd><Unit>{BANK.name} {BANK.number}</Unit> <Unit>(예금주 {BANK.holder})</Unit></dd></div>
-    </dl>
-  );
-}
+const [, CITY, STREET] = BUSINESS.address.match(/^(\S+ \S+) (.+)$/)!;
+const BIZ: { title: string; rows: [string, React.ReactNode][] }[] = [
+  { title: "사업자 정보", rows: [
+    ["상호명", BUSINESS.legalName],
+    ["대표자", BUSINESS.owner],
+    ["사업자등록번호", BUSINESS.registrationNumber],
+    ["사업장 소재지", <><Unit>({BUSINESS.postalCode}) {CITY}</Unit> <Unit>{STREET.replace(/ (?=\S+$)/, "\u00a0")}</Unit></>],
+  ] },
+  { title: "연락처·입금", rows: [
+    ["고객센터", <a key="tel" href={smsUrl()}>{BUSINESS.phone}</a>],
+    ["이메일", <a key="mail" href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>],
+    ["계좌번호", <><Unit>{BANK.name} {BANK.number}</Unit> <Unit>(예금주 {BANK.holder})</Unit></>],
+  ] },
+];
+const Rows = ({ rows }: { rows: [string, React.ReactNode][] }) => <dl className="biz">{rows.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>;
+
+/** 소개·문의 페이지에 쓰는 사업자 정보 한 묶음 */
+export const BusinessInfo = () => <Rows rows={BIZ.flatMap((g) => g.rows)} />;
 
 /** 페이지 끝의 낮은 문의 패널. 실제 상품 풍선 셋이 패널 위로 살짝 떠 있다 */
 export function ContactBand({ from }: { from: string }) {
@@ -37,7 +41,7 @@ export function ContactBand({ from }: { from: string }) {
           <div className="contact-main">
             <h2>무슨 말을 적을지, 같이 고민해 드려요</h2>
             <div className="contact-btns">
-              <a className="btn btn-blush" href={smsUrl()}><SmsIcon size={20} /> 문자 문의</a>
+              <a className="btn btn-sms" href={smsUrl()}><span className="shine" aria-hidden="true" /><span className="sms-ic"><SmsIcon size={20} /></span> 문자 문의</a>
               <a className="btn" href={LINKS.kakao} target="_blank" rel="noopener"><ChannelIcon name="kakao" /> 카톡 문의</a>
               <a className="btn" href={storeUrl(from)} target="_blank" rel="noopener"><ChannelIcon name="smartstore" /> 스토어에서 주문</a>
             </div>
@@ -86,11 +90,11 @@ export function SiteFooter() {
           <p>하고 싶은 말을 <br />풍선에 적어 드려요</p>
           <div className="foot-sns">
             <ul className="sns">{SNS.map(([icon, label, href]) => <li key={label}><a href={href} target="_blank" rel="noopener"><ChannelIcon name={icon} />{label}</a></li>)}</ul>
-            <Image className="foot-bunny" src="/img/t-peek" alt="" width={480} height={620} sizes="100px" />
+            <Image className="foot-bunny" src="/img/t-peek-gold" alt="" width={480} height={598} sizes="112px" />
           </div>
         </div>
         <FootMenu columns={COLUMNS} />
-        <div className="foot-card foot-biz"><BusinessInfo /></div>
+        <div className="foot-card foot-biz">{BIZ.map((g) => <div key={g.title}><h2>{g.title}</h2><Rows rows={g.rows} /></div>)}</div>
       </div>
     </footer>
   );
