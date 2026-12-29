@@ -84,8 +84,10 @@ export function SiteFooter() {
             {SITE_NAME}
           </Link>
           <p>하고 싶은 말을 <br />풍선에 적어 드려요</p>
-          <Image className="foot-ball" src="/img/d-heart" alt="" width={480} height={720} sizes="90px" />
-          <ul className="sns">{SNS.map(([icon, label, href]) => <li key={label}><a href={href} target="_blank" rel="noopener"><ChannelIcon name={icon} />{label}</a></li>)}</ul>
+          <div className="foot-sns">
+            <ul className="sns">{SNS.map(([icon, label, href]) => <li key={label}><a href={href} target="_blank" rel="noopener"><ChannelIcon name={icon} />{label}</a></li>)}</ul>
+            <Image className="foot-bunny" src="/img/t-peek" alt="" width={480} height={620} sizes="100px" />
+          </div>
         </div>
         <FootMenu columns={COLUMNS} />
         <div className="foot-card foot-biz"><BusinessInfo /></div>

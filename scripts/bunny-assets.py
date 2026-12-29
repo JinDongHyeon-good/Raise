@@ -13,14 +13,27 @@ SETS = {
 }
 
 
-def bunny(name, height):
-    """배경을 지우고 줄 위쪽을 잘라 (토끼, 줄이 시작하는 자리)를 돌려준다."""
+def cut(name):
+    """옅게 남은 배경을 지우고 토끼만 남긴다."""
     im = Image.open(ROOT / f"store-assets/bunny/{name}.png").convert("RGBA")
     if name == "hang":  # 화면 오른쪽에 두므로 몸이 상품 카드 반대쪽(바깥)을 향하게 뒤집는다
         im = ImageOps.mirror(im)
     a = im.getchannel("A").point(lambda v: 0 if v < 40 else min(255, (v - 40) * 255 // 205))
     im.putalpha(a)
-    im = im.crop(a.getbbox())
+    return im.crop(a.getbbox())
+
+
+def save(im, name):
+    im.save(IMG / f"{name}-1536.webp", quality=86, alpha_quality=90, method=5)
+    for v in WIDTHS:
+        w = min(v, im.width)
+        im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(IMG / f"{name}-{v}.webp", quality=78, alpha_quality=80, method=6)
+    return f"{name} {im.width}x{im.height}"
+
+
+def bunny(name, height):
+    """줄 위쪽을 잘라 (토끼, 줄이 시작하는 자리)를 돌려준다."""
+    im = cut(name)
     a = im.getchannel("A")
     rows = [a.crop((0, y, im.width, y + 1)).point(lambda v: 255 * (v > 60)).getbbox() for y in range(im.height)]
     top = next(y for y, r in enumerate(rows) if r and r[2] - r[0] > 60)  # 귀가 시작하는 줄
@@ -48,13 +61,9 @@ def make(name):
     out.alpha_composite(big.resize(out.size, Image.LANCZOS))
     out.alpha_composite(b, (round(-left), 0))
     out.alpha_composite(r, (round(x - rx), top))
-    out = out.crop(out.getbbox())
-    out.save(IMG / f"{name}-1536.webp", quality=86, alpha_quality=90, method=5)
-    for v in WIDTHS:
-        ww = min(v, out.width)
-        out.resize((ww, round(out.height * ww / out.width)), Image.LANCZOS).save(IMG / f"{name}-{v}.webp", quality=78, alpha_quality=80, method=6)
-    return f"{name} {out.width}x{out.height}, 줄 x {x / out.width:.2f}"
+    return save(out.crop(out.getbbox()), name)
 
 
 if __name__ == "__main__":
     print("\n".join(map(make, SETS)))
+    print(save(cut("peek"), "t-peek"))  # 바닥글 채널 버튼 위로 내다보는 토끼
