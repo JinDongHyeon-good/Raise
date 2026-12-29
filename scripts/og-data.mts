@@ -7,7 +7,7 @@ const cut = (s: string) => occasions.find((o) => o.slug === s)!.cut;
 const PRODUCT_CUT: Record<string, string> = { "lettering-balloon": "b-wedding", "macaron-balloon": "b-haru", "lotto-balloon": "b-lotto", "macaron-set": "b-soyul", "jelly-heart-balloon": "b-heart" };
 // cuts 는 배경 위에 세우는 풍선(투명 배경), image 는 둥근 액자에 넣는 사진
 const out = [
-  { key: "home", title: "레터링 헬륨풍선\n주문 제작", sub: "축 칠순 · 젠더리빌 · 로또풍선", cuts: ["b-chilsun", "b-gender-baby", "b-lotto"] },
+  { key: "home", eye: "멜로벌룬 레터링 헬륨풍선", title: "누구를 위해\n띄워 볼까요?", sub: "", cuts: ["b-chilsun", "b-gender-baby", "b-lotto"] },
   { key: "products", title: "헬륨풍선\n상품과 가격", sub: "레터링 · 마카롱 · 로또풍선", cuts: ["b-wedding", "b-haru", "b-lotto"] },
   { key: "occasions", title: "행사별 풍선\n고르기", sub: "생일부터 개업까지", cuts: ["b-chilsun", "b-eden", "b-heart"] },
   { key: "phrases", title: "풍선 문구 모음", sub: "누르면 바로 복사돼요", cuts: ["b-dol", "b-wedding"] },

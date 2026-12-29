@@ -1,6 +1,6 @@
 """공유(OG) 이미지 1200x630 생성: pnpm og
 사이트와 같은 연핑크에서 아이보리로 번지는 배경. 왼쪽에 제목, 오른쪽에 풍선이나 둥근 사진. 제목 글꼴은 src/fonts 의 나눔스퀘어라운드를 쓴다."""
-import json, sys
+import importlib, json, sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
@@ -49,6 +49,27 @@ def balloons(im, names):
         paste(im, b, round(x), 604 - b.height - (36 if n > 1 and i % 2 == 0 and names[i] != "b-lotto" else 0) if n > 1 else 315 - b.height // 2)
         x += b.width + gap
 
+def cutout(name, w=0, h=0):
+    b = Image.open(ROOT / f"public/img/{name}-1536.webp").convert("RGBA")
+    k = w / b.width if w else h / b.height
+    return b.resize((round(b.width * k), round(b.height * k)), Image.LANCZOS)
+
+def hero(im):
+    """대표 이미지: 젠더리빌과 로또는 바닥에 서 있고, 흰 토끼가 축 칠순 풍선을 잡고 떠 있다"""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    ball = cutout("b-chilsun", w=262)
+    rabbit, rx = importlib.import_module("bunny-assets").bunny("hang", 236)
+    x, y, top = 478, 22, 364  # 풍선 자리, 토끼 귀가 시작하는 높이
+    knot = (x + ball.width * .5, y + ball.height * .665)
+    group = Image.new("RGBA", (2400, 1260))
+    ImageDraw.Draw(group).line([(knot[0] * 2, knot[1] * 2), (knot[0] * 2, top * 2 + 8)], fill=(214, 206, 203, 255), width=5)
+    group = group.resize(im.size, Image.LANCZOS)
+    group.alpha_composite(ball, (x, y))
+    group.alpha_composite(rabbit, (round(knot[0] - rx), top))
+    paste(im, cutout("b-gender-baby", h=430), 676, 172)
+    paste(im, cutout("b-lotto", h=378), 942, 226)
+    paste(im, group, 0, 0)
+
 def photo(im, name):
     p = Image.open(ROOT / f"public/img/{name}-1536.webp").convert("RGB")
     p = ImageOps.fit(p, (530, 530), Image.LANCZOS, centering=(FOCUS.get(name, .85 if p.width > p.height else .5), .3)).convert("RGBA")
@@ -57,7 +78,7 @@ def photo(im, name):
 
 def make(x):
     im = BG.copy()
-    photo(im, x["image"]) if "image" in x else balloons(im, x["cuts"])
+    hero(im) if x["key"] == "home" else photo(im, x["image"]) if "image" in x else balloons(im, x["cuts"])
     d = ImageDraw.Draw(im)
     size, wide = (66, 480) if len(x.get("cuts", [])) == 3 else (72, 510)
     while True:
@@ -70,6 +91,7 @@ def make(x):
         lines, wide = tight, wide - 10
     h = int(size * 1.28); y = 315 - (len(lines) * h + 56) // 2
     im.paste(LOGO, (56, 90 - LOGO.height // 2), LOGO); d.text((160, 90), "멜로벌룬", font=font("Bold", 32), fill=INK, anchor="lm")
+    if "eye" in x: d.text((62, y - 16), x["eye"], font=font("SemiBold", 32), fill=ROSE); y += 44
     for l in lines: d.text((60, y), l, font=f, fill=INK); y += h
     d.text((62, y + 18), x["sub"], font=font("SemiBold", 32), fill=ROSE)
     d.text((62, 566), "주문 문의 010-3849-4814", font=font("Medium", 25), fill=(104, 92, 89))
