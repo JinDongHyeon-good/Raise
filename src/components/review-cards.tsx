@@ -41,7 +41,7 @@ export function ReviewCards({ title, sub, cards }: { title: string; sub: string;
             {(card.video || photo) && (
               <div className="review-view">
                 {card.video
-                  ? <video src={`/video/${card.video}.mp4`} poster={`/video/${card.video}.webp`} controls autoPlay muted loop playsInline aria-label={card.title} />
+                  ? <video src={`/video/${card.video}.mp4`} poster={`/video/${card.video}-first.webp`} controls autoPlay muted loop playsInline aria-label={card.title} />
                   : photo && <Image key={photo.src} src={photo.src} alt={photo.alt} width={960} height={1280} sizes="(max-width: 760px) 100vw, 560px" loading="eager" />}
                 {card.photos.length > 1 && (
                   <div className="review-thumbs">
