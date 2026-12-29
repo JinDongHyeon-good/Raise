@@ -15,7 +15,7 @@ const out = [
   { key: "order", title: "풍선 주문 방법", sub: "전국 택배 · 픽업 · 퀵", cuts: ["b-lotto", "b-haru"] },
   { key: "seoul", title: "서울 헬륨풍선\n픽업과 퀵", sub: "중랑구 상봉동", cuts: ["b-coating", "b-soyul"] },
   { key: "faq", title: "자주 묻는 질문", sub: "주문 · 배송 · 보관", cuts: ["b-pastel", "b-number"] },
-  { key: "contact", title: "문자 주시는 게\n가장 편해요", sub: "010-3849-4814", cuts: ["b-chilsun", "b-heart"] },
+  { key: "contact", title: "문자 주시는 게\n가장 편해요", sub: "문자 · 카카오톡 문의", cuts: ["b-chilsun", "b-heart"] },
   { key: "about", title: "서울 중랑구\n레터링풍선 스토어", sub: "멜로벌룬 소개", cuts: ["b-soyul"] },
   { key: "privacy", title: "개인정보 안내", sub: "", cuts: ["d-pearl"] },
   ...products.map((p) => ({ key: `products-${p.slug}`, title: p.name, sub: p.size, cuts: [PRODUCT_CUT[p.slug]] })),

@@ -89,12 +89,11 @@ def make(x):
         tight = wrap(d, x["title"], f, wide - 10)
         if len(tight) > len(lines) or any(d.textlength(l, f) > wide - 10 for l in tight): break
         lines, wide = tight, wide - 10
-    h = int(size * 1.28); y = 315 - (len(lines) * h + 56) // 2
+    h = int(size * 1.28); y = 340 - (len(lines) * h + 56 * bool(x["sub"]) + 60 * ("eye" in x)) // 2  # 로고 아래 공간의 가운데
     im.paste(LOGO, (56, 90 - LOGO.height // 2), LOGO); d.text((160, 90), "멜로벌룬", font=font("Bold", 32), fill=INK, anchor="lm")
-    if "eye" in x: d.text((62, y - 16), x["eye"], font=font("SemiBold", 32), fill=ROSE); y += 44
+    if "eye" in x: d.text((62, y), x["eye"], font=font("SemiBold", 32), fill=ROSE); y += 60
     for l in lines: d.text((60, y), l, font=f, fill=INK); y += h
     d.text((62, y + 18), x["sub"], font=font("SemiBold", 32), fill=ROSE)
-    d.text((62, 566), "주문 문의 010-3849-4814", font=font("Medium", 25), fill=(104, 92, 89))
     im.save(OUT / f"{x['key']}.jpg", quality=88, optimize=True)
     return x["key"]
 
