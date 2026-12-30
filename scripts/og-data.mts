@@ -18,7 +18,7 @@ const out = [
   { key: "contact", title: "문자 주시는 게\n가장 편해요", sub: "문자 · 카카오톡 문의", cuts: ["b-chilsun", "b-heart"] },
   { key: "about", title: "서울 중랑구\n레터링풍선 스토어", sub: "멜로벌룬 소개", cuts: ["b-soyul"] },
   { key: "privacy", title: "개인정보 안내", sub: "", cuts: ["d-pearl"] },
-  ...products.map((p) => ({ key: `products-${p.slug}`, title: p.name, sub: p.slug === "ring-balloon" ? "프로포즈 · 웨딩촬영" : p.size, cuts: [PRODUCT_CUT[p.slug]] })),
+  ...products.map((p) => ({ key: `products-${p.slug}`, title: p.name, sub: p.slug === "number-set" ? "서울 픽업 · 퀵 전용" : p.size, cuts: [PRODUCT_CUT[p.slug]] })),
   ...occasions.map((o) => ({ key: `occasions-${o.slug}`, title: o.h1, sub: `${o.name} 풍선`, cuts: [o.cut] })),
   ...phraseSets.map((s) => ({ key: `phrases-${s.slug}`, title: s.h1, sub: `${s.groups.flatMap((g) => g.items).length}가지 추천 문구`, cuts: [cut(s.occasion)] })),
   ...guides.map((g) => ({ key: `guide-${g.slug}`, title: g.name, sub: "멜로벌룬 풍선 가이드", image: g.image })),
