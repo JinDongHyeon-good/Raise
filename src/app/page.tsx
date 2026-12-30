@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Decor } from "@/components/decor";
+import { EventInquiry } from "@/components/event-inquiry";
 import { FaqSearch } from "@/components/faq-search";
 import { Hero } from "@/components/hero";
 import { JsonLd } from "@/components/json-ld";
@@ -55,6 +56,10 @@ export default function HomePage() {
           <div className="head"><div><h2>뭐라고 적을지 막막하다면</h2><p>마음에 드는 한 줄을 누르면 복사돼요. 주문할 때 그대로 붙여 넣으세요.</p></div><Link className="more" href="/phrases">문구 전체 보기 ›</Link></div>
         </div>
         <PhraseMarquee rows={PICKS} />
+      </section>
+
+      <section className="section event-section">
+        <div className="wrap"><EventInquiry /></div>
       </section>
 
       <section className="section">

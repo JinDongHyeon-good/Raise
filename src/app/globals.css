@@ -288,6 +288,26 @@ p { margin: 0; }
 }
 
 /* 주문 방법: 위쪽 버튼으로 문자와 스토어를 바꿔 본다. 두 패널을 같은 자리에 겹쳐 두어 바꿔도 높이가 변하지 않는다 */
+/* 행사별 문의 카드 */
+.event-section { padding-bottom: 24px; }
+.event-head { justify-content: center; text-align: center; margin-bottom: 40px; } .event-head p { margin-inline: auto; }
+.events { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; list-style: none; margin: 0; padding: 0; }
+.events a { display: flex; flex-direction: column; align-items: center; height: 100%; padding: 30px 10px 24px; border-radius: 200px 200px 28px 28px; text-align: center; }
+.events .shot { width: 100%; height: 250px; margin-bottom: 18px; } .events img { width: 100%; height: 100%; object-fit: contain; transition: transform .35s cubic-bezier(.2, .8, .3, 1.2); }
+.events a:hover img { transform: translateY(-10px); }
+.events b { font-size: 20px; font-weight: 800; line-height: 1.4; letter-spacing: -.02em; } .events .line { font-size: 14.5px; color: var(--sub); }
+.events .ask { margin-top: auto; translate: 0 6px; padding: 9px 18px; border-radius: 999px; background: #fff; font-size: 14.5px; font-weight: 700; line-height: 1.4; color: var(--rose-dark); } .events .line { margin-bottom: 14px; }
+.event-foot { display: flex; justify-content: center; align-items: center; gap: 22px; margin-top: 34px; } .event-foot p { color: var(--sub); }
+.event-foot .btn { min-height: 58px; padding: 0 30px; font-weight: 800; font-size: 17px; color: #6b3540; background: linear-gradient(100deg, #f8c6cc, #fbd6cb 52%, #fbe1c4); box-shadow: inset 0 1px 0 rgb(255 255 255 / .7), 0 14px 24px -14px rgb(196 106 118 / .75); }
+@media (max-width: 1000px) {
+  .event-section { padding-bottom: 84px; }
+  .event-head { justify-content: start; text-align: left; margin-bottom: 26px; }
+  .events { display: flex; gap: 12px; margin-inline: -20px; padding-inline: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; scrollbar-width: none; } .events::-webkit-scrollbar { display: none; }
+  .events li { flex: 0 0 196px; scroll-snap-align: start; } .events a { padding-top: 24px; } .events .shot { height: 196px; }
+}
+@media (max-width: 620px) { .event-foot { flex-direction: column; gap: 12px; } .event-foot .btn { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .events a:hover img { transform: none; } }
+
 .ways { display: grid; }
 .way-tabs { display: flex; justify-self: center; margin: 0 0 22px; padding: 6px; border: 0; border-radius: 999px; background: var(--shell-100); }
 .way-tabs label { position: relative; padding: 13px 34px; border-radius: 999px; font-weight: 700; line-height: 1.4; text-align: center; color: var(--sub); cursor: pointer; transition: background-color .25s, color .25s, box-shadow .25s; }
