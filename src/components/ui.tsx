@@ -2,7 +2,7 @@ import Image from "@/components/img";
 import Link from "next/link";
 import type { Faq, Guide, Occasion, Section } from "@/content/types";
 import { guides as allGuides } from "@/content/guides";
-import { mainBalloons, storeNo } from "@/content/products";
+import { getProduct, mainBalloons, storeNo } from "@/content/products";
 import { breadcrumbLd, faqLd } from "@/lib/seo";
 import { storeUrl, won } from "@/lib/site";
 import { getStoreProducts, type StoreProduct } from "@/lib/store";
@@ -83,6 +83,8 @@ export async function ProductList({ slugs, few, even }: { slugs?: string[]; few?
         </li>
       )}
     </ul>
+    {/* 카드는 스토어로 가고, 사이트 안의 상품 설명은 이 줄에서 연다 */}
+    {slugs && <p className="inline-links product-links">{slugs.map(getProduct).filter((p) => !!p).map((p) => <Link key={p.slug} className="text-link" href={`/products/${p.slug}`}>{p.name} 자세히 보기</Link>)}</p>}
     </>
   );
 }

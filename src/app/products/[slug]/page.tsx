@@ -26,6 +26,9 @@ export default async function ProductPage({ params }: Props) {
   const item = (await getStoreProducts()).find((x) => String(x.id) === base.no);
   const p = item ? { ...base, price: item.price, listPrice: item.list_price } : base;
   const shots = item?.images ?? [{ url: base.image, alt: base.imageAlt }];
+  // 지금 상품 다음 순서부터 세 개. 모든 상품이 고르게 연결된다
+  const at = products.indexOf(base);
+  const others = [1, 2, 3].map((n) => products[(at + n) % products.length].slug);
   const detail = (details as Record<string, { src: string; w: number; h: number; alt: string }[]>)[p.slug];
   return (
     <>
@@ -74,7 +77,7 @@ export default async function ProductPage({ params }: Props) {
       <section className="section">
         <div className="wrap">
           <div className="head"><h2>다른 풍선도 둘러보세요</h2><Link className="more" href="/products">상품 전체 ›</Link></div>
-          <ProductList few slugs={products.filter((x) => x.slug !== p.slug).map((x) => x.slug)} />
+          <ProductList few slugs={others} />
         </div>
       </section>
       <ContactBand from={`product_${p.slug}_bottom`} />

@@ -242,6 +242,7 @@ p { margin: 0; }
 .answer { background: var(--mist-50); border-radius: 18px; padding: 22px 24px; font-size: 18px; margin-top: 24px; }
 .answer b { display: block; color: var(--rose-dark); font-size: 15px; margin-bottom: 4px; }
 .inline-links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.product-links { margin-top: 40px; }
 
 /* 상단 소개 */
 .crumbs { font-size: 14.5px; color: var(--sub); padding-top: 20px; display: flex; flex-wrap: wrap; gap: 2px 8px; }

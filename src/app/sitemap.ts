@@ -8,6 +8,8 @@ import { absoluteUrl } from "@/lib/site";
 
 /** 내용을 크게 고친 날에만 바꾼다. 매번 '지금'을 넣으면 검색엔진이 날짜를 믿지 않는다. */
 const UPDATED = "2026-12-28";
+/** 상품·행사 페이지를 크게 고친 날 */
+const SHOP_UPDATED = "2026-12-30";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entry = (path: string, priority: number, images: string[] = [], lastModified = UPDATED) => ({
@@ -15,10 +17,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
   return [
     entry("/", 1, ["real-soyul", "real-lotto"]),
-    entry("/products", 0.9),
-    ...products.map((p) => entry(`/products/${p.slug}`, 0.9, [p.image, ...(p.gallery ?? []).map((g) => g.src)])),
+    entry("/products", 0.9, [], SHOP_UPDATED),
+    ...products.map((p) => entry(`/products/${p.slug}`, 0.9, [p.image, ...(p.gallery ?? []).map((g) => g.src)], SHOP_UPDATED)),
     entry("/occasions", 0.8),
-    ...occasions.map((o) => entry(`/occasions/${o.slug}`, 0.9, [o.image])),
+    ...occasions.map((o) => entry(`/occasions/${o.slug}`, 0.9, [o.image], SHOP_UPDATED)),
     entry("/phrases", 0.8),
     ...phraseSets.map((s) => entry(`/phrases/${s.slug}`, 0.8)),
     entry("/guide", 0.7),

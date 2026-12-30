@@ -4,7 +4,7 @@ import { occasions } from "../src/content/occasions.ts";
 import { phraseSets } from "../src/content/phrases.ts";
 import { products } from "../src/content/products.ts";
 const cut = (s: string) => occasions.find((o) => o.slug === s)!.cut;
-const PRODUCT_CUT: Record<string, string> = { "lettering-balloon": "b-wedding", "macaron-balloon": "b-haru", "lotto-balloon": "b-lotto", "macaron-set": "b-soyul", "jelly-heart-balloon": "b-heart" };
+const PRODUCT_CUT: Record<string, string> = { "lettering-balloon": "b-wedding", "macaron-balloon": "b-haru", "lotto-balloon": "b-lotto", "macaron-set": "b-soyul", "jelly-heart-balloon": "b-heart", "gender-balloon": "b-gender-baby", "ring-balloon": "b-wedding", "number-set": "b-number", "coating-balloon": "b-coating" };
 // cuts 는 배경 위에 세우는 풍선(투명 배경), image 는 둥근 액자에 넣는 사진
 const out = [
   { key: "home", eye: "멜로벌룬 레터링 헬륨풍선", title: "누구를 위해\n띄워 볼까요?", sub: "", cuts: ["b-chilsun", "b-gender-baby", "b-lotto"] },
@@ -18,7 +18,7 @@ const out = [
   { key: "contact", title: "문자 주시는 게\n가장 편해요", sub: "문자 · 카카오톡 문의", cuts: ["b-chilsun", "b-heart"] },
   { key: "about", title: "서울 중랑구\n레터링풍선 스토어", sub: "멜로벌룬 소개", cuts: ["b-soyul"] },
   { key: "privacy", title: "개인정보 안내", sub: "", cuts: ["d-pearl"] },
-  ...products.map((p) => ({ key: `products-${p.slug}`, title: p.name, sub: p.size, cuts: [PRODUCT_CUT[p.slug]] })),
+  ...products.map((p) => ({ key: `products-${p.slug}`, title: p.name, sub: p.slug === "ring-balloon" ? "프로포즈 · 웨딩촬영" : p.size, cuts: [PRODUCT_CUT[p.slug]] })),
   ...occasions.map((o) => ({ key: `occasions-${o.slug}`, title: o.h1, sub: `${o.name} 풍선`, cuts: [o.cut] })),
   ...phraseSets.map((s) => ({ key: `phrases-${s.slug}`, title: s.h1, sub: `${s.groups.flatMap((g) => g.items).length}가지 추천 문구`, cuts: [cut(s.occasion)] })),
   ...guides.map((g) => ({ key: `guide-${g.slug}`, title: g.name, sub: "멜로벌룬 풍선 가이드", image: g.image })),

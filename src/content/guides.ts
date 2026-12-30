@@ -93,7 +93,7 @@ export const guides: Guide[] = [
       { q: "버블풍선에 헬륨을 넣으면 뜨나요?", a: "크기가 충분하면 떠요. 안에 작은 풍선과 장식을 많이 넣을수록 무거워지므로 20인치보다 작은 크기는 뜨지 않을 수 있어요." },
       { q: "버블풍선이 저절로 터졌어요.", a: "너무 많이 채웠거나 더운 곳으로 옮겨 안쪽 기체가 팽창한 경우가 많아요. 여름에는 조금 덜 채우세요." },
     ],
-    products: ["lettering-balloon"],
+    products: ["lettering-balloon", "ring-balloon"],
     related: ["lettering-balloon-diy", "helium-duration", "event-balloon"],
   },
   {
@@ -124,7 +124,7 @@ export const guides: Guide[] = [
       { q: "야외에서도 쓸 수 있나요?", a: "바람과 햇빛에 약해요. 그늘에 두고 여러 곳을 단단히 고정하며, 여유분 풍선을 챙기세요." },
       { q: "멜로벌룬에서 풍선 아치도 설치해 주나요?", a: "스토어에서는 레터링풍선과 다발풍선 같은 완성품을 판매해요. 다른 작업은 문자로 문의해 주세요." },
     ],
-    products: ["macaron-set", "macaron-balloon"],
+    products: ["macaron-set", "number-set", "macaron-balloon"],
     related: ["event-balloon", "birthday-room", "gender-reveal"],
   },
   {
@@ -148,13 +148,13 @@ export const guides: Guide[] = [
       ] },
       { h: "바람 빼는 법", p: ["주입구에 빨대를 다시 넣고 풍선 끝에서부터 천천히 말아 누르면 공기가 빠져요. 가위로 자르지 않으면 접어서 보관했다가 다시 쓸 수 있어요."], tip: "헬륨이 든 풍선에서 나오는 기체를 들이마시지 마세요. 환기되는 곳에서 빼야 해요." },
       { h: "잘 안 될 때", table: { head: ["증상", "원인", "해결"], rows: [["바람이 안 들어감", "빨대가 막까지 닿지 않음", "2cm 더 밀어 넣기"], ["금방 쭈글쭈글해짐", "주입구 틈으로 샘", "주입구를 투명 테이프로 막기"], ["모서리가 접힘", "공기 부족", "모서리를 펴 가며 조금 더 넣기"], ["옆이 터짐", "너무 많이 넣음", "투명 테이프로 임시 보수"]] } },
-      { h: "숫자풍선이 자꾸 넘어진다면", p: ["공기만 넣은 숫자풍선은 뜨지 않아요. 뒤쪽 고리에 낚싯줄을 걸어 벽에 붙이거나, 아래쪽에 물을 담은 작은 봉지를 묶어 세우세요."] },
+      { h: "숫자풍선이 자꾸 넘어진다면", p: ["공기만 넣은 숫자풍선은 뜨지 않아요. 뒤쪽 고리에 낚싯줄을 걸어 벽에 붙이거나, 아래쪽에 물을 담은 작은 봉지를 묶어 세우세요."], links: [{ label: "헬륨 숫자풍선 세트 보기", href: "/products/number-set" }] },
     ],
     faqs: [
       { q: "호일풍선에 헬륨을 넣으면 얼마나 가나요?", a: "크기와 온도에 따라 며칠에서 몇 주까지 차이가 커요. 고무풍선보다는 오래 떠 있는 편이에요." },
       { q: "다이소에서 산 호일풍선도 방법이 같나요?", a: "대부분 안쪽에 막이 있는 같은 구조라 빨대로 불 수 있어요. 포장 뒷면 설명을 먼저 확인하세요." },
     ],
-    products: ["jelly-heart-balloon"],
+    products: ["number-set", "jelly-heart-balloon"],
     related: ["balloon-disposal", "helium-duration", "event-balloon"],
   },
   {
@@ -175,14 +175,14 @@ export const guides: Guide[] = [
         { t: "풍선 불기", d: "검정이나 흰색처럼 속이 비치지 않는 풍선을 고르고, 빛에 비춰 색이 보이는지 확인해요." },
         { t: "터뜨리기", d: "긴 막대 끝에 핀을 붙여 얼굴에서 멀리 두고 터뜨려요." },
       ] },
-      { h: "터뜨리지 않는 방법도 있어요", p: ["소리에 놀라는 아이나 반려동물이 있다면 두 가지 색 풍선을 두고, 정답 색 풍선을 상자에서 꺼내는 방식이 좋아요.", "임신 소식을 처음 알리는 임밍아웃이라면 '할머니 되신 걸 축하드려요' 같은 문구를 적은 풍선 하나로도 충분해요."], links: [{ label: "젠더리빌 풍선 보기", href: "/occasions/gender-reveal" }, { label: "임밍아웃 풍선 보기", href: "/occasions/pregnancy-announcement" }] },
+      { h: "터뜨리지 않는 방법도 있어요", p: ["소리에 놀라는 아이나 반려동물이 있다면 두 가지 색 풍선을 두고, 정답 색 풍선을 상자에서 꺼내는 방식이 좋아요.", "임신 소식을 처음 알리는 임밍아웃이라면 '할머니 되신 걸 축하드려요' 같은 문구를 적은 풍선 하나로도 충분해요."], links: [{ label: "젠더리빌 풍선 디자인과 가격", href: "/products/gender-balloon" }, { label: "젠더리빌 이벤트 준비하기", href: "/occasions/gender-reveal" }, { label: "임밍아웃 풍선 보기", href: "/occasions/pregnancy-announcement" }] },
       { h: "안전하게 하려면", list: ["가루 대신 종이 조각을 쓰면 눈과 옷에 묻지 않아요.", "임산부가 직접 터뜨리지 않아도 돼요.", "끝난 뒤 풍선 조각과 색종이를 바로 치우세요."] },
     ],
     faqs: [
       { q: "투명한 풍선으로도 할 수 있나요?", a: "속이 보여 미리 들통나요. 투명 풍선은 결과를 공개한 다음 축하용으로 쓰세요." },
       { q: "멜로벌룬에서 젠더리빌 풍선을 살 수 있나요?", a: "네. 스마트스토어에서 구성을 확인하고 주문하실 수 있어요. 색이나 날짜가 정해져 있다면 010-3849-4814로 문자를 주시는 게 가장 편해요." },
     ],
-    products: ["macaron-balloon"],
+    products: ["gender-balloon", "macaron-balloon"],
     related: ["event-balloon", "balloon-arch", "bubble-balloon"],
   },
   {
@@ -211,7 +211,7 @@ export const guides: Guide[] = [
       { q: "벽지가 상하지 않게 붙이려면?", a: "떼어 낼 수 있는 점착 고리나 약한 종이테이프를 쓰세요. 실크벽지는 보이지 않는 곳에서 먼저 시험해 보세요." },
       { q: "원룸에서도 할 수 있나요?", a: "침대 머리맡 벽을 활용하세요. 이불을 단색으로 정리하면 배경이 깔끔해져요." },
     ],
-    products: ["lettering-balloon", "macaron-balloon", "jelly-heart-balloon"],
+    products: ["lettering-balloon", "macaron-balloon", "number-set"],
     related: ["event-balloon", "balloon-arch", "foil-balloon"],
   },
   {
@@ -236,7 +236,7 @@ export const guides: Guide[] = [
       { q: "헬륨가스를 마셔도 되나요?", a: "안 돼요. 헬륨은 독성이 없지만 산소를 밀어내 질식할 수 있어요. 특히 가스통에서 직접 들이마시는 행동은 매우 위험해요." },
       { q: "공기를 넣은 풍선이 더 오래가나요?", a: "모양은 공기를 넣은 쪽이 오래 유지돼요. 띄울 필요가 없다면 공기로 충분해요." },
     ],
-    products: ["lettering-balloon", "macaron-balloon", "jelly-heart-balloon"],
+    products: ["lettering-balloon", "coating-balloon", "jelly-heart-balloon"],
     related: ["buy-helium-balloon", "travel-with-balloon", "balloon-disposal"],
     sources: [QUALATEX, HIFLOAT],
   },
@@ -260,7 +260,7 @@ export const guides: Guide[] = [
       { q: "헬륨풍선도 택배로 오나요?", a: "상품에 따라 달라요. 멜로벌룬 레터링풍선은 전국 택배가 가능하고, 부피가 큰 다발풍선 세트는 서울 픽업과 퀵 전용이에요." },
       { q: "집에 있는 풍선에 헬륨만 채워 주나요?", a: "가게마다 달라요. 가져간 풍선은 터져도 책임지기 어려워 받지 않는 곳도 많으니 문자로 먼저 확인하세요." },
     ],
-    products: ["lettering-balloon", "macaron-set", "jelly-heart-balloon"],
+    products: ["coating-balloon", "lettering-balloon", "macaron-set"],
     related: ["lettering-price", "helium-duration", "travel-with-balloon"],
   },
   {

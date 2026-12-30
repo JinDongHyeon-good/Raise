@@ -10,6 +10,10 @@
 | 로또풍선 | `lotto-balloon` |
 | 마카롱 다발풍선 세트 | `macaron-set` |
 | 젤리하트 풍선 | `jelly-heart-balloon` |
+| 젠더리빌 풍선 | `gender-balloon` |
+| 웨딩 반지풍선 | `ring-balloon` |
+| 숫자·다발풍선 세트 | `number-set` |
+| 헬륨 코팅풍선 | `coating-balloon` |
 
 예: `store-assets/lotto-balloon/01.jpg`, `store-assets/lotto-balloon/02.jpg`
 
