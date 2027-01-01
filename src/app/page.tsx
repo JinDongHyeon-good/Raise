@@ -10,6 +10,7 @@ import { ContactBand } from "@/components/site-footer";
 import { PhraseMarquee, ProductList } from "@/components/ui";
 import { WorkSlider } from "@/components/work-slider";
 import { faqGroups } from "@/content/faq";
+import { allPriceFaq, getPriceRows } from "@/lib/prices";
 import { businessLd, pageMeta, websiteLd } from "@/lib/seo";
 import { BUSINESS, SITE_DESCRIPTION } from "@/lib/site";
 
@@ -21,7 +22,8 @@ const PICKS = [
   ["칠순 청춘 / ○○○ 여사", "태어나 줘서 / 고마워", "우리 인생의 로또 / 엄마", "안녕, 공주님 / 기다렸어", "출근 끝 / 여행 시작", "평생 / 네 편 할게", "우리 집 / 막내 생일", "할머니 되신 걸 / 축하드려요"],
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const price = allPriceFaq(await getPriceRows());
   return (
     <>
       <JsonLd data={businessLd()} />
@@ -75,7 +77,7 @@ export default function HomePage() {
         <Decor items={[{ b: "bunny-heart", side: "r", w: 160, x: "8vw", y: "10%" }, { b: "confetti", side: "l", w: 130, x: "8vw", y: "46%" }]} />
         <div className="wrap narrow">
           <div className="head"><h2>다들 이런 걸 궁금해하세요</h2></div>
-          <FaqSearch faqs={faqGroups.flatMap((g) => g.items)} />
+          <FaqSearch faqs={[price, ...faqGroups.flatMap((g) => g.items)]} />
         </div>
       </section>
       <ContactBand from="home_bottom" />

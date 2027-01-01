@@ -8,6 +8,7 @@ import { ContactBand } from "@/components/site-footer";
 import { Crumbs, FaqList, Photo, ProductList, Sections } from "@/components/ui";
 import { getProduct, products } from "@/content/products";
 import { pageMeta, productLd } from "@/lib/seo";
+import { productPriceFaq } from "@/lib/prices";
 import { getStoreProducts } from "@/lib/store";
 import { BUSINESS, smsUrl, storeUrl, won } from "@/lib/site";
 
@@ -71,7 +72,7 @@ export default async function ProductPage({ params }: Props) {
       <section className="section">
         <div className="wrap narrow prose">
           <Sections items={p.sections} />
-          <section><h2>{p.name} 자주 묻는 질문</h2><FaqList faqs={p.faqs} /></section>
+          <section><h2>{p.name} 자주 묻는 질문</h2><FaqList faqs={[productPriceFaq(p), ...p.faqs]} /></section>
         </div>
       </section>
       <section className="section">

@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JsonLd } from "@/components/json-ld";
 import { PhraseList } from "@/components/phrase-list";
 import { Share } from "@/components/share";
 import { ContactBand } from "@/components/site-footer";
 import { Crumbs, FaqList, GuideCards, OccasionBalloons, Photo, ProductList, Sections } from "@/components/ui";
 import { getOccasion, nextOccasions, occasionKey, occasions } from "@/content/occasions";
 import { getPhraseSet } from "@/content/phrases";
-import { pageMeta } from "@/lib/seo";
+import { groupPriceFaq, getPriceRows } from "@/lib/prices";
+import { pageMeta, productListLd } from "@/lib/seo";
 import { BUSINESS, smsUrl, storeUrl } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -23,8 +25,10 @@ export default async function OccasionPage({ params }: Props) {
   if (!o) notFound();
   const set = getPhraseSet(o.phrases)!;
   const key = occasionKey(o);
+  const rows = await getPriceRows(o.products);
   return (
     <>
+      <JsonLd data={productListLd(`${key} 추천 상품`, rows)} />
       <div className="wrap">
         <Crumbs items={[{ label: "행사별 풍선", href: "/occasions" }, { label: key, href: `/occasions/${o.slug}` }]} />
         <div className="intro">
@@ -55,7 +59,7 @@ export default async function OccasionPage({ params }: Props) {
       <section className="section">
         <div className="wrap narrow prose">
           <Sections items={o.sections} />
-          <section><h2>{key} 자주 묻는 질문</h2><FaqList faqs={o.faqs} /></section>
+          <section><h2>{key} 자주 묻는 질문</h2><FaqList faqs={[groupPriceFaq(key, rows), ...o.faqs]} /></section>
         </div>
       </section>
       <section className="section"><div className="wrap"><div className="head"><h2>함께 보면 좋은 가이드</h2></div><GuideCards slugs={o.guides} /></div></section>

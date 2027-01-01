@@ -8,6 +8,8 @@ export type Section = {
   steps?: { t: string; d: string }[];
   table?: { head: string[]; rows: string[][] };
   tip?: string;
+  /** 상품 slug 를 적으면 지금 판매가로 가격표를 그린다. "all" 은 전체 상품 */
+  prices?: string[] | "all";
   links?: LinkItem[];
 };
 
@@ -77,6 +79,8 @@ export type Guide = {
   image: string;
   alt: string;
   published: string;
+  /** 내용을 크게 고친 날 */
+  updated?: string;
   sections: Section[];
   faqs: Faq[];
   products: string[];

@@ -27,15 +27,18 @@ export function pageMeta(o: { title: string; description: string; path: string; 
 }
 
 const businessId = () => absoluteUrl("/#business");
-const ref = () => ({ "@id": businessId() });
+/** 다른 페이지에서 가게를 가리킬 때. 그 페이지만 읽어도 누구인지 알 수 있게 이름과 주소를 함께 적는다 */
+const ref = () => ({ "@type": "Store", "@id": businessId(), name: SITE_NAME, url: absoluteUrl("/") });
 
 export const businessLd = () => ({
   "@context": "https://schema.org",
   "@type": "Store",
   "@id": businessId(),
   name: SITE_NAME,
-  alternateName: SITE_NAME_EN,
+  legalName: BUSINESS.legalName,
+  alternateName: [SITE_NAME_EN, "멜로 벌룬", "Melo Balloon"],
   description: SITE_DESCRIPTION,
+  knowsAbout: ["레터링풍선", "헬륨풍선", "칠순풍선", "환갑풍선", "젠더리빌 풍선", "로또풍선", "돌잔치풍선", "웨딩풍선"],
   url: absoluteUrl("/"),
   logo: absoluteUrl("/icon-512.png"),
   image: [absoluteUrl("/img/real-soyul-1536.webp"), absoluteUrl("/og/home.jpg")],
@@ -57,6 +60,9 @@ export const businessLd = () => ({
     closes: "19:00",
   },
   priceRange: "8,000원~68,000원",
+  currenciesAccepted: "KRW",
+  hasMap: LINKS.map,
+  contactPoint: { "@type": "ContactPoint", contactType: "customer service", telephone: BUSINESS.phoneIntl, availableLanguage: "ko" },
   areaServed: { "@type": "Country", name: "대한민국" },
   sameAs: [plainStoreUrl(), LINKS.instagram, LINKS.daangn, LINKS.kakao],
 });
@@ -64,6 +70,7 @@ export const businessLd = () => ({
 export const websiteLd = () => ({
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": absoluteUrl("/#website"),
   name: SITE_NAME,
   alternateName: SITE_NAME_EN,
   url: absoluteUrl("/"),
@@ -90,6 +97,7 @@ export const productLd = (p: Product, shots?: string[]) => ({
   description: p.description,
   image: shots ?? [p.image, ...(p.gallery ?? []).map((g) => g.src)].map((s) => absoluteUrl(`/img/${s}-1536.webp`)),
   sku: p.no,
+  size: p.size,
   brand: { "@type": "Brand", name: SITE_NAME },
   url: absoluteUrl(`/products/${p.slug}`),
   offers: {
@@ -103,16 +111,24 @@ export const productLd = (p: Product, shots?: string[]) => ({
   },
 });
 
-export const articleLd = (a: { title: string; description: string; path: string; image: string; published: string }) => ({
+/** 상품 목록 */
+export const productListLd = (name: string, items: { slug: string; name: string }[]) => ({
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name,
+  itemListElement: items.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.name, url: absoluteUrl(`/products/${p.slug}`) })),
+});
+
+export const articleLd = (a: { title: string; description: string; path: string; image: string; published: string; updated?: string }) => ({
   "@context": "https://schema.org",
   "@type": "Article",
   headline: a.title,
   description: a.description,
   image: [absoluteUrl(`/img/${a.image}-1536.webp`)],
   datePublished: a.published,
-  dateModified: a.published,
+  dateModified: a.updated ?? a.published,
   inLanguage: "ko-KR",
   mainEntityOfPage: absoluteUrl(a.path),
-  author: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/about") },
-  publisher: { "@type": "Organization", name: SITE_NAME, logo: { "@type": "ImageObject", url: absoluteUrl("/icon-512.png") } },
+  author: ref(),
+  publisher: { ...ref(), logo: { "@type": "ImageObject", url: absoluteUrl("/icon-512.png") } },
 });

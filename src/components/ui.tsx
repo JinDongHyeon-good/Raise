@@ -4,6 +4,7 @@ import type { Faq, Guide, Occasion, Section } from "@/content/types";
 import { guides as allGuides } from "@/content/guides";
 import { getProduct, mainBalloons, storeNo } from "@/content/products";
 import { breadcrumbLd, faqLd } from "@/lib/seo";
+import { getPriceRows } from "@/lib/prices";
 import { storeUrl, won } from "@/lib/site";
 import { getStoreProducts, type StoreProduct } from "@/lib/store";
 import { JsonLd } from "./json-ld";
@@ -159,6 +160,24 @@ export function FaqList({ faqs, ld = true }: { faqs: Faq[]; ld?: boolean }) {
   );
 }
 
+/** 상품별 크기, 가격, 받는 방법 */
+async function PriceTable({ slugs, label }: { slugs?: string[]; label: string }) {
+  const rows = await getPriceRows(slugs);
+  return (
+    <div className="table stack" tabIndex={0} role="region" aria-label={label}>
+      <table>
+        <thead><tr>{["상품", "크기", "가격", "받는 방법"].map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
+        <tbody>{rows.map((r) => (
+          <tr key={r.slug}>
+            <th scope="row"><Link className="text-link" href={`/products/${r.slug}`}>{r.name}</Link></th>
+            <td data-label="크기">{r.size}</td><td data-label="가격">{won(r.price)}</td><td data-label="받는 방법">{r.delivery}</td>
+          </tr>
+        ))}</tbody>
+      </table>
+    </div>
+  );
+}
+
 export function Sections({ items }: { items: Section[] }) {
   return items.map((s) => (
     <section key={s.h}>
@@ -173,6 +192,7 @@ export function Sections({ items }: { items: Section[] }) {
           </table>
         </div>
       )}
+      {s.prices && <PriceTable slugs={s.prices === "all" ? undefined : s.prices} label={s.h} />}
       {s.list && <ul className="list">{s.list.map((t) => <li key={t}>{t}</li>)}</ul>}
       {s.tip && <p className="tip">{s.tip}</p>}
       {s.links && <p className="inline-links">{s.links.map((l) => <Link key={l.href} className="text-link" href={l.href}>{l.label}</Link>)}</p>}

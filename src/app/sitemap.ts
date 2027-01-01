@@ -9,7 +9,7 @@ import { absoluteUrl } from "@/lib/site";
 /** 내용을 크게 고친 날에만 바꾼다. 매번 '지금'을 넣으면 검색엔진이 날짜를 믿지 않는다. */
 const UPDATED = "2026-12-28";
 /** 상품·행사 페이지를 크게 고친 날 */
-const SHOP_UPDATED = "2026-12-30";
+const SHOP_UPDATED = "2027-01-01";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const entry = (path: string, priority: number, images: string[] = [], lastModified = UPDATED) => ({
@@ -24,8 +24,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry("/phrases", 0.8),
     ...phraseSets.map((s) => entry(`/phrases/${s.slug}`, 0.8)),
     entry("/guide", 0.7),
-    ...guides.map((g) => entry(`/guide/${g.slug}`, 0.8, [g.image], g.published)),
-    ...["/seoul", "/order", "/faq", "/contact", "/about"].map((p) => entry(p, 0.6)),
+    ...guides.map((g) => entry(`/guide/${g.slug}`, 0.8, [g.image], g.updated ?? g.published)),
+    ...["/seoul", "/order", "/contact"].map((p) => entry(p, 0.6)),
+    ...["/faq", "/about"].map((p) => entry(p, 0.6, [], SHOP_UPDATED)),
     entry("/privacy", 0.1),
   ];
 }
